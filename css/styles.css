@@ -3704,7 +3704,7 @@ button {
     font-weight: 500;
     color: var(--accent);
 }
-.ab-head h2 {
+.ab-head h1 {
     margin: 6px 0 0;
     font-size: var(--t-display);
     font-weight: 600;

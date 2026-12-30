@@ -4,7 +4,7 @@ Hand-built portfolio site
 
 ```
 index.html          the page: opening, timeline, selected work, experience, garden
-about/              the About page: a short introduction (css/home.css) and the glass folders under it
+about/              the About page: the archive card and the "Hello world!" folder (built by js/about.js)
 css/styles.css      shared styles; css/brand.css has the colours and type sizes
 css/home.css        the opening, experience, nav
 js/intro.js         the opening's portrait and "The story behind my name"
@@ -16,7 +16,7 @@ js/butterflies.js   the glowing dots with a card, and the hoverable butterflies 
 js/pixel-butterfly.js  parked with the archive
 js/pixel-cloud.js   the pixel clouds behind the timeline
 js/journey.js       "My design journey" horizontal timeline
-js/about.js         the folders on the About page: thoughts (js/thoughts.js), what I can do for you, the wall. Parked: hello, calendar, record player, things I like
+js/about.js         the About page. Parked folders: thoughts (js/thoughts.js), what I can do for you, the wall, calendar, record player, things I like
 js/team.js          the jigsaw in the "team" folder; it flips over to me behind my MacBook, with glass cards coming out of it (content at the top)
 js/garden.js        the garden footer (port of the Framer GardenFooter)
 js/notes.js         sends visitors' notes (garden form, brainboard stickies) to the private Google Sheet

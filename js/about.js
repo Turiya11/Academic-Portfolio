@@ -1,4 +1,5 @@
-// The folders on the About page. A filing drawer you scroll through: each glass folder slides up over the last,
+// The About page: the archive, with its accession card and the "Hello world!" folder.
+// With more than one folder it is a filing drawer you scroll through: each glass folder slides up over the last,
 // and the older tabs stay in a row at the top so you can flip back.
 // Edit the content below. `photo`, `image` and `cover` are image paths or links.
 import { outline, wobble } from "./pencil.js?v=1"
@@ -8,6 +9,15 @@ import { THINK } from "./thoughts.js?v=4" // the notes in "What do I think?" are
 const file = (path) => (/^https?:/.test(path) ? path : new URL(`../${path}`, import.meta.url).href)
 
 const CONTENT = {
+    eyebrow: "about me",
+    heading: "The archive",
+    intro: "This is the rest of me: how I got here and what I think about.",
+    card: [
+        ["Collection", "Turiya Joshi"],
+        ["Kept in", "Pune, India"],
+        ["Fuelled by", "chai"],
+        ["Condition", "slightly sentimental"],
+    ],
     // {words} get a highlighter stroke; {words|sunset} also make that sticker jump when you point at them
     hello: {
         title: "Hello world!",
@@ -63,12 +73,12 @@ const CONTENT = {
 // "the song on repeat, the things I can't explain why I like and the paintings I've made"):
 // { id: "ab-repeat", tab: "on repeat", no: "TJ·003", title: "On repeat", hint: "drop the needle", tint: "#8f7bea" },
 // { id: "ab-things", tab: "no reason", no: "TJ·004", title: "Things I can't explain why I like", hint: "go on, poke them", tint: "#7cc2f6" },
-// parked as well: its words and photo are the "About me" at the top of about/index.html
-// { id: "ab-hello", tab: "hello", no: "TJ·001", title: CONTENT.hello.title, hint: "nice to meet you", tint: "#ffb9c9", titleInBody: true },
+// parked as well, so the page is only "Hello world!". For the team folder, import js/team.js in about/index.html again
+// { id: "ab-think", tab: "thoughts", no: "TJ·002", title: "What do I think?", hint: "flip any sticky over", tint: "#bcd4ff", titleInBody: true },
+// { id: "ab-team", tab: "team", no: "TJ·003", title: "What can I do for you", hint: "drag each piece to the shape it fits", tint: "#b9a8ff" },
+// { id: "ab-wall", tab: "the wall", no: "TJ·004", title: "On my wall", hint: "step closer to any of them", tint: "#ffd2a8" },
 const FOLDERS = [
-    { id: "ab-think", tab: "thoughts", no: "TJ·001", title: "What do I think?", hint: "flip any sticky over", tint: "#bcd4ff", titleInBody: true },
-    { id: "ab-team", tab: "team", no: "TJ·002", title: "What can I do for you", hint: "drag each piece to the shape it fits", tint: "#b9a8ff" },
-    { id: "ab-wall", tab: "the wall", no: "TJ·003", title: "On my wall", hint: "step closer to any of them", tint: "#ffd2a8" },
+    { id: "ab-hello", tab: "hello", no: "TJ·001", title: CONTENT.hello.title, hint: "nice to meet you", tint: "#ffb9c9", titleInBody: true },
 ]
 
 const TAPE = ["#f5c518", "#ff9eb5", "#7cc2f6", "#c4e727", "#b9a8ff"]
@@ -112,7 +122,7 @@ const hello = () => {
     const h = CONTENT.hello
     return `
   <div class="ab-hello">
-    <h3 class="ab-hello__title" id="ab-hello-t">${esc(h.title)}</h3>
+    <h2 class="ab-hello__title" id="ab-hello-t">${esc(h.title)}</h2>
     <div class="ab-hello__frame">
       <span class="ab-hello__sky" aria-hidden="true"></span>
       <i class="ab-hello__line ab-hello__line--t"></i><i class="ab-hello__line ab-hello__line--b"></i><i class="ab-hello__line ab-hello__line--l"></i><i class="ab-hello__line ab-hello__line--r"></i>
@@ -295,6 +305,18 @@ function render() {
         <i></i><i></i><i></i>
         ${[1, 3, 5].map((k, i) => `<span style="--img:url(${file(`assets/images/cloud-${k}.webp`)});left:${[4, 58, 26][i]}%;top:${[8, 34, 68][i]}%;width:${[420, 360, 480][i]}px"></span>`).join("")}
       </div>
+      <header class="ab-head">
+        <div class="ab-head__copy">
+          <p class="ab-eyebrow">${esc(CONTENT.eyebrow)}</p>
+          <h1 id="about-title">${esc(CONTENT.heading)}</h1>
+          <p class="ab-intro">${esc(CONTENT.intro)}</p>
+        </div>
+        <dl class="ab-card">
+          ${tape(1, 5)}
+          <p class="ab-card__no">Accession card · TJ·000</p>
+          ${CONTENT.card.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
+        </dl>
+      </header>
       <div class="ab-drawer">
         ${FOLDERS.map((f, i) => {
             const key = f.id.slice(3)
@@ -447,7 +469,7 @@ const read = (el) => {
     if (el) turn(el, true)
     thinkEl.classList.toggle("has-open", !!el)
 }
-thinkEl.addEventListener("click", (e) => {
+thinkEl?.addEventListener("click", (e) => {
     const el = e.target.closest(".ab-th")
     read(el && !el.classList.contains("is-open") ? el : null)
 })
@@ -465,8 +487,8 @@ const yarn = () => {
         }).join("")
     ;[2.5, 0].forEach((d, i) => thinkEl.querySelectorAll(".ab-yarn path")[i].setAttribute("d", line(d)))
 }
-new ResizeObserver(yarn).observe(thinkEl)
-addEventListener("keydown", (e) => e.key === "Escape" && thinkEl.classList.contains("has-open") && read(null))
+if (thinkEl) new ResizeObserver(yarn).observe(thinkEl)
+addEventListener("keydown", (e) => e.key === "Escape" && thinkEl?.classList.contains("has-open") && read(null))
 
 /* ------------------------------ the calendar (parked: only runs while its folder is in FOLDERS) ------------------------------ */
 
@@ -898,7 +920,7 @@ const lightbox = root.querySelector(".ab-lightbox")
 const lightboxBody = lightbox.querySelector(".ab-lightbox__body")
 let opener = null
 const wallEl = root.querySelector(".ab-wall")
-wallEl.addEventListener("click", (e) => {
+wallEl?.addEventListener("click", (e) => {
     const frame = e.target.closest(".ab-piece__frame")
     if (!frame) return
     const p = CONTENT.paintings[+frame.dataset.i]
@@ -918,7 +940,7 @@ lightbox.addEventListener("close", () => {
 })
 // the glare on the picture glass slides with the pointer
 if (matchMedia("(hover: hover)").matches && !reduced) {
-    wallEl.addEventListener("pointermove", (e) => {
+    wallEl?.addEventListener("pointermove", (e) => {
         const frame = e.target.closest(".ab-piece__frame")
         if (!frame) return
         const r = frame.getBoundingClientRect()
