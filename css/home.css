@@ -149,14 +149,12 @@ main:focus { outline: none; }
 }
 .intro__story.is-open { --w: 250px; --h: 196px; z-index: 3; }
 .intro__story--name.is-open { --w: 270px; --h: 282px; }
-/* one at each corner of me, clear of my face, the laptop and the tea. Each opens towards the middle, so it stays on the page */
+/* around me, clear of my face, the laptop and the tea. Each opens towards the middle, so it stays on the page */
 .intro__story--name { left: max(0px, calc(var(--x) + var(--pw) * 0.17 - 156px)); top: calc(var(--y) + var(--ph) * 0.06); }
 .intro__story--agents { right: max(0px, calc(100% - var(--x) - var(--pw) * 0.93 - 156px)); top: calc(var(--y) + var(--ph) * 0.125); }
 .intro__story--research { left: max(0px, calc(var(--x) + var(--pw) * 0.31 - 156px)); bottom: 0; }
-.intro__story--chai { right: max(0px, calc(100% - var(--x) - var(--pw) * 0.79 - 156px)); bottom: 0; }
 .intro__story--agents .note { --paper-c: #bdd2fb; }
 .intro__story--research .note { --paper-c: #ffe98a; }
-.intro__story--chai .note { --paper-c: #c6ebb2; }
 .intro__flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.1, 0.3, 1); }
 .intro__story.is-open .intro__flip { transform: rotateY(180deg); }
 /* the sides swap when the note is edge-on (Safari shows a hidden back mirrored if left to backface-visibility) */
@@ -250,16 +248,15 @@ main:focus { outline: none; }
     .intro__me { padding: 0 132px; }
 }
 @media (min-width: 1101px) and (max-height: 740px) {
-    .intro__story--research, .intro__story--chai { bottom: -34px; }
+    .intro__story--research { bottom: -34px; }
 }
-/* no room beside the portrait: two stickies above me, two below */
+/* no room beside the portrait: two stickies above me, one below */
 @media (max-width: 1100px) {
     .intro__me { height: 640px; padding: 154px 0; }
     .intro__story { --w: calc(50% - 6px); }
     .intro__story--name { left: 0; top: 0; }
     .intro__story--agents { right: 0; top: 0; }
-    .intro__story--research { left: 0; }
-    .intro__story--chai { right: 0; }
+    .intro__story--research { left: calc(50% - var(--w) / 2); transition-property: width, height, left; }
 }
 .nav__bar a:focus-visible, .nav__menu:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 

@@ -1,6 +1,6 @@
 // The opening screen. The words are plain HTML. It adds:
 //   the portrait     me in pixels (js/pixel-me.js). It only draws while someone is pointing at it
-//   the stickies     four around me, the pink one tells the story of my name: click to flip one, click again (or anywhere, or Escape) to flip it back
+//   the stickies     three around me, the pink one tells the story of my name: click to flip one, click again (or anywhere, or Escape) to flip it back
 //   the pixels       the page opens as pixels that gather into the hero, and a few stay behind it (js/intro-pixels.js)
 import { pixelMe, TALL } from "./pixel-me.js?v=3"
 import { sky, arrive } from "./intro-pixels.js?v=1"
