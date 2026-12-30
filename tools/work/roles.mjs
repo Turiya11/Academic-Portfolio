@@ -48,20 +48,26 @@ export const roles = {
             { d: "Show when sensing is limited", why: "Owners doubt the camera with sunglasses or a smudge, so the car says what it can't see, even if that feels weaker." },
         ],
     },
+    // what Turiya led and decided here is from their own answers (31 December 2026)
     dentigo: {
         title: "UX researcher and UI/UX designer",
         team: "3 members",
-        statement: "In a team of three, I worked across the research, the UX and the UI.",
+        own: true,
+        didTitle: "What I led",
+        statement: "In a team of three, I led the interviews, the comparison, the user flows and the UI.",
         did: [
-            { t: "Research", d: "With the team, spoke to dentists and lab technicians, and kept what they said apart from what they did." },
+            { t: "Interviews", d: "Spoke to dentists and lab technicians, and kept what they said apart from what they did." },
             { t: "Comparison", d: "Compared the ways clinics order today, including what calls and WhatsApp do well." },
-            { t: "UX and UI", d: "Worked on the five user flows and nine hi-fi screens that follow a case from order to delivery." },
+            { t: "User flows", d: "Designed five flows that follow a case from order to delivery." },
+            { t: "UI screens", d: "Designed the nine hi-fi screens and set how they look." },
+            { t: "Organising the team", d: "Organised the team's work over the eight weeks, and guided a teammate." },
+            { t: "Presenting", d: "Presented the finished project." },
         ],
         decisions: [
             { d: "Fix the coordination, not only the form", why: "A better order form alone would have moved the trouble one step along." },
             { d: "Track a case like a parcel", why: "Status was chased by phone, and every call interrupted the lab doing the work." },
-            { d: "Keep the first version small", why: "Patient records, appointments and a patient portal stayed out, so the case between clinic and lab came first." },
         ],
+        shared: "With the team, I also helped decide to keep the first version small. Patient records, appointments and a patient portal stayed out, so the case between clinic and lab came first.",
     },
     doodleverse: {
         title: "Spatial UX designer and prototyper",
