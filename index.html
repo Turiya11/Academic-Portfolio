@@ -24,6 +24,13 @@
                 })
             }
         </script>
+        <!-- the opening (js/intro-pixels.js) hides the hero until its pixels have gathered; not for a link to a section, the back button or reduced motion, and never for long -->
+        <script>
+            if (!location.hash && performance.getEntriesByType("navigation")[0]?.type !== "back_forward" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("is-arriving")
+                setTimeout(() => document.documentElement.classList.remove("is-arriving"), 4500)
+            }
+        </script>
         <script src="js/analytics.js" defer></script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Turiya Joshi, Product Designer</title>
@@ -39,7 +46,7 @@
         <link rel="preload" as="image" href="assets/images/turiya-parts.webp?v=2" type="image/webp" />
         <link rel="stylesheet" href="css/brand.css?v=4" />
         <link rel="stylesheet" href="css/styles.css?v=143" />
-        <link rel="stylesheet" href="css/home.css?v=17" />
+        <link rel="stylesheet" href="css/home.css?v=18" />
     </head>
     <body>
         <a class="skip" href="#work">Skip to selected work</a>
@@ -63,7 +70,7 @@
         </header>
 
         <main id="top" tabindex="-1">
-            <!-- the opening: who I am, readable straight away. js/intro.js only adds the pixel portrait and flips the sticky. -->
+            <!-- the opening: who I am, readable straight away. js/intro.js adds the pixel portrait, flips the stickies, and opens the page with pixels that gather into all this. -->
             <section class="intro" id="intro" aria-label="Introduction">
                 <div class="intro__inner">
                     <div class="intro__copy">
@@ -79,8 +86,8 @@
                     </div>
                     <div class="intro__me">
                         <canvas class="intro__portrait" width="227" height="379" role="img" aria-label="Turiya in pixel art: sunglasses on, a laptop in one hand and a mug of chai in the other"></canvas>
-                        <!-- a sticky: click to flip it over (js/intro.js) -->
-                        <button class="intro__story" type="button" aria-expanded="false">
+                        <!-- the stickies: click one to flip it over (js/intro.js) -->
+                        <button class="intro__story intro__story--name" type="button" aria-expanded="false">
                             <span class="intro__flip">
                                 <span class="note note--front">
                                     <span class="note__kick">Turiya?</span>
@@ -91,6 +98,42 @@
                                     <span class="story__line"><b>1.</b> literally, “the fourth.”</span>
                                     <span class="story__line"><b>2.</b> in Indian philosophy, a calm, pure awareness beyond being awake, dreaming, or in deep sleep.</span>
                                     <span class="note__kick">what's left when the thoughts blow away</span>
+                                </span>
+                            </span>
+                        </button>
+                        <button class="intro__story intro__story--agents" type="button" aria-expanded="false">
+                            <span class="intro__flip">
+                                <span class="note note--front">
+                                    <span class="note__kick">AI agents</span>
+                                    <span class="note__words">what if my user isn't a person?</span>
+                                </span>
+                                <span class="note note--back" aria-hidden="true">
+                                    <span class="note__kick">AI agents</span>
+                                    <span class="story__line">If an agent browses, books and buys for you, who am I designing the screen for?</span>
+                                </span>
+                            </span>
+                        </button>
+                        <button class="intro__story intro__story--research" type="button" aria-expanded="false">
+                            <span class="intro__flip">
+                                <span class="note note--front">
+                                    <span class="note__kick">on research</span>
+                                    <span class="note__words">ask why. then ask a real person.</span>
+                                </span>
+                                <span class="note note--back" aria-hidden="true">
+                                    <span class="note__kick">on research</span>
+                                    <span class="story__line">My favourite research findings are the ones that prove me wrong.</span>
+                                </span>
+                            </span>
+                        </button>
+                        <button class="intro__story intro__story--chai" type="button" aria-expanded="false">
+                            <span class="intro__flip">
+                                <span class="note note--front">
+                                    <span class="note__kick">always</span>
+                                    <span class="note__words">runs on chai</span>
+                                </span>
+                                <span class="note note--back" aria-hidden="true">
+                                    <span class="note__kick">always</span>
+                                    <span class="story__line">This whole site was made on chai. You can probably tell.</span>
                                 </span>
                             </span>
                         </button>
@@ -261,11 +304,11 @@
             </div>
         </footer>
 
-        <script src="js/intro.js?v=2" type="module"></script>
+        <script src="js/intro.js?v=3" type="module"></script>
         <script src="js/work.js?v=39" type="module"></script>
         <script src="js/about.js?v=69" type="module"></script>
         <script src="js/nav.js?v=31" type="module"></script>
         <!-- everything further down the page arrives after the first screen: js/later.js -->
-        <script src="js/later.js?v=12" type="module"></script>
+        <script src="js/later.js?v=13" type="module"></script>
     </body>
 </html>

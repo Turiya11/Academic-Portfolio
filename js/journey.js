@@ -426,5 +426,5 @@ addEventListener("resize", () => {
     apply((cur = goal = progress()))
 })
 
-// card heights depend on the web fonts: fit again once they have loaded
-document.fonts?.ready.then(() => geo && fitCards())
+// card heights depend on the web fonts: fit again once they have loaded. That can lay everything out again, so put it back in place
+document.fonts?.ready.then(() => geo && (fitCards(), apply(cur)))
