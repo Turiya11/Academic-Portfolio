@@ -4,7 +4,7 @@
 export const read = {
     pip: {
         data: [
-            "I wanted two views of the same problem: how common it is, and what it feels like from the inside. A survey of 46 students gave me the first. Eighteen interviews gave me the second, and a small recall experiment let me watch forgetting happen instead of only hearing about it.",
+            "I wanted two views of the same problem: how common it is, and what it feels like from the inside. A survey of 46 students gave me the first. Eighteen interviews gave me the second, though only the two I recorded and coded count as evidence here. A small recall pilot then showed what people write down after looking at a busy screen.",
             "The cue question changed the direction of the project. Seeing something related was named by 38 of 46 and a person mentioning it by 33, while only 8 named an alarm. The tool built for the job was close to the bottom of the list.",
             "The published studies point the same way, with a caution. Gilbert (2015) found that setting external reminders did improve performance on delayed intentions. So reminders aren't useless. What I took from the two together is that the kind of cue, and its timing, matter more than having one at all.",
         ],
