@@ -2,6 +2,28 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
+        <!-- a refresh starts again at the hero, wherever the page was; links to a section and the back button keep their place -->
+        <script>
+            if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+                history.scrollRestoration = "manual"
+                if (location.hash) history.replaceState(history.state, "", location.pathname + location.search)
+                // Chrome can still jump to the old place while the page loads: hold the top until it has settled, or until someone scrolls
+                let hold = true
+                const top = () => hold && scrollY && scrollTo({ top: 0, behavior: "instant" })
+                const free = () => (hold = false)
+                addEventListener("scroll", top)
+                for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, free, { once: true, passive: true })
+                document.addEventListener("DOMContentLoaded", top)
+                addEventListener("load", () => {
+                    top()
+                    setTimeout(() => {
+                        free()
+                        removeEventListener("scroll", top)
+                        history.scrollRestoration = "auto"
+                    }, 600)
+                })
+            }
+        </script>
         <script src="js/analytics.js" defer></script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Turiya Joshi, UX Designer</title>
