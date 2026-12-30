@@ -78,21 +78,26 @@ export const roles = {
             { d: "Shrink a ring as the finger nears the board", why: "A virtual surface can't be felt, so the hand needs another way to know it's close." },
         ],
     },
+    // what Turiya led and decided here is from their own answers (31 December 2026)
     "3tflow": {
         title: "Product Design Intern",
         team: "2 members",
-        statement: "As one of two designers, I take flows from the first question to the reviewed screen, for five user roles.",
+        own: true,
+        didTitle: "What I led",
+        statement: "In a team of two designers, I led the research, the ticket flows, the Reports module and the design system.",
         did: [
-            { t: "Product flows", d: "Designed end-to-end flows for ticket routing, agent allocation and onboarding, and cut assigning a ticket from six steps to three." },
-            { t: "Design system and reports", d: "Set up the design system, and structured the Reports module around ticket aging, SLA compliance, time logs and workload." },
             { t: "Research", d: "Compared six competing tools, audited the old task form and mapped 17 pain points by role." },
-            { t: "Working with others", d: "Refined the designs in reviews with product managers, developers and QA, across 20 sprints." },
+            { t: "Ticket flows", d: "Designed ticket routing, agent allocation and onboarding end to end, for five user roles." },
+            { t: "Reports module", d: "Structured it around ticket aging, SLA compliance, time logs and workload, so managers can check status themselves." },
+            { t: "Design system", d: "Set it up and decided how its components work, so tickets, tasks and timesheets stay consistent." },
+            { t: "Design reviews", d: "Ran the reviews with product managers, developers and QA, and presented the designs, across 20 sprints." },
+            { t: "Handoff and guidance", d: "Walked developers through the designs, answered their questions, and guided a teammate's work." },
         ],
         decisions: [
-            { d: "Suggest, don't decide", why: "The system can rank, group and warn. The support agent keeps the final call." },
-            { d: "Start at intake", why: "A wrong category becomes a mixed queue for the agent and a reassignment for the admin. Fixing the form helps people who never see it." },
-            { d: "Put the context and the clock on the ticket", why: "Agents were spending 20–40 seconds on each ticket only to gather its context." },
+            { d: "Cut assigning a ticket from six steps to three", why: "Unassigned tickets are now flagged in the queue, with Assign beside each one." },
+            { d: "Suggest, don't decide", why: "Priority isn't the same as impact. The system can rank, group and warn, and the support agent keeps the final call." },
         ],
+        shared: "With the other designer, I also helped decide to fix the ticket form first, because a wrong category causes trouble for everyone after it, and to put the context and the SLA clock on every ticket.",
     },
     encora: {
         title: "UX Design Intern",

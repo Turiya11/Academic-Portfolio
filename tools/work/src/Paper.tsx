@@ -16,7 +16,7 @@ export type Methods = {
 }
 export type NoteGroup = { label: string; notes: string[] }
 export type Gaps = { statement: string; rows: { gap: string; seen: string; fix: string; how: string }[]; note?: string; howLabel?: string } // howLabel: for a design that hasn't been tested, where "closes the gap" would claim too much
-export type Role = { title: string; team: string; statement: string; did: { t: string; d: string }[]; decisions: { d: string; why: string }[] }
+export type Role = { title: string; team: string; statement: string; did: { t: string; d: string }[]; decisions: { d: string; why: string }[]; own?: boolean; didTitle?: string; shared?: string } // own: on a team, these decisions were Turiya's; shared: the ones made together
 export type Annotated = {
     title: string
     text: string
@@ -64,7 +64,8 @@ const CSS = `
 .pp-calls li{display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;border-radius:22px;background:var(--rk,var(--ai));color:#fff}
 .pp-calls b{font-size:var(--t-sec);font-weight:600;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
 .pp-calls span{font-size:var(--t-body);line-height:1.5}
-@media (min-width:1041px){.pp-did.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){.pp-calls.n2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1041px){.pp-did.n6,.pp-did.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* tables: a rule above, a rule below, hairlines between */
 .pp-tw{overflow-x:auto}
 .pp-table{width:100%;min-width:720px;border-collapse:collapse;text-align:left;font-size:var(--t-body);line-height:1.5}
@@ -157,7 +158,7 @@ export const MyRole = ({ r }: { r: Role }) => (
     <>
         <p className="pp-lead">{r.statement}</p>
         <div className="pp-block">
-            <h3 className="pp-h3">What I did</h3>
+            <h3 className="pp-h3">{r.didTitle || "What I did"}</h3>
             <dl className={`pp-pane pp-did n${r.did.length}`}>
                 {r.did.map((x) => (
                     <div key={x.t}>
@@ -168,8 +169,8 @@ export const MyRole = ({ r }: { r: Role }) => (
             </dl>
         </div>
         <div className="pp-block">
-            <h3 className="pp-h3">{r.team === "Individual" ? "Decisions I made" : "Decisions I helped make"}</h3>
-            <ul className="pp-calls">
+            <h3 className="pp-h3">{r.own || r.team === "Individual" ? "Decisions I made" : "Decisions I helped make"}</h3>
+            <ul className={`pp-calls n${r.decisions.length}`}>
                 {r.decisions.map((x) => (
                     <li key={x.d}>
                         <b>{x.d}</b>
@@ -177,6 +178,7 @@ export const MyRole = ({ r }: { r: Role }) => (
                     </li>
                 ))}
             </ul>
+            {r.shared ? <p className="pp-p">{r.shared}</p> : null}
         </div>
     </>
 )
