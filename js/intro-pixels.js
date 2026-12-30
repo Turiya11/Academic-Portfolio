@@ -13,6 +13,8 @@ const ink = (r, g, b, a = 255) => ((a << 24) | (b << 16) | (g << 8) | r) >>> 0
 
 // 4x4 ordered dither, the same pattern as the timeline's clouds
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16)
+// the same at 8x8, for a sky with only a few pixels in it
+const FINE = Array.from({ length: 64 }, (_, i) => BAYER[((i >> 3) & 3) * 4 + (i & 3)] + ([0, 2, 3, 1][(i >> 5) * 2 + ((i >> 2) & 1)] - 1.5) / 64)
 
 // soft cloud noise, made once and tiled
 const NW = 256, NH = 128
@@ -60,7 +62,7 @@ function layer(hero, name) {
 
 export function sky(hero, calm) {
     const l = layer(hero, "intro__pixels--sky")
-    const FAINT = 34, LIT = 120 // how solid a pixel is out of 255: anywhere, and right at the pointer
+    const FAINT = 26, LIT = 62 // how solid a pixel is out of 255: anywhere, and right at the pointer
     const REACH = 30 // squares around the pointer
     const pointer = { x: 0, y: 0, to: 0, near: 0 }
     let on = false, running = false, last = 0
@@ -71,12 +73,12 @@ export function sky(hero, calm) {
         for (let y = 0; y < h; y++)
             for (let x = 0; x < w; x++) {
                 const n = noise[((y * 1.4) & (NH - 1)) * NW + ((x + t) & (NW - 1))]
-                let d = 0.15 * smooth(0.46, 0.72, n), glow = 0
+                let d = 0.075 * smooth(0.46, 0.74, n), glow = 0
                 if (pointer.near > 0.02) {
                     const q = Math.hypot(x - pointer.x, y - pointer.y) / REACH
-                    if (q < 1) d += 0.5 * (glow = pointer.near * (1 - q) * (1 - q))
+                    if (q < 1) d += 0.26 * (glow = pointer.near * (1 - q) * (1 - q))
                 }
-                px[y * w + x] = d > BAYER[(y & 3) * 4 + (x & 3)] ? ink(...LAVENDER, FAINT + LIT * glow) : 0
+                px[y * w + x] = d > FINE[(y & 7) * 8 + (x & 7)] ? ink(...LAVENDER, FAINT + LIT * glow) : 0
             }
         l.show()
     }

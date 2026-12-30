@@ -3,7 +3,7 @@
 //   the stickies     three around me, the pink one tells the story of my name: click to flip one, click again (or anywhere, or Escape) to flip it back
 //   the pixels       the page opens as pixels that gather into the hero, and a few stay behind it (js/intro-pixels.js)
 import { pixelMe, TALL } from "./pixel-me.js?v=3"
-import { sky, arrive } from "./intro-pixels.js?v=1"
+import { sky, arrive } from "./intro-pixels.js?v=2"
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
 const box = document.querySelector(".intro__me")
