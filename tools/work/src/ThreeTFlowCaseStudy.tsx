@@ -203,7 +203,7 @@ function ConceptMap(p: { tickets: string[]; suggestion: string; badge: string })
 type Field = [string, string, string, boolean?]
 const FIELDS: Field[] = [
     ["title", "Sidebar · Title", "3TFlow"],
-    ["role", "Sidebar · Role", "UX design intern"],
+    ["role", "Sidebar · Role", "Product design intern"],
     ["roleNote", "Sidebar · Role note", "SSK Technologies"],
     ["timeline", "Sidebar · Timeline", "[Timeline]"],
     ["projectType", "Overview · Project type", "Enterprise product design · internship"],
