@@ -37,15 +37,15 @@ const CSS = `
 .rl-flow{display:grid;grid-template-columns:var(--cols);align-items:stretch;margin:0;padding:0;list-style:none}
 .rl-step{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px var(--edge)}
 .rl-step i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rk,var(--ai));color:#fff;font-size:var(--t-small);font-style:normal;font-weight:600}
-.rl-step b{font-size:var(--t-body);font-weight:600}
-.rl-step p{margin:0;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
+.rl-step b{font-size:var(--t-h4);font-weight:600}
+.rl-step p{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
 .rl-step em{align-self:flex-start;margin-top:auto;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--ai) 12%,#fff);color:var(--ai);font-size:var(--t-label);font-weight:600;font-style:normal}
 .rl-flow .pp-arrow{align-self:center;margin:0 4px}
-.rl-refs{margin:0;padding:0 0 0 28px;max-width:80ch;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.55;color:var(--soft)}
+.rl-refs{margin:0;padding:0 0 0 28px;max-width:80ch;display:flex;flex-direction:column;gap:10px;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
 .rl-refs a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .rl-table{width:100%;border-collapse:collapse;text-align:left}
 .rl-table th,.rl-table td{padding:14px 20px 14px 0;vertical-align:top;font-size:var(--t-body);line-height:1.5}
-.rl-table thead th{padding:11px 20px 11px 0;border-top:1.5px solid var(--ink);font-size:15px;font-weight:600}
+.rl-table thead th{padding:11px 20px 11px 0;border-top:1.5px solid var(--ink);font-size:var(--t-label);font-weight:600}
 .rl-table tbody tr:last-child>*{border-bottom:1.5px solid var(--ink)}
 .rl-table tbody th{width:36%;font-weight:600}
 .rl-table tbody td{color:var(--soft)}
@@ -56,7 +56,7 @@ const CSS = `
 .rl-lv{display:flex;gap:4px;margin-top:8px}
 .rl-lv i{width:22px;height:6px;border-radius:3px;background:rgba(30,35,60,.14)}
 .rl-lv i.f{background:var(--ai)}
-.rl-limits{margin:0;padding:0 0 0 20px;max-width:74ch;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.6}
+.rl-limits{margin:0;padding:0 0 0 20px;max-width:74ch;display:flex;flex-direction:column;gap:12px;font-size:var(--t-prose);line-height:1.6}
 .rl-limits li::marker{color:var(--ai)}
 .rl-tag{display:inline-block;vertical-align:3px;letter-spacing:0;padding:4px 12px;border-radius:999px;border:1.5px dashed var(--ai);color:var(--ai);font-size:var(--t-label);font-weight:600}
 .rl-p{margin:0;max-width:74ch;font-size:var(--t-body);line-height:1.5}
@@ -64,7 +64,7 @@ const CSS = `
 .rl-abc{display:grid;grid-template-columns:var(--cols);align-items:center;margin:0;padding:0;list-style:none}
 .rl-tool{display:flex;flex-direction:column;align-items:center;align-self:stretch;gap:6px;padding:22px 16px;border-radius:18px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px var(--edge);text-align:center}
 .rl-tool svg{width:76px;height:60px;color:var(--ai)}
-.rl-tool b{font-size:var(--t-body);font-weight:600;line-height:1.35}
+.rl-tool b{font-size:var(--t-h4);font-weight:600;line-height:1.35}
 .rl-tool b span{color:var(--ai)}
 .rl-abc + .rl-abc{margin-top:22px}
 .rl-tool small{font-size:var(--t-small);line-height:1.45;color:var(--soft)}

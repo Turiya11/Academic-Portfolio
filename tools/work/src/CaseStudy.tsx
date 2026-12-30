@@ -2,6 +2,7 @@
 // discussion and future work. paper.mjs decides what goes in which section; the numbering is automatic (src/Paper.tsx).
 // Every screen is a video (tools/work/video/) or an annotated still, and every figure opens or plays in place.
 import * as React from "react"
+import Figure from "./Figure.tsx"
 import JourneyMap, { type Persona } from "./JourneyMap"
 import ResearchChapter, { Blocks, ChapterStyle, OpenFigure, type Block, type Chapter } from "./ResearchChapters"
 import Build, { BuildStyle, Shots, type Step, type Shot } from "./Build"
@@ -51,9 +52,12 @@ const IDEATION = ["Sketches", "Lo-fi", "Iteration"] // build steps that belong t
 const ORDER = ["Key insights", "User pain points"] // insights close the findings; pain points sit after the data
 
 const CSS = `
-.cs{--edge:rgba(255,255,255,.78);--rail:228px;--gut:clamp(16px,2.6vw,40px);
+/* type: one family (Mona Sans) in three loaded weights (400, 500, 600) and one scale for every work page.
+   prose 18, card titles 18, text and tables 16, captions and labels 14; headings and leads below. */
+.cs{--t-lead2:clamp(20px,1.7vw,24px);--t-sec:clamp(23px,2vw,28px);--t-prose:18px;--t-h4:18px;--t-label:14px;--edge:rgba(255,255,255,.78);--rail:228px;--gut:clamp(16px,2.6vw,40px);
   min-height:100vh;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;
   background:radial-gradient(circle at 88% 120px,rgba(255,217,163,.55) 0,rgba(255,217,163,0) 260px),linear-gradient(180deg,#BFD9FF 0,#EAF3FF 900px,#DAD8FF 45%,#F8E9F2 75%,#F3EEE2 100%)}
+:where(.cs) :is(b,strong){font-weight:600}
 .cs a{color:inherit;text-decoration:none}
 .cs :focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:6px}
 .cs-rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);padding:34px 18px 28px 30px;display:flex;flex-direction:column;justify-content:center;z-index:4}
@@ -72,8 +76,8 @@ const CSS = `
 .cs-top{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 .cs-top h1{margin:0;font-size:var(--t-display);font-weight:600;letter-spacing:var(--ls-display);line-height:1}
 .cs-top h1.long{line-height:1}
-.cs-top .cs-head{margin:16px 0 0;max-width:46ch;font-size:clamp(20px,1.8vw,25px);font-weight:500;letter-spacing:-.012em;line-height:1.4}
-.cs-meta{margin:0 0 14px;font-size:17px;font-weight:500;color:var(--ai)}
+.cs-top .cs-head{margin:16px 0 0;max-width:46ch;font-size:var(--t-lead2);font-weight:500;letter-spacing:-.012em;line-height:1.4}
+.cs-meta{margin:0 0 14px;font-size:var(--t-h4);font-weight:500;color:var(--ai)}
 /* phone screens as a hero: the same wide frame as a video hero, with the main screen in the middle and one either side */
 .cs-stage{position:relative;box-sizing:border-box;width:100%;max-width:calc(100vh * var(--ar));aspect-ratio:var(--ar);display:flex;align-items:center;justify-content:center;gap:5%;border-radius:clamp(12px,1.4vw,20px);overflow:hidden;background:radial-gradient(60% 90% at 50% 55%,color-mix(in srgb,var(--ai) 30%,#fff),transparent),linear-gradient(160deg,#fff6f2,color-mix(in srgb,var(--ai) 22%,#fff));box-shadow:0 0 0 1px rgba(40,50,90,.08),0 32px 64px -32px rgba(40,50,110,.5)}
 .cs-stage .cs-clip{flex:none;width:23%}
@@ -83,7 +87,7 @@ const CSS = `
 .cs .cs-live:hover,.cs .cs-live:focus-visible{background:rgba(255,255,255,.8);gap:12px}
 .cs-live:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 .cs-live i{width:7px;height:7px;border-radius:50%;background:#34c75a;box-shadow:0 0 0 3px rgba(52,199,90,.18)}
-.cs-live span{font-size:1.05em}
+.cs-live span{font-size:1em}
 .cs-live .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cs-small{margin:0;font-size:var(--t-small);font-weight:400;line-height:1.5;color:var(--soft)}
 .cs-small a{text-decoration:underline;text-underline-offset:3px}
@@ -91,7 +95,7 @@ const CSS = `
 .cs-nda svg{flex:none;width:24px;height:24px;margin-top:1px}
 .cs-card{padding:clamp(20px,2vw,28px);border-radius:22px;border:1px solid var(--edge);background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 18px 36px -24px rgba(60,70,170,.3);display:flex;flex-direction:column;gap:12px}
 .cs-card p{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
-.cs-card .cs-eye{margin:0;font-size:16.5px;font-weight:600;line-height:1.35;color:var(--ai)}
+.cs-card .cs-eye{margin:0;font-size:var(--t-h4);font-weight:600;line-height:1.35;color:var(--ai)}
 .cs-clip{position:relative;width:100%;margin:0;border-radius:clamp(12px,1.4vw,20px);overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(40,50,90,.08),0 32px 64px -32px rgba(40,50,110,.5);line-height:0;cursor:pointer}
 .cs-clip video{display:block;width:100%;height:auto;object-fit:cover}
 .cs-clip.wide{max-width:calc(100vh * var(--ar))}
@@ -101,7 +105,7 @@ const CSS = `
 .cs-clip.phone{border-radius:clamp(18px,2.2vw,30px)}
 .cs-clip.phone video{aspect-ratio:618/1376}
 .cs-ctrl{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;line-height:1}
-.cs-ctrl button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 10px;border:0;border-radius:999px;background:rgba(20,24,40,.62);color:#fff;font:600 13px/1 'Mona Sans',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cs-ctrl button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 10px;border:0;border-radius:999px;background:rgba(20,24,40,.62);color:#fff;font:600 14px/1 var(--sans);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .cs-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
 .cs-ph{display:flex;flex-direction:column;gap:10px;min-width:0}
 .cs-phones .cs-clip{max-width:calc(92vh * 0.449);margin:0 auto}
@@ -113,12 +117,13 @@ const CSS = `
 .cs-lb-head{flex:none;display:flex;align-items:center;gap:10px;padding:14px clamp(16px,2.4vw,28px);border-bottom:1px solid rgba(30,35,60,.1)}
 .cs-lb-head h3{flex:1;min-width:0;margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:var(--ls-h3);line-height:1.25}
 .cs-lb-head small{flex:none;font-size:var(--t-small);font-weight:500;color:var(--quiet)}
-.cs-lb-btn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(30,35,60,.08);color:var(--ink);font-size:19px;line-height:1;cursor:pointer}
+.cs-lb-btn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(30,35,60,.08);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 .cs-lb-btn:hover{background:rgba(30,35,60,.15)}
 .cs-lb-btn:disabled{opacity:.35;cursor:default}
 .cs-lb-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2vw,24px)}
 .cs-lb-body:focus{outline:none}
 .cs-lb-body{display:flex;flex-direction:column}
+.cs-lb-body .fig-svg{flex-shrink:0;width:100%;margin:auto 0;border-radius:12px;overflow:hidden}
 .cs-lb-body img{display:block;flex-shrink:0;width:100%;height:auto;margin:auto 0;border-radius:12px}
 @media (max-width:680px){.cs-lb{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.cs-lb-head small{display:none}}
 @media (prefers-reduced-motion:reduce){.cs-lb[open]{animation:none}}
@@ -137,6 +142,7 @@ const CSS = `
   .cs-back{position:fixed;top:24px;left:var(--gut);z-index:5;display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 }
 @media (max-width:680px){
+  .cs{--t-prose:17px}
   .cs-stage{aspect-ratio:auto;padding:24px}
   .cs-stage .cs-clip{width:min(100%,260px)}
   .cs-stage .cs-clip.side{display:none}
@@ -662,7 +668,7 @@ export default function CaseStudy(p: Props) {
                                 </button>
                             </header>
                             <div className="cs-lb-body" ref={lbBody} tabIndex={0}>
-                                <img src={sharp === shot ? shots[shot].src : thumb(shots[shot].src)} alt={shots[shot].label} />
+                                <Figure src={sharp === shot ? shots[shot].src : thumb(shots[shot].src)} alt={shots[shot].label} />
                             </div>
                         </>
                     ) : null}

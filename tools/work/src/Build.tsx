@@ -28,7 +28,7 @@ const CSS = `
 .bd-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:start}
 .bd-set.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bd-set.phones{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
-.bd-set.phones .bd-shot small{font-size:13.5px;line-height:1.35}
+.bd-set.phones .bd-shot small{font-size:var(--t-small);line-height:1.35}
 .bd-set.phones .bd-frame img{filter:drop-shadow(0 10px 16px rgba(40,50,110,.18))}
 .bd-shot{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
 .bd-frame{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(40,50,90,.08),0 24px 44px -30px rgba(40,50,110,.55);transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s}
@@ -60,8 +60,8 @@ const CSS = `
 .bd-sw div{display:flex;flex-direction:column;gap:6px;min-width:0}
 .bd-sw b{display:block;height:58px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(20,20,40,.08);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .bd-sw div:hover b{transform:translateY(-3px) scale(1.04)}
-.bd-sw span{font-size:12px;font-weight:600;line-height:1.2;color:var(--ink)}
-.bd-sw code{font:500 12.5px/1.3 var(--sans);color:var(--quiet)}
+.bd-sw span{font-size:var(--t-label);font-weight:600;line-height:1.2;color:var(--ink)}
+.bd-sw code{font:500 14px/1.3 var(--sans);color:var(--quiet)}
 .bd-type{display:flex;flex-direction:column;gap:14px}
 .bd-type + .bd-type{padding-top:18px;border-top:1px solid rgba(30,35,60,.1)}
 .bd-aa{display:flex;align-items:flex-end;gap:14px}
@@ -70,7 +70,7 @@ const CSS = `
 .bd-aa p strong{display:block;font-size:var(--t-body);color:var(--ink)}
 .bd-scale{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .bd-scale li{display:flex;align-items:baseline;gap:12px;min-width:0}
-.bd-scale small{flex:none;width:100px;white-space:nowrap;font:500 12.5px/1.3 var(--sans);color:var(--quiet)}
+.bd-scale small{flex:none;width:132px;white-space:nowrap;font:500 14px/1.3 var(--sans);color:var(--quiet)}
 .bd-scale span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.2;color:var(--ink)}
 @media (max-width:900px){
   .bd-sg{grid-template-columns:1fr}

@@ -17,22 +17,22 @@ const CSS = `
 @media (min-width:761px){.sd-loops>:first-child:nth-last-child(4),.sd-loops>:first-child:nth-last-child(4)~*{grid-column:span 1}.sd-loops:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sd-loop{display:flex;flex-direction:column;gap:6px;margin:0;padding:14px 14px 16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.07),0 18px 36px -26px rgba(30,35,60,.4)}
 .sd-loop svg{display:block;width:100%;height:auto}
-.sd-loop b{font-size:var(--t-body);font-weight:600}
-.sd-loop p{margin:0;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
+.sd-loop b{font-size:var(--t-h4);font-weight:600}
+.sd-loop p{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
 .sd-kind{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-label);font-weight:600}
 .sd-kind.R{color:#c0473f}.sd-kind.B{color:#2b7a5b}
 .sd-arc{fill:none;stroke:#3b3f55;stroke-width:1.8}
 .sd-sign circle{fill:#fff;stroke:#3b3f55;stroke-width:1.4}
-.sd-sign text{font:700 15px/1 var(--sans);fill:#3b3f55}
+.sd-sign text{font:600 14px/1 var(--sans);fill:#3b3f55}
 .sd-var rect{fill:#f6f5f2;stroke:rgba(30,35,60,.14)}
 .sd-var text{font:500 14px/1.15 var(--sans);fill:var(--ink)}
 .sd-var.lv rect{fill:var(--ai);stroke:none}
 .sd-var.lv text{fill:#fff;font-weight:600}
-.sd-lvtag,.sd-var.lv .sd-lvtag{font:600 11px/1 var(--sans);letter-spacing:.1em;fill:var(--ai)}
-.sd-mid{font:700 30px/1 var(--sans)}
+.sd-lvtag,.sd-var.lv .sd-lvtag{font:600 12px/1 var(--sans);letter-spacing:.04em;fill:var(--ai)}
+.sd-mid{font:600 30px/1 var(--sans)}
 .sd-mid.R{fill:#c0473f}.sd-mid.B{fill:#2b7a5b}
-.sd-midsub{font:600 10px/1 var(--sans);letter-spacing:.12em;fill:#8a8a99}
-.sd-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:var(--t-small);color:var(--soft)}
+.sd-midsub{font:600 11px/1 var(--sans);fill:#6f6f80}
+.sd-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:var(--t-body);color:var(--soft)}
 .sd-legend b{color:var(--ink)}
 `
 

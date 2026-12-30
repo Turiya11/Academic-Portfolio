@@ -45,31 +45,33 @@ const CSS = `
 .ps{display:flex;flex-direction:column;gap:22px;--ink2:#0B0A1A;--panel:#1A1333;--pp:#7C3AED;--lp:#B794F6;--np:#FF7EDB;--tg:#00D1C1;--ar:#FF6B8A;--sf:#C9C6E3}
 .ps-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .ps-why li{display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;border-radius:20px;border:1px solid var(--edge);background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 18px 36px -24px rgba(60,70,170,.3)}
-.ps-why b{font-size:var(--t-body);font-weight:600;line-height:1.3}
-.ps-why p{margin:0;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
+.ps-why b{font-size:var(--t-h4);font-weight:600;line-height:1.3}
+.ps-why p{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
 .ps-why i{display:block;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,transparent 9%),linear-gradient(135deg,var(--np),var(--lp));box-shadow:0 0 14px rgba(255,126,219,.55)}
 .ps-scroll{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;border-radius:28px}
-.ps-board{min-width:1080px;display:flex;flex-direction:column;gap:18px;padding:clamp(18px,2vw,26px);border-radius:28px;background:#F5F2EA;box-shadow:0 0 0 1px rgba(30,35,60,.06),0 30px 60px -40px rgba(30,35,60,.45);font-family:"Montserrat",var(--sans)}
+.ps-board{min-width:1080px;display:flex;flex-direction:column;gap:18px;padding:clamp(18px,2vw,26px);border-radius:28px;background:#F5F2EA;box-shadow:0 0 0 1px rgba(30,35,60,.06),0 30px 60px -40px rgba(30,35,60,.45)}
+/* the board speaks in the page's Mona Sans; only Pip's own type and components are set in Montserrat */
+.ps-type strong,.ps-b,.ps-row,.ps-chips,.ps-field,.ps-tabs,.ps-orbcard{font-family:"Montserrat",var(--sans)}
 .ps-top{display:grid;grid-template-columns:330px 1fr 290px;gap:18px;align-items:stretch}
 .ps-dark{border-radius:20px;background:var(--ink2);color:#F8F8FF;padding:20px 20px 18px}
-.ps-h{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lp)}
+.ps-h{margin:0 0 12px;font-size:var(--t-label);font-weight:600;color:var(--lp)}
 .ps-tok{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:4px 12px;padding:6px 0}
 .ps-tok i{width:34px;height:34px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.ps-tok b{display:block;font-size:14px;font-weight:600;line-height:1.15}
-.ps-tok span{display:block;font-size:11.5px;color:var(--sf);opacity:.85}
-.ps-tok code{font:500 12px/1 "Montserrat",var(--sans);color:var(--sf)}
-.ps-stk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--sf)}
+.ps-tok b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.ps-tok span{display:block;font-size:14px;line-height:1.3;color:var(--sf);opacity:.85}
+.ps-tok code{font:500 14px/1 var(--sans);color:var(--sf)}
+.ps-stk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--sf)}
 .ps-stk i{width:30px;height:30px;border-radius:6px}
 .ps-grad{display:flex;gap:10px;margin-top:12px}
-.ps-grad div{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--sf)}
+.ps-grad div{flex:1;display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--sf)}
 .ps-grad i{height:26px;border-radius:999px}
 .ps-pip{position:relative;display:flex;flex-direction:column;border-radius:20px;background:radial-gradient(120% 90% at 50% 20%,#241a45 0,#120f26 55%,#0B0A1A 100%);overflow:hidden;min-height:470px}
 .ps-pip .ps-h{position:absolute;left:20px;top:18px;z-index:2}
 .ps-pip .ps-mv{flex:1;width:100%;min-height:400px;margin:38px 0 34px}
 .ps-pip model-viewer{background:transparent;--poster-color:transparent}
 .ps-stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff7 50%,transparent),radial-gradient(1.4px 1.4px at 86% 64%,#fff6 50%,transparent),radial-gradient(1px 1px at 30% 80%,#fff6 50%,transparent),radial-gradient(1.2px 1.2px at 55% 40%,#fff5 50%,transparent),radial-gradient(1px 1px at 8% 58%,#fff5 50%,transparent),radial-gradient(1px 1px at 92% 30%,#fff7 50%,transparent);pointer-events:none}
-.ps-pip p{position:absolute;left:20px;right:20px;bottom:14px;margin:0;font-size:12px;line-height:1.4;color:var(--sf);z-index:2}
-.ps-load{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--sf)}
+.ps-pip p{position:absolute;left:20px;right:20px;bottom:14px;margin:0;font-size:14px;line-height:1.4;color:var(--sf);z-index:2}
+.ps-load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--sf)}
 .ps-right{display:flex;flex-direction:column;gap:14px}
 .ps-orbs{display:flex;justify-content:space-around;align-items:center;padding:16px 10px;border:1.5px dashed rgba(124,58,237,.55);border-radius:12px}
 .ps-orb{width:30px;height:30px;border-radius:50%;box-shadow:0 0 14px var(--g)}
@@ -84,22 +86,22 @@ const CSS = `
 .ps-glows{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .ps-glow{display:flex;flex-direction:column;gap:8px}
 .ps-glow div{display:grid;place-items:center;height:110px;border-radius:16px;background:var(--ink2)}
-.ps-glow span{font-size:12px;font-weight:500;color:#4b4760}
+.ps-glow span{font-size:14px;font-weight:500;color:#4b4760}
 .ps-glow i{display:block}
 .ps-mid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
 .ps-type{display:flex;flex-direction:column;gap:6px}
 .ps-type div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.ps-type span{font-size:11.5px;color:var(--sf);line-height:1.3}
+.ps-type span{font-size:14px;color:var(--sf);line-height:1.3}
 .ps-type strong{color:#F8F8FF;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-rules{display:flex;flex-direction:column;gap:10px}
 .ps-rules div{padding:14px 16px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(183,148,246,.18)}
-.ps-rules b{display:block;margin-bottom:5px;font-size:13px;font-weight:600;color:#F8F8FF}
-.ps-rules p{margin:0;font-size:12px;line-height:1.55;color:var(--sf)}
+.ps-rules b{display:block;margin-bottom:5px;font-size:16px;font-weight:600;color:#F8F8FF}
+.ps-rules p{margin:0;font-size:14px;line-height:1.5;color:var(--sf)}
 .ps-comp{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;align-items:start}
 .ps-cell{display:flex;flex-direction:column;gap:10px}
-.ps-cell > span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lp)}
+.ps-cell > span{font-size:var(--t-label);font-weight:600;color:var(--lp)}
 .ps-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(183,148,246,.16)}
-.ps-row .o{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--np),var(--lp));box-shadow:0 0 14px rgba(255,126,219,.6);font-size:14px;font-weight:700;color:#2a0f2a}
+.ps-row .o{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--np),var(--lp));box-shadow:0 0 14px rgba(255,126,219,.6);font-size:14px;font-style:normal;font-weight:700;color:#2a0f2a}
 .ps-row b{display:block;font-size:13.5px;font-weight:600;color:#F8F8FF}
 .ps-row small{display:block;font-size:11.5px;color:var(--sf)}
 .ps-row em{margin-left:auto;padding:4px 10px;border-radius:999px;font-style:normal;font-size:11px;font-weight:500;color:var(--tg);box-shadow:inset 0 0 0 1px rgba(0,209,193,.5)}

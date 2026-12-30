@@ -36,7 +36,7 @@ const CSS = `
 .jm-route{position:relative;grid-column:2/-1}
 .jm-axis{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;margin:0;font-size:var(--t-label);font-weight:600;color:var(--quiet)}
 .jm-emoji{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:2px solid var(--a);font-size:24px;line-height:1;box-shadow:0 8px 16px -8px rgba(40,40,90,.6)}
-.jm-feel{margin:0;font-size:var(--t-small);font-weight:400;font-style:italic;line-height:1.5;color:var(--ink)}
+.jm-feel{margin:0;font-size:var(--t-small);font-weight:400;line-height:1.5;color:var(--ink)}
 .jm-route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .jm-route path{fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:jm-draw 1.1s cubic-bezier(.4,0,.2,1) .1s forwards}
 @keyframes jm-draw{to{stroke-dashoffset:0}}
