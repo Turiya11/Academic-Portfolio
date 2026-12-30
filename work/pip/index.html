@@ -1,124 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pip, Turiya Joshi</title>
-<meta name="description" content="A study of how students remember things they mean to do later, and a mixed reality companion designed from the findings.">
-<link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48.png">
-<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../css/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-<a class="top__name" href="../../">Turiya Joshi</a>
-<nav aria-label="Main">
-<a href="../../#projects">Projects</a>
-<a href="../../#experience">Experience</a>
-<a href="../../#education">Education</a>
-<a href="../../assets/Turiya_Joshi_Resume.pdf">CV (PDF)</a>
-</nav>
-</header>
-<main id="main">
-<article class="wrap case">
-<header class="case__head">
-<h1>Where does a saved intention get lost, and what brings it back?</h1>
-<p class="lead"><b>Pip.</b> A study of how students remember things they mean to do later, and a mixed reality companion designed from the findings.</p>
-<dl class="facts"><div><dt>Type</dt><dd>Individual academic research</dd></div><div><dt>Time</dt><dd>14 weeks, August to November 2026</dd></div><div><dt>Methods</dt><dd>Literature review, survey, interviews, recall experiment</dd></div><div><dt>Status</dt><dd>Two working prototypes. Research manuscript in preparation.</dd></div></dl>
+    <head>
+        <meta charset="utf-8" />
+        <script src="../../js/analytics.js"></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pip — case study · Turiya Joshi</title>
+        <link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48.png?v=4" />
+        <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32.png?v=4" />
+        <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png?v=4" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" />
+        <link rel="stylesheet" href="../../css/brand.css?v=1" />
+        <style>html,body{margin:0;background:rgb(245, 243, 234)}*,*::before,*::after{box-sizing:border-box}.pc-stimg:empty,.pc-img:empty{display:none}.pc-h1,.pc-h2,.pc-lead,.pc-p,.pc-ps,.pc-disc,.lm-h1,.lm-h2,.lm-lead,.lm-p,.lm-prob-s,.lm-disc,.lm-small,.lm-step p{max-width:none!important}.pc-img img{width:100%!important;max-height:none!important;height:auto!important}.pc-stimg img,.pc-stagebox img,.lm-stagebox img{width:100%!important;height:100%!important;object-fit:contain}.pc-next,.cs-next{background:linear-gradient(135deg,rgba(187,218,254,.85),rgba(187,218,254,.55))!important;backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.3),0 24px 48px -20px rgba(70,90,170,.3);color:#4b5563!important}.pc-next small,.pc-next b,.cs-next small,.cs-next b{color:#4b5563!important;opacity:1!important}.pc-next span,.cs-next span{background:rgb(243,234,154)!important;color:#4b5563!important}</style>
+    </head>
+    <body>
+        <!-- built by tools/work/build.mjs from the Framer component CaseStudy.tsx — edit there, then rebuild -->
 
-</header>
-<figure class="case__hero"><video controls muted playsinline preload="none" poster="../../assets/video/work/pip-mr.jpg" aria-label="Pip on Meta Quest"><source src="../../assets/video/work/pip-mr.mp4" type="video/mp4"></video><figcaption>Pip running on a Meta Quest headset. A saved thought appears as an orb. Dropping it into the ring brings it into focus.</figcaption></figure>
-
-<section class="short" aria-labelledby="short">
-<h2 id="short">In short</h2>
-<dl><div><dt>Problem</dt><dd>Students hold many intentions at once, and things still slip even when they write them down. More reminders can add to the overload.</dd></div><div><dt>Method</dt><dd>I surveyed 46 students, interviewed 18 design students, and ran a small recall experiment with 4 participants.</dd></div><div class="is-key"><dt>Finding</dt><dd>The gap seems to be getting a thought back, more than storing it.</dd></div><div><dt>Result</dt><dd>Pip, a companion that brings back one thought at a time. There are two working prototypes, not yet tested with users.</dd></div></dl>
-
-</section>
-<section class="part">
-<h2>What brings an intention back</h2>
-<div class="part__body">
-<div class="prose"><p>Psychologists call this prospective memory: remembering to act at the right moment. I asked students which cues bring an intention back. Seeing something related and hearing it from a person came far ahead of alarms and notifications.</p></div>
-
-<table class="bars"><caption>Number of students who chose each cue. Survey of 46, with several answers allowed.</caption><thead class="sr"><tr><th scope="col">Cue</th><th scope="col">Students</th></tr></thead><tbody><tr><th scope="row">Seeing something related</th><td><span class="bar" style="width:67.7%"></span><span class="bar__n">38</span></td></tr><tr><th scope="row">Suddenly remembering</th><td><span class="bar" style="width:62.4%"></span><span class="bar__n">35</span></td></tr><tr><th scope="row">Someone mentioning it</th><td><span class="bar" style="width:58.8%"></span><span class="bar__n">33</span></td></tr><tr><th scope="row">Looking at notes or a to-do list</th><td><span class="bar" style="width:28.5%"></span><span class="bar__n">16</span></td></tr><tr><th scope="row">Seeing a notification</th><td><span class="bar" style="width:25.0%"></span><span class="bar__n">14</span></td></tr><tr><th scope="row">Checking their phone</th><td><span class="bar" style="width:19.6%"></span><span class="bar__n">11</span></td></tr><tr><th scope="row">Going to a particular place</th><td><span class="bar" style="width:14.3%"></span><span class="bar__n">8</span></td></tr><tr><th scope="row">An alarm or reminder</th><td><span class="bar" style="width:14.3%"></span><span class="bar__n">8</span></td></tr><tr><th scope="row">Audio or sound</th><td><span class="bar" style="width:10.7%"></span><span class="bar__n">6</span></td></tr></tbody></table>
-
-
-</div>
-</section>
-<section class="part">
-<h2>How I analysed it</h2>
-<div class="part__body">
-<div class="prose"><p>Two interviews were recorded and transcribed. I coded them line by line into 13 codes, then used the same codebook on the experiment, the survey's open answers and 16 secondary sources. Grouping that evidence gave seven provisional themes.</p></div>
-
-
-<div class="table" tabindex="0" role="region" aria-label="One code, followed from evidence to design"><table><caption>One code, followed from evidence to design</caption><thead><tr><th scope="col">Step</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Evidence</th><td data-label="Example">Both transcribed interviewees named a person as a dependable cue. 33 of 46 survey respondents chose someone mentioning it.</td></tr><tr><th scope="row">Code</th><td data-label="Example">A person is the cue</td></tr><tr><th scope="row">Theme</th><td data-label="Example">Context can prompt recall</td></tr><tr><th scope="row">Design decision</th><td data-label="Example">A check-in instead of an alarm</td></tr></tbody></table></div>
-
-</div>
-</section>
-<section class="part">
-<h2>What I designed</h2>
-<div class="part__body">
-<div class="prose"><p>Pip is a character who keeps your thoughts in the space around you. You park a thought in one line and move on. Later you pick one, and everything else dims.</p></div>
-
-
-
-<div class="figs"><figure class=""><video controls muted playsinline preload="none" poster="../../assets/video/work/pip-capture.jpg" aria-label="Parking a thought in the web prototype"><source src="../../assets/video/work/pip-capture.mp4" type="video/mp4"></video><figcaption>Parking a thought takes one line, because students said capture has to be quick.</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="../../assets/video/work/pip-ring.jpg" aria-label="Dropping an orb into the ring"><source src="../../assets/video/work/pip-ring.mp4" type="video/mp4"></video><figcaption>Dropping one orb into the ring dims the rest, because long lists caused anxiety.</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="../../assets/video/work/pip-sticky.jpg" aria-label="Adding a sticky note to the glass board"><source src="../../assets/video/work/pip-sticky.mp4" type="video/mp4"></video><figcaption>A thinking board helps find the first step.</figcaption></figure><figure class=""><a class="zoom" href="../../assets/images/pip/vr-sketches.jpg"><img src="../../assets/images/pip/vr-sketches.jpg" alt="Eight hand-drawn sketches of Pip in mixed reality. Opens full size." loading="lazy"></a><figcaption>Early sketches of how thoughts could live around Pip.</figcaption></figure></div>
-</div>
-</section>
-<section class="part">
-<h2>How strong the evidence is</h2>
-<div class="part__body">
-<div class="prose"><p>These links between evidence and design are my interpretations. None has been tested.</p></div>
-
-
-<div class="table" tabindex="0" role="region" aria-label="Design decision, Evidence, Confidence"><table><thead><tr><th scope="col">Design decision</th><th scope="col">Evidence</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">Treat the return of a thought as its own step</th><td data-label="Evidence">43 of 46 say things slip at least sometimes, and both transcribed interviews agree</td><td data-label="Confidence">Moderate</td></tr><tr><th scope="row">Prefer a check-in to an alarm</th><td data-label="Evidence">33 of 46 chose a person as a cue, 8 chose an alarm</td><td data-label="Confidence">Moderate</td></tr><tr><th scope="row">Show the gist first, details on request</th><td data-label="Evidence">Experiment notes, and Reyna and Brainerd (1995)</td><td data-label="Confidence">Low to moderate</td></tr><tr><th scope="row">Bring one thought forward, push the rest back</th><td data-label="Evidence">Experiment notes and survey comments, with mixed results in published studies</td><td data-label="Confidence">Low to moderate</td></tr><tr><th scope="row">Make choosing visible and keep the stopping point</th><td data-label="Evidence">Both transcribed interviews, Altmann and Trafton (2004), Masicampo and Baumeister (2011)</td><td data-label="Confidence">Low</td></tr></tbody></table></div>
-
-</div>
-</section>
-<section class="part">
-<h2>What this research can't show</h2>
-<div class="part__body">
-
-<ul class="prose"><li>The survey was small, self-selected and self-reported.</li><li>Only two of the 18 interviews were transcribed and coded. The rest informed the project, but I don't count them as coded evidence.</li><li>The experiment had four people and always ran from the busiest screen to the simplest, so it can't show that clutter weakens memory.</li><li>I collected and coded everything myself, and I also designed Pip. There was no second coder.</li></ul>
-
-
-
-</div>
-</section>
-<section class="part">
-<h2>What I'd do next</h2>
-<div class="part__body">
-<div class="prose"><p>I have planned a usability test with 3 to 5 design students, then a comparative study. In it, 36 students would each use a notes list, a flat one-thought view and Pip in the headset, in a balanced order. The main measure is how many of six intentions people carry out when the matching cue appears.</p>
-<p>Nobody is recruited until the university ethics committee approves it. If the flat view does just as well, the headset may not be needed, and that would still be a useful result.</p></div>
-
-
-
-
-</div>
-</section>
-<section class="part">
-<h2>How it was built</h2>
-<div class="part__body">
-<div class="prose"><p>I designed the interaction and behaviour, and tested the builds in the headset myself. AI coding assistants, including Claude, generated prototype code.</p></div>
-
-
-
-
-</div>
-</section>
-<section class="part"><h2>References</h2><div class="part__body"><ul class="refs"><li>Altmann, E. M., &amp; Trafton, J. G. (2004). Task interruption: Resumption lag and the role of cues. Proceedings of the Annual Meeting of the Cognitive Science Society, 26. <a href="https://escholarship.org/uc/item/18b4r661">https://escholarship.org/uc/item/18b4r661</a></li><li>Masicampo, E. J., &amp; Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667–683. <a href="https://doi.org/10.1037/a0024192">https://doi.org/10.1037/a0024192</a></li><li>Reyna, V. F., &amp; Brainerd, C. J. (1995). Fuzzy-trace theory: An interim synthesis. Learning and Individual Differences, 7(1), 1–75. <a href="https://doi.org/10.1016/1041-6080(95)90031-4">https://doi.org/10.1016/1041-6080(95)90031-4</a></li></ul></div></section>
-<nav class="next" aria-label="More projects"><p>Next project: KG Hub</p><a href="../encora/">How can clinical researchers see the way their data connects?</a><p><a href="../../#projects">All projects</a></p></nav>
-</article>
-</main>
-<footer class="foot">
-<div class="wrap">
-<h2>Contact</h2>
-<p><a href="mailto:itsturiyajoshi11@gmail.com">itsturiyajoshi11@gmail.com</a></p>
-<p class="foot__links"><a href="https://www.linkedin.com/in/turiya-joshi-2a2a82274/">LinkedIn</a> <a href="https://github.com/Turiya11">GitHub</a> <a href="../../assets/Turiya_Joshi_Resume.pdf">CV (PDF)</a></p>
-</div>
-</footer>
-</body>
+        <div id="root"></div>
+        <script type="module" src="../js/pip.js?v=my94hob2"></script>
+        <script src="../../js/cursor.js?v=8" type="module"></script>
+    </body>
 </html>

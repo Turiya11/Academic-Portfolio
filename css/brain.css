@@ -1,0 +1,1197 @@
+/* ------------------------------------------------------------------
+   The brain: a hero made of thoughts on stickies (js/brain.js).
+   Everything is scoped under .brain so the rest of the page can't feel it.
+   Stacking inside the section: sky, notes 1+, the portrait 1000, the question 1900, the pad 1950, slab 2000,
+   a held note 2001+ dock 3000
+------------------------------------------------------------------- */
+
+/* a number that can glide: a note changes shape as it turns over */
+@property --ratio {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+.brain {
+    --hero-ink: var(--ink);
+    --hero-soft: var(--soft);
+    --hero-accent: var(--accent);
+    --s: 160px; /* one sticky; brain.js sizes it to the screen */
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, #f8f7fc 70%, var(--paper));
+    color: var(--ink);
+    -webkit-user-select: none;
+    user-select: none;
+}
+/* a watercolour in pixels (js/watercolour.js) */
+.brain__sky {
+    position: absolute;
+    left: 0;
+    top: 0;
+    image-rendering: pixelated;
+}
+.brain__notes {
+    display: contents;
+}
+
+/* ------------------------------ a thought: a square of coloured paper, pinned at the top ------------------------------ */
+
+.bn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    --h: calc(var(--s) * var(--ratio));
+    --u: max(var(--s), min(128px, var(--s) * 1.2)); /* what the writing is sized by */
+    width: var(--s);
+    height: var(--h);
+    margin: calc(var(--h) / -2) 0 0 calc(var(--s) / -2);
+    transition: --ratio 0.35s ease;
+    color: var(--ink);
+    touch-action: pan-y;
+    pointer-events: none;
+    will-change: transform; /* its own layer: moving a note never repaints the ones around it */
+}
+/* the one being read is drawn straight onto the page, as sharp as it gets */
+.bn.is-flat.is-open {
+    will-change: auto;
+}
+.bn.is-gone {
+    visibility: hidden;
+}
+.bn__shadow {
+    position: absolute;
+    inset: 34% 5% 1%;
+    border-radius: 2px;
+    background: rgba(52, 44, 96, 0.5); /* filled, so no outline shows through a faded note */
+    box-shadow: 0 7px 13px 3px rgba(52, 44, 96, 0.5);
+    opacity: 0.45;
+}
+.bn__card {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 4%;
+    transform-style: preserve-3d;
+}
+.bn__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* the writing starts at the top: the bottom is where the heap overlaps */
+    align-items: flex-start;
+    gap: calc(var(--u) * 0.05);
+    padding: calc(var(--u) * 0.17) calc(var(--u) * 0.07) calc(var(--u) * 0.06) calc(var(--u) * 0.1);
+    border: 0;
+    margin: 0;
+    border-radius: 2px;
+    background: linear-gradient(177deg, var(--paper-c) 12%, color-mix(in srgb, var(--paper-c) 76%, #fff) 100%);
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: grab;
+}
+/* the pin. It's part of the note but not of the paper: when the sheet turns over, the pin stays */
+.bn__pin {
+    --pin-size: clamp(11px, var(--board-s) * 0.1, 17px);
+    position: absolute;
+    left: calc(50% + var(--pin, 0) * 100%);
+    top: calc(var(--pin-size) * 0.12);
+    width: var(--pin-size);
+    height: var(--pin-size);
+    margin-left: calc(var(--pin-size) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #c9bcff 0 9%, #8069dc 34%, #5a45b3 68%, #43328f);
+    box-shadow: 2px 5px 5px -1px rgba(35, 24, 90, 0.42);
+    pointer-events: none;
+    scale: 0;
+    transition: scale 0.3s cubic-bezier(0.3, 1.9, 0.5, 1), opacity 0.3s ease;
+}
+.bn.is-stuck .bn__pin {
+    scale: 1;
+}
+.bn.is-held .bn__face {
+    cursor: grabbing;
+}
+.bn__face--back {
+    visibility: hidden;
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: calc(var(--s) * 0.028);
+    padding: calc(var(--s) * 0.085);
+}
+/* at rest: no 3D, so the writing is drawn straight onto the page */
+.bn.is-flat .bn__card {
+    transform: none !important;
+    transform-style: flat;
+}
+.bn.is-flat .bn__face--back {
+    transform: none;
+}
+/* while one is being read, the others step back */
+.bn__card,
+.bn__shadow {
+    transition: opacity 0.3s ease;
+}
+.brain.has-open .bn:not(.is-open) :is(.bn__card, .bn__pin) {
+    opacity: 0.4;
+}
+.brain.has-open .bn:not(.is-open) .bn__shadow {
+    opacity: 0 !important;
+}
+/* the light that catches the sheet as it lifts */
+.bn__curl {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.7) 66%, rgba(80, 60, 160, 0.12) 100%);
+    opacity: 0;
+    pointer-events: none;
+}
+.bn__kick {
+    font-family: var(--hand);
+    font-size: calc(var(--u) * 0.11);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--accent);
+}
+.bn__words {
+    display: block;
+    font-size: calc(var(--u) * 0.103);
+    font-weight: 600;
+    line-height: 1.17;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+/* phones: low, wide stickies. The writing follows the height, so two lines always fit */
+.bn.is-wide {
+    --u: min(158px, var(--s) * 0.88, var(--h) * 1.95);
+}
+/* too low for the answer until they open */
+.bn.is-wide .bn__face--back > * {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.bn.is-wide.is-read .bn__face--back > * {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.12s;
+}
+.bn.is-wide .bn__face--front {
+    justify-content: center;
+    gap: calc(var(--u) * 0.035);
+    padding-block: calc(var(--u) * 0.04);
+}
+.bn.is-wide .bn__words {
+    max-width: 88%;
+    font-size: calc(var(--u) * 0.096);
+}
+.bn.is-wide .bn__art {
+    display: none;
+}
+.bn__more {
+    display: block;
+    font-size: calc(var(--s) * 0.058);
+    font-weight: 500;
+    line-height: 1.38;
+    color: var(--soft);
+    text-wrap: pretty;
+}
+.bn__more b {
+    display: block;
+    font-weight: 600;
+    font-size: 1.2em;
+    color: var(--ink);
+}
+.bn__face--back .bn__kick {
+    font-size: calc(var(--s) * 0.09);
+}
+.bn__link {
+    display: inline-block;
+    padding: 0.42em 0.95em 0.46em;
+    border-radius: 99px;
+    background: var(--ink);
+    color: #fff;
+    margin-top: calc(var(--s) * 0.015);
+    font-size: calc(var(--s) * 0.047);
+    line-height: 1.1;
+    text-decoration: none;
+    transition: background 0.2s ease, scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.bn__link:hover {
+    background: var(--accent);
+    scale: 1.07;
+}
+.bn__face:focus-visible,
+.bn__link:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -5px;
+}
+.bn__art {
+    position: absolute;
+    right: calc(var(--u) * 0.07);
+    bottom: calc(var(--u) * 0.07);
+    width: calc(var(--u) * 0.15);
+    height: auto;
+    overflow: visible;
+    color: var(--accent);
+    opacity: 0.75;
+}
+.bn__art path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.1s;
+}
+.bn.is-stuck .bn__art path {
+    stroke-dashoffset: 0;
+}
+@media (hover: hover) {
+    .bn:hover .bn__art path {
+        animation: bn-draw 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+    }
+}
+@keyframes bn-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* what a visitor wrote, in handwriting */
+.bn--yours:not(.is-wide) {
+    --u: calc(var(--s) * 1.05);
+}
+.bn--yours .bn__face--front .bn__words {
+    max-width: 100%;
+    font-family: var(--hand);
+    font-size: calc(var(--u) * 0.15);
+    line-height: 1;
+    letter-spacing: 0;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+.bn--yours.is-short .bn__face--front .bn__words {
+    font-size: calc(var(--u) * 0.2);
+}
+.bn--yours.is-long .bn__face--front .bn__words {
+    font-size: calc(var(--u) * 0.122);
+}
+.bn--yours.is-wide .bn__face--front .bn__words {
+    max-width: 82%;
+    font-size: calc(var(--u) * 0.135);
+}
+.bn--yours.is-wide.is-long .bn__face--front .bn__words {
+    max-width: 86%;
+    font-size: calc(var(--u) * 0.104);
+}
+.bn--yours.is-wide .bn__face--front .bn__kick {
+    display: none;
+}
+.bn--yours .bn__face--front .bn__kick {
+    font-size: calc(var(--u) * 0.1);
+}
+.bn__off {
+    border: 0;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+/* the note that explains the mess: a page from a notebook */
+.bn--sign .bn__face {
+    background:
+        repeating-linear-gradient(transparent 0 calc(var(--u) * 0.128 - 1px), rgba(100, 80, 189, 0.17) 0 calc(var(--u) * 0.128)) 0 calc(var(--u) * 0.04),
+        var(--paper-c);
+}
+.bn--sign .bn__face--front .bn__words {
+    font-family: var(--hand);
+    font-size: calc(var(--u) * 0.142);
+    line-height: 0.92;
+    letter-spacing: 0;
+    color: var(--accent);
+}
+.bn--sign .bn__art {
+    right: calc(var(--u) * 0.08);
+    bottom: calc(var(--u) * 0.05);
+    width: calc(var(--u) * 0.21);
+    color: var(--ink);
+}
+.bn--sign .bn__art path {
+    stroke-width: 2.6;
+}
+/* photos and paintings: a print with a white edge and a handwritten caption */
+.bn--print {
+    --paper-c: #fffefb !important;
+}
+.bn--print .bn__face--front::before {
+    content: "";
+    position: absolute;
+    inset: 6% 6% 17%;
+    background: var(--img) var(--at, 50% 30%) / cover no-repeat, var(--behind, #d9d3f6);
+}
+.bn--print .bn__words {
+    position: absolute;
+    inset: auto 0 4.5%;
+    font-family: var(--hand);
+    font-size: calc(var(--s) * 0.1);
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--accent);
+}
+
+/* ------------------------------ me, in pixels ------------------------------ */
+
+/* built from the sky's pixels first; once they've landed the drawing fades in over them. js/brain.js says where,
+   js/pixel-me.js draws it */
+.brain__me {
+    position: absolute;
+    z-index: 1000;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+.brain__me.is-here {
+    opacity: 1;
+    transition-duration: 0.3s;
+}
+
+/* ------------------------------ your turn: a pad of blank stickies ------------------------------ */
+
+.pad {
+    --paper-c: #ffcb98;
+    --w: clamp(100px, var(--s) * 0.88, 140px);
+    position: absolute;
+    left: 5%; /* on big screens js/brain.js puts it under the headline */
+    top: calc(100% - 34px - var(--w));
+    z-index: 1950;
+    width: var(--w);
+    height: var(--w);
+    transition: opacity 0.45s ease, visibility 0.45s;
+}
+.brain:not([data-state="noise"]) .pad,
+.brain:is(.is-waking, .is-forming) .pad {
+    opacity: 0;
+    visibility: hidden;
+}
+.pad__stack {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+.pad__stack :is(i, .pad__top) {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: linear-gradient(177deg, var(--paper-c) 12%, color-mix(in srgb, var(--paper-c) 76%, #fff) 100%);
+    box-shadow: 0 1px 2px rgba(52, 44, 96, 0.18);
+}
+.pad__stack i:nth-child(1) {
+    translate: 6px 6px;
+    box-shadow: 0 9px 16px -3px rgba(52, 44, 96, 0.4);
+}
+.pad__stack i:nth-child(2) {
+    translate: 3px 3px;
+}
+.pad__top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transform-origin: 50% 0;
+    transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pad__top b {
+    font-size: calc(var(--w) * 0.3);
+    font-weight: 400;
+    line-height: 0.8;
+}
+.pad__top span {
+    font-family: var(--hand);
+    font-size: max(17px, var(--w) * 0.17);
+    font-weight: 600;
+    line-height: 1.1;
+}
+.pad__stack:is(:hover, :focus-visible) .pad__top {
+    transform: perspective(500px) rotateX(24deg) translateY(-3px);
+}
+.pad__stack:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 8px;
+}
+.pad__hint {
+    position: absolute;
+    left: calc(100% + 18px);
+    bottom: 34%;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: var(--hand);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--accent);
+    transition: opacity 0.2s ease;
+}
+.pad__hint svg {
+    width: 44px;
+    margin: 2px 0 0 4px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.pad.is-writing {
+    z-index: 2995;
+}
+.pad.is-writing .pad__hint {
+    opacity: 0;
+}
+/* the top sheet, big enough to write on */
+.pad__form {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: 236px;
+    height: 236px;
+    padding: 24px 16px 14px 20px;
+    border-radius: 2px;
+    background: linear-gradient(177deg, var(--paper-c) 12%, color-mix(in srgb, var(--paper-c) 76%, #fff) 100%);
+    box-shadow: 0 26px 44px -14px rgba(52, 44, 96, 0.55), 0 3px 8px rgba(52, 44, 96, 0.16);
+    transform-origin: 20% 90%;
+    animation: pad-up 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pad.opens-down .pad__form {
+    top: 0;
+    bottom: auto;
+    transform-origin: 20% 10%;
+}
+.pad__form[hidden] {
+    display: none;
+}
+@keyframes pad-up {
+    from { scale: 0.5; opacity: 0; }
+}
+.pad__form textarea {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    resize: none;
+    background: none;
+    font-family: var(--hand);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--ink);
+    -webkit-user-select: text;
+    user-select: text;
+}
+.pad__form textarea::placeholder {
+    color: rgba(29, 25, 50, 0.62);
+    opacity: 1;
+}
+.pad__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.pad__left {
+    font-size: 13px;
+    line-height: 1.15;
+}
+.pad__pin {
+    padding: 9px 16px 10px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+.pad__pin:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.pad__pin:not(:disabled):hover {
+    background: var(--accent);
+}
+.pad__pin:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ------------------------------ liquid glass ------------------------------ */
+
+.lg {
+    isolation: auto;
+    border-radius: var(--r);
+}
+.lg > .lg__lens,
+.lg > .lg__frost,
+.lg > .lg__shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.lg__lens {
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+/* frosted where the words are, clear at the rim so you can see the bend */
+.lg__frost {
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    background: rgba(250, 248, 255, var(--milk, 0.66));
+    -webkit-mask: linear-gradient(#000, #000) center / calc(100% - var(--rim) * 2) calc(100% - var(--rim) * 2) no-repeat;
+    mask: linear-gradient(#000, #000) center / calc(100% - var(--rim) * 2) calc(100% - var(--rim) * 2) no-repeat;
+}
+.lg__shine {
+    background: linear-gradient(var(--light, 0rad), rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.34) 100%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 0 26px rgba(255, 255, 255, 0.35),
+        0 30px 60px -12px rgba(52, 38, 120, 0.38),
+        0 4px 14px rgba(52, 38, 120, 0.16);
+}
+.lg__shine::after {
+    /* a bright glint running round the edge */
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.6px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--light, 0rad), #fff 0deg, rgba(255, 255, 255, 0) 50deg, rgba(255, 255, 255, 0) 150deg, rgba(255, 255, 255, 0.85) 180deg, rgba(255, 255, 255, 0) 215deg, rgba(255, 255, 255, 0) 310deg, #fff 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ------------------------------ the slab: who's talking ------------------------------ */
+
+.slab {
+    --r: 34px;
+    --rim: 16px;
+    position: absolute;
+    left: 50%;
+    top: 32%; /* brain.js places it beside the portrait, or under it */
+    z-index: 2000;
+    display: flex;
+    align-items: center; /* js/brain.js makes it as tall as the stickies beside it */
+    width: var(--card-w, max-content);
+    max-width: calc(100% - 28px);
+    translate: -50% -50%;
+    transition:
+        opacity 0.45s ease,
+        translate 0.55s cubic-bezier(0.2, 0.9, 0.25, 1),
+        scale 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+        visibility 0.45s;
+}
+.slab.lg > .lg__frost {
+    border-radius: 0;
+    -webkit-mask: none;
+    mask: none;
+    inset: var(--rim);
+    border-radius: calc(var(--r) - var(--rim));
+    box-shadow: 0 0 16px 8px rgba(250, 248, 255, 0.5);
+}
+.brain:not([data-state="noise"]) :is(.slab, .stint),
+.brain:is(.is-waking, .is-forming) :is(.slab, .stint) {
+    opacity: 0;
+    visibility: hidden;
+}
+.brain.is-waking :is(.slab, .stint) {
+    scale: 0.86;
+}
+.brain:not([data-state="noise"]) :is(.slab, .stint) {
+    translate: -50% calc(-50% + 16px);
+    scale: 0.985;
+    transition: opacity 0.16s ease, translate 0.35s ease, scale 0.35s ease, visibility 0.16s;
+}
+/* the first paint is already asleep: nothing fades out on arrival */
+.brain:not(.is-ready) :is(.slab, .stint, .dock, .pad, .brain__ask) {
+    transition: none;
+}
+.slab__copy {
+    position: relative;
+    padding: 26px 36px 28px;
+}
+.slab__hello {
+    margin: 0;
+    font-family: var(--hand);
+    font-size: clamp(24px, 2vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--accent);
+}
+.slab__name {
+    padding: 0;
+    border: 0;
+    background: linear-gradient(rgb(243, 234, 154), rgb(243, 234, 154)) no-repeat 0 60% / 0% 78%;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted color-mix(in srgb, var(--accent) 55%, transparent) 0.07em;
+    text-underline-offset: 0.16em;
+    transition: background-size 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+}
+.slab__name:hover,
+.slab__name:focus-visible {
+    background-size: 100% 78%;
+    color: var(--ink);
+    outline: none;
+}
+.slab__title {
+    margin: 6px 0 0;
+    font-size: clamp(26px, min((var(--side-w) - 74px) / 10.4, 4.9vh), 54px);
+    font-weight: 600;
+    letter-spacing: var(--ls-display);
+    line-height: 1.12;
+}
+.slab__line {
+    display: block;
+}
+@media (min-width: 801px) {
+    /* "making digital / experiences feel human." with the glass cut to fit the words */
+    .slab__title {
+        width: 10.4em;
+    }
+    .slab__line {
+        max-width: 11em;
+    }
+}
+.slab__human {
+    position: relative;
+    display: inline-block;
+    font-family: var(--hand);
+    font-size: 1.24em;
+    line-height: 0.8;
+}
+.slab__human svg {
+    position: absolute;
+    left: 2%;
+    top: 88%;
+    width: 88%;
+    height: 0.32em;
+    overflow: visible;
+}
+.slab__human path {
+    fill: none;
+    stroke: #8f7bea;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.5s;
+}
+.brain[data-state="noise"]:not(.is-waking) .slab__human path {
+    stroke-dashoffset: 0;
+}
+/* where I've worked: three logos on small tiles, then the line that names them. The same glass, only thicker */
+.stint {
+    --r: 24px;
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    width: var(--card-w, max-content); /* as wide as the headline */
+    max-width: calc(100% - 28px);
+    padding: 16px 36px; /* and its words start where the headline does */
+    translate: -50% -50%;
+    background: rgba(250, 248, 255, 0.86);
+    transition:
+        opacity 0.45s ease 0.2s,
+        translate 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) 0.2s,
+        scale 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s,
+        visibility 0.45s 0.2s;
+}
+.stint__logos,
+.stint p {
+    position: relative; /* over the shine, which would fade them */
+}
+.stint__logos {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+.stint__logos img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(29, 25, 50, 0.08), 0 4px 10px -6px rgba(29, 25, 50, 0.35);
+}
+.stint p {
+    margin: 0;
+    font-size: var(--t-small);
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.stint b {
+    display: block;
+    font-weight: 600;
+}
+
+/* ------------------------------ the dock: the brainboard, and some peace ------------------------------ */
+
+.dock {
+    --r: 999px;
+    --rim: 0px;
+    --milk: 0.42;
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    z-index: 3000;
+    display: flex;
+    padding: 7px;
+    translate: -50% 0;
+    transition: translate 0.8s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.4s ease;
+}
+.brain.is-waking .dock {
+    translate: -50% 120px;
+    opacity: 0;
+}
+.dock.lg > .lg__frost {
+    backdrop-filter: blur(7px) saturate(150%);
+    -webkit-backdrop-filter: blur(7px) saturate(150%);
+}
+.dock button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: var(--t-small);
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+    color: var(--ink);
+    cursor: pointer;
+    transition: scale 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.dock button:active {
+    scale: 0.93;
+}
+.dock button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+/* the blow button: a breath, drawn in three strokes that run again on hover */
+.dock .dock__blow {
+    padding-inline: 18px;
+}
+.dock__blow svg {
+    width: 21px;
+    height: 18px;
+    overflow: visible;
+}
+.dock__blow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+}
+.dock__blow:is(:hover, :focus-visible) path {
+    animation: blow 0.75s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.dock__blow path:nth-child(2) {
+    animation-delay: 0.08s;
+}
+.dock__blow path:nth-child(3) {
+    animation-delay: 0.16s;
+}
+@keyframes blow {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+/* on the quiet screen the dock steps back too */
+.dock .lg__shine,
+.dock .lg__frost {
+    transition: opacity 0.9s ease;
+}
+.dock button {
+    transition: scale 0.35s cubic-bezier(0.3, 1.7, 0.5, 1), color 0.6s ease;
+}
+.brain[data-state="hush"] .dock .lg__shine {
+    opacity: 0.3;
+}
+.brain[data-state="hush"] .dock .lg__frost {
+    opacity: 0.7;
+}
+.brain[data-state="hush"] .dock button {
+    color: var(--soft);
+}
+.brain[data-state="hush"] .dock button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    color: var(--ink);
+}
+.brain[data-state="hush"] .dock__drop {
+    box-shadow: inset 0 0 0 1px rgba(169, 165, 237, 0.28), 0 3px 10px rgba(110, 96, 200, 0.1);
+}
+/* a bead of glass that runs to whatever you point at, stretching as it goes */
+.dock__drop {
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55));
+    box-shadow:
+        inset 0 -3px 7px rgba(139, 108, 240, 0.32),
+        inset 0 1px 1px #fff,
+        0 5px 14px rgba(70, 50, 150, 0.25);
+}
+/* the question over the cluster */
+.brain__ask {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    z-index: 1900;
+    display: flex;
+    width: var(--ask-w, 560px);
+    margin: 0;
+    translate: -50% 0;
+    font-family: var(--hand);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--accent);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.brain__ask[hidden] {
+    display: none;
+}
+/* what you can do with them: beside the dock, on the other side from the pad */
+.brain__ways {
+    position: absolute;
+    left: calc(50% + 122px);
+    bottom: 32px;
+    z-index: 1900;
+    margin: 0;
+    font-family: var(--hand);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.05;
+    white-space: nowrap;
+    color: var(--accent);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.brain__ways .hint--tap {
+    display: none;
+}
+.brain:not([data-state="noise"]) .brain__ways,
+.brain.is-waking .brain__ways {
+    opacity: 0;
+}
+.brain:not([data-state="noise"]) .brain__ask,
+.brain:is(.is-waking, .is-forming) .brain__ask {
+    opacity: 0;
+}
+
+/* ------------------------------ hush: what's left ------------------------------ */
+
+/* one line over the name, its dictionary entry under it; js/brain.js says where the letters end */
+.brain__meaning > * {
+    position: absolute;
+    left: 50%;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, translate 0.8s var(--ease), visibility 0.4s;
+}
+.brain__over {
+    top: var(--word-top, 30%);
+    width: max-content;
+    max-width: calc(100% - 40px);
+    translate: -50% calc(-100% + 14px);
+    font-family: var(--hand);
+    font-size: clamp(23px, 2.3vw, 34px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--accent);
+}
+.brain__meaning .entry {
+    top: var(--word-end, 60%);
+    width: min(560px, 100% - 40px);
+    box-sizing: border-box;
+    padding: 26px 38px 28px;
+    translate: -50% 0;
+    text-align: left;
+    color: var(--ink);
+}
+/* without a graphics chip there are no pixels to make the card from */
+.no-sky .entry {
+    background: #fffefe;
+    box-shadow: 0 0 0 1px rgba(98, 80, 189, 0.2);
+}
+.entry p,
+.entry ol {
+    margin: 0;
+}
+.entry__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+}
+.entry dfn {
+    font-size: clamp(28px, 2.5vw, 38px);
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+.entry__say,
+.entry__root {
+    font-size: clamp(16px, 1.3vw, 19px);
+    color: var(--soft);
+}
+.entry__root {
+    margin-left: auto;
+}
+.entry__kind {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0 10px;
+    font-size: clamp(16px, 1.3vw, 19px);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+}
+.entry__kind::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(29, 25, 50, 0.14);
+}
+.entry ol {
+    display: grid;
+    gap: 7px;
+    padding: 0;
+    list-style: none;
+    counter-reset: sense;
+}
+.entry li {
+    position: relative;
+    padding-left: 26px;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.42;
+    text-wrap: pretty;
+    counter-increment: sense;
+}
+.entry li::before {
+    content: counter(sense);
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+    color: var(--accent);
+}
+.entry__field {
+    margin-right: 3px;
+    font-size: 0.9em;
+    font-style: italic;
+    color: var(--soft);
+}
+/* in order: the line over it, the name out of pixels, a card out of pixels, what it says */
+.brain[data-state="hush"] .brain__over {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% -100%;
+    transition-delay: 0.5s;
+}
+.brain.is-spelt .entry {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+    transition-delay: 0s;
+}
+
+/* only when a visitor's sticky didn't reach the sheet */
+.brain__news:not(.sr-only) {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    z-index: 3000;
+    width: max-content;
+    max-width: min(420px, 100% - 32px);
+    margin: 0;
+    padding: 12px 18px;
+    translate: -50% 0;
+    border-radius: 14px;
+    background: var(--ink);
+    font-size: 15px;
+    line-height: 1.35;
+    color: #fff;
+}
+
+/* ------------------------------ phones ------------------------------ */
+
+@media (max-width: 800px) {
+    .slab {
+        --r: 28px;
+        --rim: 12px;
+    }
+    .slab__copy {
+        padding: 16px 24px 18px;
+    }
+    .slab__title {
+        margin-top: 3px;
+        font-size: clamp(21px, 7.2vw, 36px);
+        line-height: 1.06;
+    }
+    .stint {
+        --r: 18px;
+        gap: 11px;
+        padding: 10px 24px;
+    }
+    .stint p {
+        font-size: clamp(12.5px, 3.6vw, 14px);
+        line-height: 1.25;
+    }
+    .stint__logos {
+        gap: 5px;
+    }
+    .stint__logos img {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+    }
+    .dock {
+        bottom: 18px;
+    }
+    .pad__hint,
+    .pad__top span {
+        display: none;
+    }
+    .pad {
+        --w: 50px;
+        left: calc(100% - 70px); /* its sheets reach the column's edge */
+        top: calc(100% - 73px);
+    }
+    .pad__top b {
+        font-size: 30px;
+    }
+    /* up where the keyboard doesn't reach */
+    .pad__form {
+        position: fixed;
+        left: calc(50% - 125px);
+        top: 96px;
+        bottom: auto;
+        width: 250px;
+        height: 220px;
+        transform-origin: 90% 100%;
+    }
+    .brain__ask {
+        gap: 8px;
+        font-size: min(6vw, 24px);
+    }
+    .brain__meaning .entry {
+        padding: 18px 22px 20px;
+    }
+    .entry dfn {
+        font-size: 26px;
+    }
+    .entry :is(li, .entry__say, .entry__root, .entry__kind) {
+        font-size: 15.5px;
+    }
+    .brain__ways {
+        left: 14px;
+        bottom: 24px;
+        font-size: 17px;
+    }
+    .brain__ways .hint--hover {
+        display: none;
+    }
+    .brain__ways .hint--tap {
+        display: inline;
+    }
+}
+@media (hover: none) {
+    .brain__ways .hint--hover {
+        display: none;
+    }
+    .brain__ways .hint--tap {
+        display: inline;
+    }
+}
+@media (min-width: 801px) and (orientation: portrait) {
+    .slab__title {
+        font-size: min(5vw, 50px);
+    }
+}
+/* a small tablet on its side: less glass around the words */
+@media (min-width: 801px) and (max-width: 1120px) and (orientation: landscape) {
+    .slab__copy {
+        padding: 20px 24px 22px;
+    }
+    .slab__title {
+        font-size: clamp(20px, (var(--side-w) - 50px) / 10.4, 34px);
+    }
+    .stint {
+        gap: 12px;
+        padding: 14px 8px 14px 24px;
+    }
+    .stint__logos {
+        gap: 5px;
+    }
+    .stint__logos img {
+        width: 28px;
+        height: 28px;
+    }
+    .stint p {
+        font-size: clamp(12.5px, (var(--card-w) - 142px) / 12.9, 15px);
+    }
+}
+@media (min-width: 801px) and (max-width: 880px) and (orientation: landscape) {
+    .stint {
+        gap: 9px;
+        padding-inline: 20px 6px;
+    }
+    .stint__logos {
+        gap: 4px;
+    }
+    .stint__logos img {
+        width: 23px;
+        height: 23px;
+        border-radius: 6px;
+    }
+}
