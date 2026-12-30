@@ -16,8 +16,8 @@
         <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" /></noscript>
         <link rel="preload" as="image" href="assets/images/turiya-parts.webp?v=2" type="image/webp" />
         <link rel="stylesheet" href="css/brand.css?v=3" />
-        <link rel="stylesheet" href="css/styles.css?v=139" />
-        <link rel="stylesheet" href="css/home.css?v=8" />
+        <link rel="stylesheet" href="css/styles.css?v=140" />
+        <link rel="stylesheet" href="css/home.css?v=10" />
     </head>
     <body>
         <a class="skip" href="#work">Skip to selected work</a>
@@ -33,7 +33,7 @@
                 <div class="nav__links" id="nav-links">
                     <a href="#work">Work</a>
                     <a href="#experience">Experience</a>
-                    <a href="about/">About</a>
+                    <a href="#about">About</a>
                     <a href="#garden">Contact</a>
                     <a href="assets/Turiya_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume</a>
                 </div>
@@ -52,7 +52,7 @@
                         <p class="intro__text"><b>My interests:</b> Human–AI Interaction, HCI and Agent Experience Design.</p>
                         <p class="intro__go">
                             <a class="btn btn--main" href="#work">See selected work</a>
-                            <a class="btn" href="about/">About me</a>
+                            <a class="btn" href="#about">About me</a>
                         </p>
                     </div>
                     <div class="intro__me">
@@ -145,6 +145,9 @@
                     </li>
                 </ol>
             </section>
+
+            <!-- about: the archive card and the "Hello world!" folder (js/about.js builds it) -->
+            <section class="about" id="about" aria-labelledby="about-title"></section>
         </main>
 
         <!-- the garden: footer (garden.js). Port of the Framer GardenFooter -->
@@ -211,6 +214,7 @@
 
         <script src="js/intro.js?v=1" type="module"></script>
         <script src="js/work.js?v=39" type="module"></script>
+        <script src="js/about.js?v=68" type="module"></script>
         <script src="js/nav.js?v=31" type="module"></script>
         <!-- everything further down the page arrives after the first screen: js/later.js -->
         <script src="js/later.js?v=4" type="module"></script>

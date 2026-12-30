@@ -214,8 +214,15 @@ main:focus { outline: none; }
 
 /* ------------------------------ about ------------------------------ */
 
-/* js/about.js builds the page; this keeps it clear of the fixed nav */
-.about { min-height: 100vh; padding-top: 128px; }
-@media (max-width: 899px) {
-    .about { padding-top: 104px; }
+/* holds one screen until js/about.js has built it, so the garden doesn't jump */
+.about:empty { min-height: 100vh; }
+/* the last of the section fades into the garden's sky */
+.about::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 200px;
+    background: linear-gradient(180deg, rgba(234, 234, 248, 0), rgb(234, 234, 248));
+    pointer-events: none;
 }

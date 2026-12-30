@@ -1,4 +1,4 @@
-// The About page: the archive, with its accession card and the "Hello world!" folder.
+// The About section on the home page: the archive, with its accession card and the "Hello world!" folder.
 // With more than one folder it is a filing drawer you scroll through: each glass folder slides up over the last,
 // and the older tabs stay in a row at the top so you can flip back.
 // Edit the content below. `photo`, `image` and `cover` are image paths or links.
@@ -73,7 +73,7 @@ const CONTENT = {
 // "the song on repeat, the things I can't explain why I like and the paintings I've made"):
 // { id: "ab-repeat", tab: "on repeat", no: "TJ·003", title: "On repeat", hint: "drop the needle", tint: "#8f7bea" },
 // { id: "ab-things", tab: "no reason", no: "TJ·004", title: "Things I can't explain why I like", hint: "go on, poke them", tint: "#7cc2f6" },
-// parked as well, so the page is only "Hello world!". For the team folder, import js/team.js in about/index.html again
+// parked as well, so the section is only "Hello world!". For the team folder, load js/team.js in index.html after about.js
 // { id: "ab-think", tab: "thoughts", no: "TJ·002", title: "What do I think?", hint: "flip any sticky over", tint: "#bcd4ff", titleInBody: true },
 // { id: "ab-team", tab: "team", no: "TJ·003", title: "What can I do for you", hint: "drag each piece to the shape it fits", tint: "#b9a8ff" },
 // { id: "ab-wall", tab: "the wall", no: "TJ·004", title: "On my wall", hint: "step closer to any of them", tint: "#ffd2a8" },
@@ -105,7 +105,7 @@ const tape = (i, rot = -4) => `<span class="ab-tape" style="--tape:${TAPE[i % TA
 // the cut-outs stuck around the photo in Hello world!, as [width, height]. They're pictures with their white edge and shadow
 // already in them, drawn in tools/cutouts.mjs: as live filters they made Safari stutter when the folder scrolled in
 const CUTOUT = { wireframe: [126, 145], sunset: [108, 135], stars: [115, 115], pot: [116, 125], palette: [154, 123] }
-const cutout = (k, r, d) => `<span class="ab-cut ab-cut--${k}" data-cut="${k}" style="--r:${r}deg;--d:${d}s;--w:${CUTOUT[k][0]};--h:${CUTOUT[k][1]}" aria-hidden="true"><img src="${file(`assets/images/about/cutouts/${k}.webp`)}" alt="" decoding="async" /></span>`
+const cutout = (k, r, d) => `<span class="ab-cut ab-cut--${k}" data-cut="${k}" style="--r:${r}deg;--d:${d}s;--w:${CUTOUT[k][0]};--h:${CUTOUT[k][1]}" aria-hidden="true"><img src="${file(`assets/images/about/cutouts/${k}.webp`)}" alt="" loading="lazy" decoding="async" /></span>`
 const said = (s) => esc(s).replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (_, words, k) => `<span class="ab-said${k ? ` ab-said--${k}` : ""}"${k ? ` data-for="${k}"` : ""}>${words}</span>`)
 
 /* ------------------------------ the folders ------------------------------ */
@@ -122,7 +122,7 @@ const hello = () => {
     const h = CONTENT.hello
     return `
   <div class="ab-hello">
-    <h2 class="ab-hello__title" id="ab-hello-t">${esc(h.title)}</h2>
+    <h3 class="ab-hello__title" id="ab-hello-t">${esc(h.title)}</h3>
     <div class="ab-hello__frame">
       <span class="ab-hello__sky" aria-hidden="true"></span>
       <i class="ab-hello__line ab-hello__line--t"></i><i class="ab-hello__line ab-hello__line--b"></i><i class="ab-hello__line ab-hello__line--l"></i><i class="ab-hello__line ab-hello__line--r"></i>
@@ -308,7 +308,7 @@ function render() {
       <header class="ab-head">
         <div class="ab-head__copy">
           <p class="ab-eyebrow">${esc(CONTENT.eyebrow)}</p>
-          <h1 id="about-title">${esc(CONTENT.heading)}</h1>
+          <h2 id="about-title">${esc(CONTENT.heading)}</h2>
           <p class="ab-intro">${esc(CONTENT.intro)}</p>
         </div>
         <dl class="ab-card">
