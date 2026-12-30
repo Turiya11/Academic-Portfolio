@@ -186,7 +186,6 @@ main:focus { outline: none; }
 /* ------------------------------ nav ------------------------------ */
 
 .nav__links { display: flex; gap: 4px; }
-.nav__bar .nav__name { font-weight: 600; }
 .nav__bar a:hover { color: var(--accent); }
 .nav__menu { display: none; }
 .nav__bar { box-shadow: 0 6px 20px -10px rgba(40, 30, 100, 0.35); }
