@@ -1,6 +1,6 @@
 // The detailed reflection for every case study: each gap the research found, what was designed for it, and how that closes it.
 // Every gap, piece of evidence and feature here is one the page already records (research folders, briefs, What I did).
-// Drawn by src/GapBridge.tsx at the top of the Reflection section.
+// Drawn as a table by src/Paper.tsx, at the top of Discussion.
 
 export const gaps = {
     lumi: {

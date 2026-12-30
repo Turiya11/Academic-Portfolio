@@ -15,7 +15,7 @@ export const lumi = {
     title: "Lumi.",
     meta: "User research · Interaction design · 4 weeks · Academic project",
     headline: "Rethinking postpartum care as a system of support.",
-    accent: "rgb(200, 84, 110)",
+    accent: "rgb(190, 72, 99)",
     note: "Lumi is a design concept. It does not diagnose, treat or replace professional care, and it has not been clinically validated.",
     link: {
         label: "Open the prototype in Figma ↗",

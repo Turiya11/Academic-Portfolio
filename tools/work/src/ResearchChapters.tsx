@@ -1,7 +1,8 @@
-// Research, laid out in full: one chapter after another, each opening with what I read in the data (narratives.mjs).
+// A chapter of research, laid out in full: it opens with what I read in the data (narratives.mjs), then its tables and figures.
 // A chapter's content is a list of blocks; see the Block type for what each one draws.
-// Any text can mark a key point as ==like this==: it shows bold, on a highlighter mark.
+// Any text can mark a key point as ==like this==: it shows bold. Tables and figures number themselves (src/Paper.tsx).
 import * as React from "react"
+import type { Shot } from "./Build"
 import Avatar, { type Face } from "./Avatar"
 import { Loops, type Loop } from "./SystemDiagrams"
 
@@ -33,47 +34,30 @@ export type Block = {
 export type Chapter = { title: string; hint: string; blocks: Block[] }
 
 const CSS = `
-.rf{--t-body:17px;--t-small:15px;display:flex;flex-direction:column;gap:clamp(56px,6vw,88px)}
-.rf-toc{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 -24px;padding:0;list-style:none;font-size:var(--t-small);font-weight:600}
-.cs .rf-toc a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ai);text-underline-offset:4px}
-.rf-ch{display:flex;flex-direction:column;gap:18px;scroll-margin-top:32px}
-.rf-ch > h3{margin:0;padding-top:22px;border-top:2px solid color-mix(in srgb,var(--ai) 40%,transparent);font-size:var(--t-h2);font-weight:600;letter-spacing:var(--ls-h2);line-height:1.2}
-.rf-read{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
-.rf-read p{margin:0;max-width:72ch;font-size:18px;line-height:1.65;color:var(--ink)}
-.rf-ch h4{display:flex;align-items:center;gap:10px;margin:12px 0 -6px;font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--ai)}
-.rf-ch h4:before{content:'';flex:none;width:18px;height:2px;border-radius:2px;background:currentColor}
-.rf-ch > h4:first-child{margin-top:0}
-.rf-p{margin:0;font-size:var(--t-body);font-weight:400;line-height:1.5;color:var(--soft)}
-/* the highlighter: bold straight away, then the marker sweeps across */
-mark.rf-hl{padding:0 .12em;margin:0 -.04em;border-radius:.25em;font-weight:600;color:var(--ink);background:linear-gradient(100deg,rgba(255,224,102,.0) 0,rgba(255,224,102,.85) .4em,rgba(255,214,79,.8) 100%) no-repeat 0 62%/0% 74%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s cubic-bezier(.6,.05,.25,1);transition-delay:var(--hd,.6s)}
-mark.rf-hl.on{background-size:100% 74%}
-.rf-quote{position:relative;margin:0;padding:22px 26px 22px 70px;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--ai) 11%,#fff),#fdecef);font-size:var(--t-h3);font-weight:600;letter-spacing:var(--ls-h3);line-height:1.3;color:var(--ink);overflow:hidden}
-.rf-quote:before{content:'\\201C';position:absolute;left:18px;top:2px;font:700 76px/1 Georgia,serif;color:var(--ai);opacity:.55}
-.rf-note{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 16px;border-radius:12px;background:rgba(30,35,60,.05);font-size:var(--t-small);font-weight:400;line-height:1.5;color:var(--soft)}
-.rf-note:before{content:'i';flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:2px;border-radius:50%;background:color-mix(in srgb,var(--ai) 16%,#fff);color:var(--ai);font:700 11px/1 Georgia,serif}
-.rf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.rf-stat{position:relative;padding:18px;border-radius:16px;background:linear-gradient(160deg,#fff 40%,color-mix(in srgb,var(--ai) 9%,#fff));box-shadow:0 0 0 1px rgba(30,35,60,.07);overflow:hidden;transition:transform .25s,box-shadow .25s}
-.rf-stat:hover{transform:translateY(-2px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ai) 30%,transparent),0 14px 26px -18px color-mix(in srgb,var(--ai) 70%,transparent)}
+.rf{--t-body:17px;--t-small:15.5px;display:flex;flex-direction:column;gap:20px;scroll-margin-top:32px}
+.rf h4,.pp h4{margin:16px 0 -4px;font-size:18px;font-weight:600;line-height:1.35;color:var(--ink)}
+.rf-p{margin:0;max-width:72ch;font-size:18px;line-height:1.6;color:var(--soft)}
+mark.rf-hl{background:none;font-weight:600;color:var(--ink)}
+.rf-quote{margin:4px 0;max-width:34ch;font-size:clamp(24px,2.5vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-wrap:balance}
+.rf-quote mark.rf-hl{font-weight:inherit;color:var(--ai)}
+.rf-note{margin:0;max-width:72ch;font-size:var(--t-small);line-height:1.55;color:var(--soft)}
+/* figures share one pane of glass, split by hairlines */
+.rf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--glass-shadow)}
+.rf-stat{padding:20px 22px;box-shadow:-1px -1px 0 rgba(30,35,60,.09)}
 .rf-stat b{display:block;font-size:var(--t-h2);font-weight:600;letter-spacing:var(--ls-h2);line-height:1.05;color:var(--ai);font-variant-numeric:tabular-nums}
-.rf-stat span{display:block;margin-top:8px;font-size:var(--t-small);font-weight:400;line-height:1.5;color:var(--soft)}
-.rf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.rf-card{position:relative;padding:18px 18px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.07);overflow:hidden;transition:transform .25s,box-shadow .25s}
-.rf-card:before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2))}
-.rf-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(30,35,60,.09),0 18px 30px -22px rgba(30,35,60,.45)}
-.rf-card:nth-child(5n+1){--c1:#ff9fbb;--c2:#a98bff}
-.rf-card:nth-child(5n+2){--c1:#7cc4ff;--c2:#5fd8b4}
-.rf-card:nth-child(5n+3){--c1:#ffd24d;--c2:#ff9a6b}
-.rf-card:nth-child(5n+4){--c1:#b8a2ff;--c2:#ff8fbf}
-.rf-card:nth-child(5n+5){--c1:#86d97a;--c2:#63b4ee}
-.rf-card b{display:block;margin-bottom:10px;font-size:var(--t-body);font-weight:600;line-height:1.25}
-.rf-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:var(--t-small);font-weight:400;line-height:1.5;color:var(--soft)}
-.rf-card li{position:relative;padding-left:16px}
-.rf-card li:before{content:'';position:absolute;left:1px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--c2)}
-.rf-tablewrap{overflow-x:auto;border-radius:16px;box-shadow:0 0 0 1px rgba(30,35,60,.09)}
-.rf-table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:var(--t-small);font-weight:400;line-height:1.5}
-.rf-table th{padding:11px 14px;text-align:left;font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--quiet);background:rgba(30,35,60,.04)}
+.rf-stat span{display:block;margin-top:8px;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
+.rf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+/* no card left alone on the last row */
+@media (min-width:1041px){.rf-cards.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.rf-cards.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.rf-cards.n5>*{grid-column:span 2}.rf-cards.n5>:nth-child(n+4){grid-column:span 3}}
+.rf-card{padding:20px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--glass-shadow)}
+.rf-card b{display:block;margin-bottom:10px;font-size:var(--t-body);font-weight:600;line-height:1.3}
+.rf-card ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
+.rf-card li::marker{color:var(--ai)}
+.rf-tablewrap{overflow-x:auto}
+.rf-table{width:100%;min-width:640px;border-collapse:collapse;font-size:var(--t-small);font-weight:400;line-height:1.5}
+.rf-table th{padding:11px 14px;text-align:left;font-size:var(--t-label);font-weight:600;color:var(--ink);border-top:1.5px solid var(--ink)}
 .rf-table td{padding:12px 14px;vertical-align:top;border-top:1px solid rgba(30,35,60,.08);color:var(--soft);transition:background .2s}
-.rf-table tbody tr:hover td{background:rgba(30,35,60,.025)}
+.rf-table tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
 .rf-table td:first-child{font-weight:600;color:var(--ink)}
 .rf-table tr.rf-pick td{background:color-mix(in srgb,var(--ai) 9%,#fff);color:var(--ink);border-top-color:color-mix(in srgb,var(--ai) 30%,transparent)}
 .rf-table tr.rf-pick + tr td{border-top-color:color-mix(in srgb,var(--ai) 30%,transparent)}
@@ -91,13 +75,11 @@ mark.rf-hl.on{background-size:100% 74%}
 .rf-meter.on span i{width:var(--v)}
 .rf-meter b{flex:none;min-width:3ch;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .rf-img{margin:0;display:flex;flex-direction:column;gap:8px}
-.rf-img a{display:block;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.08)}
-.rf-img img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
-.rf-img a:hover img{transform:scale(1.015)}
-.rf-img figcaption{font-size:var(--t-small);font-weight:400;color:var(--quiet)}
+.rf-img button{display:block;width:100%;padding:0;border:0;cursor:zoom-in;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.08)}
+.rf-img img{display:block;width:100%;height:auto;max-height:min(86vh,760px);object-fit:contain;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
 /* persona: who they are on the left, and tabs for what they need on the right */
-.rf-person{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.07),0 22px 40px -32px rgba(30,35,60,.5);overflow:hidden}
-.rf-p-who{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2.2vw,28px);background:linear-gradient(165deg,color-mix(in srgb,var(--ai) 12%,#fff),#fbf7f2)}
+.rf-person{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--glass-shadow);overflow:hidden}
+.rf-p-who{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2.2vw,28px);background:color-mix(in srgb,var(--ai) 7%,transparent)}
 .rf-p-top{display:flex;align-items:center;gap:clamp(12px,1.6vw,18px)}
 .rf-faces{flex:none;display:flex}
 .rf-faces .av{display:block;width:clamp(68px,7.4vw,92px);height:auto;border-radius:50%;box-shadow:0 0 0 4px #fff,0 10px 22px -12px rgba(30,35,60,.5);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
@@ -115,16 +97,16 @@ mark.rf-hl.on{background-size:100% 74%}
 .rf-traits i:hover{transform:translateY(-2px);background:#fff}
 .rf-p-what{display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(18px,2.2vw,28px)}
 .rf-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:clamp(18px,2.2vw,28px);align-content:start}
-.rf-ch .rf-groups h4{margin:0 0 10px;color:var(--ink);letter-spacing:0;text-transform:none;font-size:var(--t-small)}
-.rf-ch .rf-groups h4:before{width:8px;height:8px;border-radius:50%;background:var(--k)}
+.rf .rf-groups h4{margin:0 0 10px;color:var(--ink);letter-spacing:0;text-transform:none;font-size:var(--t-small)}
+.rf .rf-groups h4:before{content:"";display:inline-block;margin-right:8px;vertical-align:1px;width:8px;height:8px;border-radius:50%;background:var(--k)}
 .rf-groups ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
+.rf-table th:first-child,.rf-table td:first-child{padding-left:0}
+.rf-table tr.rf-pick td:first-child{padding-left:14px}
 @media (max-width:760px){
-  .rf-ch{scroll-margin-top:84px}
+  .rf{scroll-margin-top:84px}
   .rf-person{grid-template-columns:1fr}
-  .rf-quote{padding-left:56px}
-  .rf-quote:before{left:14px;font-size:60px}
 }
-@media (prefers-reduced-motion:reduce){.rf-card,.rf-stat,.rf-faces .av{transition:none}}
+@media (prefers-reduced-motion:reduce){.rf-faces .av{transition:none}}
 `
 
 // ==key point== → a highlighted, bold run
@@ -222,12 +204,16 @@ function PersonaCard({ p }: { p: Persona }) {
     )
 }
 
-function Blocks({ blocks }: { blocks: Block[] }) {
+// a block that is only a table, an image or loops wears its heading as the caption
+const captioned = (b: Block) => !!(b.table || b.image || b.loops) && !b.p
+
+export function Blocks({ blocks, name }: { blocks: Block[]; name?: string }) {
+    const openFigure = React.useContext(OpenFigure)
     return (
         <>
             {blocks.map((b, i) => (
                 <React.Fragment key={i}>
-                    {b.h ? <h4>{b.h}</h4> : null}
+                    {b.h && !captioned(b) ? <h4>{b.h}</h4> : null}
                     {b.p ? <p className="rf-p">{rich(b.p)}</p> : null}
                     {b.quote ? <p className="rf-quote">{rich(b.quote)}</p> : null}
                     {b.stats ? (
@@ -241,7 +227,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                         </div>
                     ) : null}
                     {b.cards ? (
-                        <div className="rf-cards">
+                        <div className={`rf-cards n${b.cards.length}`}>
                             {b.cards.map((c, n) => (
                                 <div className="rf-card" key={c.t} style={{ "--i": n } as React.CSSProperties}>
                                     <b>{c.t}</b>
@@ -257,6 +243,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                     {b.table ? (
                         <div className="rf-tablewrap" tabIndex={0} role="region" aria-label="Table">
                             <table className="rf-table">
+                                <caption className="pp-tcap">{(captioned(b) && b.h) || name}</caption>
                                 <thead>
                                     <tr>
                                         {b.table.head.map((h) => (
@@ -282,17 +269,18 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                         </div>
                     ) : null}
                     {b.image ? (
-                        <figure className="rf-img">
-                            <a href={b.image.src} target="_blank" rel="noreferrer">
+                        <figure className="rf-img pp-fig">
+                            <button type="button" aria-haspopup="dialog" onClick={() => openFigure([{ src: b.image!.src, label: b.image!.caption || b.h || b.image!.alt }], 0)}>
                                 <img src={b.image.src} alt={b.image.alt} loading="lazy" decoding="async" />
-                            </a>
-                            {b.image.caption ? <figcaption>{b.image.caption}</figcaption> : null}
+                            </button>
+                            <figcaption>{b.image.caption || b.h || b.image.alt}</figcaption>
                         </figure>
                     ) : null}
                     {b.loops ? (
-                        <div>
+                        <figure className="pp-fig">
                             <Loops loops={b.loops} />
-                        </div>
+                            <figcaption>{b.h || "Causal loops"}</figcaption>
+                        </figure>
                     ) : null}
                     {b.persona ? (
                         <div>
@@ -306,45 +294,40 @@ function Blocks({ blocks }: { blocks: Block[] }) {
     )
 }
 
-// the order an argument is built in, and the name each chapter goes by on the page
-const ORDER: [string, string, string][] = [
-    ["Primary & secondary research data", "Primary and secondary data", "data"],
-    ["Competitive analysis", "Competitive analysis", "alternatives"],
-    ["User pain points", "Pain points", "pain-points"],
-    ["User persona", "Personas", "personas"],
-    ["System mapping", "System map", "system"],
-    ["Key insights", "Insights", "insights"],
-    ["Car and wheel ergonomics", "Car and wheel ergonomics", "ergonomics"],
-]
+// the name each chapter goes by on the page
+const NAMES: Record<string, [string, string]> = {
+    "Primary & secondary research data": ["Primary and secondary data", "data"],
+    "Competitive analysis": ["Competitive analysis", "alternatives"],
+    "User pain points": ["Pain points", "pain-points"],
+    "User persona": ["Personas", "personas"],
+    "System mapping": ["System map", "system"],
+    "Key insights": ["Insights", "insights"],
+    "Car and wheel ergonomics": ["Car and wheel ergonomics", "ergonomics"],
+}
 
-export default function ResearchChapters({ chapters, read }: { chapters: Chapter[]; read?: Record<string, string[]> }) {
-    const list = ORDER.flatMap(([from, title, id]) => {
-        const c = chapters.find((x) => x.title === from)
-        return c ? [{ ...c, id, title, read: read?.[id] }] : []
-    })
-    return (
-        <div className="rf">
-            <style>{CSS}</style>
-            <ul className="rf-toc" aria-label="Chapters">
-                {list.map((c) => (
-                    <li key={c.id}>
-                        <a href={`#${c.id}`}>{c.title}</a>
-                    </li>
-                ))}
-            </ul>
-            {list.map((c) => (
-                <article className="rf-ch" id={c.id} key={c.id} aria-labelledby={`${c.id}-h`}>
-                    <h3 id={`${c.id}-h`}>{c.title}</h3>
-                    {c.read ? (
-                        <div className="rf-read">
-                            {c.read.map((t) => (
-                                <p key={t}>{t}</p>
-                            ))}
-                        </div>
-                    ) : null}
-                    <Blocks blocks={c.blocks} />
-                </article>
+// figures open in the page's own viewer (CaseStudy.tsx)
+export const OpenFigure = React.createContext<(l: Shot[], i: number) => void>(() => {})
+
+export const ChapterStyle = () => <style>{CSS}</style>
+
+export function Prose({ text }: { text?: string[] }) {
+    return text?.length ? (
+        <div className="pp-prose">
+            {text.map((t) => (
+                <p key={t}>{t}</p>
             ))}
         </div>
+    ) : null
+}
+
+// bare: the section around it already carries the heading
+export default function ResearchChapter({ c, read, bare }: { c: Chapter; read?: Record<string, string[]>; bare?: boolean }) {
+    const [title, id] = NAMES[c.title]
+    return (
+        <article className={bare ? "rf bare" : "rf"} id={bare ? undefined : id}>
+            {bare ? null : <h3 className="pp-h3">{title}</h3>}
+            <Prose text={read?.[id]} />
+            <Blocks blocks={c.blocks} name={title} />
+        </article>
     )
 }

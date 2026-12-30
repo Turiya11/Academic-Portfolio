@@ -1,4 +1,4 @@
-// Research methods for every case study (drawn by src/ResearchMethods.tsx).
+// Research methods for every case study (drawn by src/Paper.tsx).
 // Every method, count and finding here is one the project's own research already records (briefs.mjs, content.mjs,
 // research-*.mjs and the 3TFlow deck). Where a sample size was never recorded, no number is given.
 // x: 0 qualitative … 1 quantitative · y: 0 attitudinal (what people say) … 1 behavioural (what people do)

@@ -64,9 +64,15 @@ export const lumiResearch = [
                     { n: "23.2M", l: "annual births in India" },
                 ],
             },
-            { h: "What the papers showed", image: { src: img("synthesis-1"), alt: "Research notes on screening and diagnostic tool limitations", caption: "Screening and diagnostic tool limitations" } },
-            { image: { src: img("synthesis-2"), alt: "Research notes on partner and paternal mental health neglect", caption: "Partner and paternal mental health neglect" } },
-            { image: { src: img("synthesis-3"), alt: "Research notes on social support quality and its protective effects", caption: "Social support quality and its protective effects" } },
+            {
+                // the three synthesis boards (synthesis-1 to 3), as text
+                h: "What the papers showed",
+                cards: [
+                    { t: "Screening and diagnostic tool limitations", items: ["The Edinburgh Postnatal Depression Scale (EPDS) dominates, on a thin evidence base", "It doesn't validate pre-PPD anxiety", "Normal baby blues in the first two weeks can raise a false alarm", "Mild low moods get flagged as potentially dangerous, because the score cutoffs are overly sensitive", "A single tool can't cover emotional ambiguity, anxiety and identity issues", "==Many times, PPD is not diagnosed=="] },
+                    { t: "Partner and paternal mental health neglect", items: ["Partners are largely invisible in clinical screening systems", "If the mother is depressed, the father's risk rises significantly", "A father with PPD often withdraws, which leaves the mother more isolated and becomes a risk factor for her own PPD", "One study found 13 instruments for paternal depression, and the most reliable still lacks full validation", "Effects on children can last into adolescence"] },
+                    { t: "Social support quality and its protective effects", items: ["All the reviewed studies link social support with better postpartum mental health", "==Support is not simply present or absent. Its quality matters==", "With good support, a family notices changes, encourages reflection and suggests screening", "Support leads to empowerment, then to help-seeking, then to better mental health"] },
+                ],
+            },
             {
                 cards: [
                     { t: "Self-efficacy and help-seeking", items: ["Mothers may recognise symptoms but ==still don't seek help==", "Mothers doubt their ability to cope, care for the baby and seek help", "Poor prioritisation of self-care"] },

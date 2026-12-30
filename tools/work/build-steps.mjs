@@ -271,7 +271,7 @@ export const doodleverseBuild = [
     {
         tag: "Iteration",
         lead: "The first version had a long how-to-play panel:",
-        text: "nine steps that young children skipped. Short pills at the moment of action replaced it.",
+        text: "nine steps to read, in a headset, before the fun starts. Short pills at the moment of action replaced it.",
         wide: shot(dv("slide-12.jpg"), "From a long panel to pills"),
     },
     {

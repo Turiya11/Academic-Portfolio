@@ -1,8 +1,8 @@
-// The research layer: optional sections that say what was asked, how it was analysed, what it supports, what it can't show and what
+// The research layer: the parts that say what was asked, how it was analysed, what it supports, what it can't show and what
 // comes next. Only a page that passes `layer` gets them (content in tools/work/pip-layer.mjs and research-layers.mjs).
-// Built from the site's own parts: .cs-card, the dotted .rm-board and the sticky chain from ResearchMethods.
+// The section numbers, headings and glass come from src/Paper.tsx.
 import * as React from "react"
-import ResearchMethods, { Arrow, STICKY, type Methods } from "./ResearchMethods"
+import { Arrow } from "./Paper"
 
 type StepT = { t: string; d: string; out?: string }
 export type Layer = {
@@ -34,31 +34,19 @@ export type Layer = {
 }
 
 const CSS = `
-.rl-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
-.rl-glance dt{margin:0}
-.rl-glance dd{margin:0;font-size:var(--t-body);line-height:1.5}
-.rl-glance .key{background:var(--rk,var(--ai));border-color:var(--rk,var(--ai));color:#fff;box-shadow:0 18px 36px -24px rgba(30,30,70,.6)}
-.rl-glance .key dt{color:#fff}
-.rl-glance .key dd{font-weight:600}
 .rl-flow{display:grid;grid-template-columns:var(--cols);align-items:stretch;margin:0;padding:0;list-style:none}
-.rl-step{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;background:#fffefa;box-shadow:0 1px 1px rgba(0,0,0,.05),0 12px 20px -12px rgba(0,0,0,.3)}
+.rl-step{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px var(--edge)}
 .rl-step i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rk,var(--ai));color:#fff;font-size:var(--t-small);font-style:normal;font-weight:600}
 .rl-step b{font-size:var(--t-body);font-weight:600}
 .rl-step p{margin:0;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
-.rl-step em{align-self:flex-start;margin-top:auto;padding:4px 11px;border-radius:999px;background:#E6DDFF;color:#3a2a78;font-size:var(--t-label);font-weight:600;font-style:normal}
-.rl-flow .rm-arrow{align-self:center;margin:0 4px}
-.rl-fold{border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.5)}
-.rl-fold h3{margin:0;padding:18px 20px 10px;font-size:var(--t-body);font-weight:600}
-.rl-in{display:flex;flex-direction:column;gap:14px;padding:4px 20px 22px;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
-.rl-in ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.rl-in ul.chips{flex-direction:row;flex-wrap:wrap}
-.rl-in ul.chips li{padding:5px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.08)}
-.rl-in .rl-sub{margin:4px 0 0;font-weight:600;color:var(--ink)}
-.rl-in a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.rl-refs li{padding-left:22px;text-indent:-22px;max-width:92ch}
-.rl-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px var(--edge),0 18px 36px -24px rgba(60,70,170,.3);text-align:left}
-.rl-table th,.rl-table td{padding:16px 20px;vertical-align:top;font-size:var(--t-body);line-height:1.5}
-.rl-table thead th{padding:13px 20px;background:rgba(255,255,255,.6);font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--soft)}
+.rl-step em{align-self:flex-start;margin-top:auto;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--ai) 12%,#fff);color:var(--ai);font-size:var(--t-label);font-weight:600;font-style:normal}
+.rl-flow .pp-arrow{align-self:center;margin:0 4px}
+.rl-refs{margin:0;padding:0 0 0 28px;max-width:80ch;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.55;color:var(--soft)}
+.rl-refs a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.rl-table{width:100%;border-collapse:collapse;text-align:left}
+.rl-table th,.rl-table td{padding:14px 20px 14px 0;vertical-align:top;font-size:var(--t-body);line-height:1.5}
+.rl-table thead th{padding:11px 20px 11px 0;border-top:1.5px solid var(--ink);font-size:15px;font-weight:600}
+.rl-table tbody tr:last-child>*{border-bottom:1.5px solid var(--ink)}
 .rl-table tbody th{width:36%;font-weight:600}
 .rl-table tbody td{color:var(--soft)}
 .rl-table tbody th,.rl-table tbody td{border-top:1px solid rgba(30,35,60,.1)}
@@ -68,15 +56,13 @@ const CSS = `
 .rl-lv{display:flex;gap:4px;margin-top:8px}
 .rl-lv i{width:22px;height:6px;border-radius:3px;background:rgba(30,35,60,.14)}
 .rl-lv i.f{background:var(--ai)}
-.rl-limits{margin:0;padding:clamp(6px,1vw,12px) clamp(20px,2.4vw,32px);list-style:none;gap:0}
-.rl-limits li{padding:16px 0;font-size:var(--t-body);line-height:1.5}
-.rl-limits li + li{border-top:1px solid rgba(30,35,60,.1)}
-.rl-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.rl-tag{padding:4px 12px;border-radius:999px;border:1.5px dashed var(--ai);color:var(--ai);font-size:var(--t-label);font-weight:600}
+.rl-limits{margin:0;padding:0 0 0 20px;max-width:74ch;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.6}
+.rl-limits li::marker{color:var(--ai)}
+.rl-tag{display:inline-block;vertical-align:3px;letter-spacing:0;padding:4px 12px;border-radius:999px;border:1.5px dashed var(--ai);color:var(--ai);font-size:var(--t-label);font-weight:600}
 .rl-p{margin:0;max-width:74ch;font-size:var(--t-body);line-height:1.5}
 .rl-end{display:flex;flex-direction:column;gap:10px}
 .rl-abc{display:grid;grid-template-columns:var(--cols);align-items:center;margin:0;padding:0;list-style:none}
-.rl-tool{display:flex;flex-direction:column;align-items:center;align-self:stretch;gap:6px;padding:22px 16px;border-radius:18px;background:#fffefa;box-shadow:0 1px 1px rgba(0,0,0,.05),0 12px 20px -12px rgba(0,0,0,.3);text-align:center}
+.rl-tool{display:flex;flex-direction:column;align-items:center;align-self:stretch;gap:6px;padding:22px 16px;border-radius:18px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px var(--edge);text-align:center}
 .rl-tool svg{width:76px;height:60px;color:var(--ai)}
 .rl-tool b{font-size:var(--t-body);font-weight:600;line-height:1.35}
 .rl-tool b span{color:var(--ai)}
@@ -86,11 +72,9 @@ const CSS = `
 .rl-vs b{position:relative;padding:4px 12px;border-radius:999px;background:var(--rk,var(--ai));color:#fff;font-size:var(--t-label);font-weight:600}
 .rl-vs:before{content:'';position:absolute;left:0;right:0;top:13px;border-top:2px dashed color-mix(in srgb,var(--ai) 55%,transparent)}
 .rl-vs span{font-size:var(--t-small);font-weight:500;line-height:1.4}
-.rl-built b{font-weight:600;color:var(--ink)}
-@media (max-width:1240px){.rl-glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){
+@media (max-width:1240px){@media (max-width:860px){
   .rl-flow{grid-template-columns:1fr}
-  .rl-flow .rm-arrow{justify-self:center;transform:rotate(90deg);margin:10px 0}
+  .rl-flow .pp-arrow{justify-self:center;transform:rotate(90deg);margin:10px 0}
   .rl-step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px 14px;align-items:center}
   .rl-step p,.rl-step em{grid-column:2;justify-self:start}
   .rl-abc{grid-template-columns:1fr}
@@ -102,13 +86,14 @@ const CSS = `
   .rl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .rl-table,.rl-table tbody,.rl-table tr,.rl-table th,.rl-table td{display:block}
   .rl-table tbody th,.rl-table tbody td,.rl-table tbody tr td:last-child{width:auto;padding:0;border-top:0}
-  .rl-table tr{padding:18px}
+  .rl-table tr{padding:18px 0}
+  .rl-table caption{display:block}
+  .rl-table tbody tr:last-child>*{border-bottom:0}
   .rl-table tbody tr + tr{border-top:1px solid rgba(30,35,60,.12)}
   .rl-table td{margin-top:10px}
-  .rl-table td:before{content:attr(data-l);display:block;margin-bottom:2px;font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--quiet)}
+  .rl-table td:before{content:attr(data-l);display:block;margin-bottom:2px;font-size:var(--t-label);font-weight:600;color:var(--quiet)}
 }
-@media (max-width:560px){.rl-glance{grid-template-columns:1fr}}
-`
+@media (max-width:560px){`
 
 // deep: a lighter accent (Lumi) goes a touch darker behind white text, so it stays readable
 export const LayerStyle = ({ deep }: { deep?: boolean }) => <style>{deep ? CSS + "\n.cs{--rk:color-mix(in srgb,var(--ai) 88%,#14142a)}" : CSS}</style>
@@ -119,16 +104,9 @@ const Skip = ({ children }: { children: React.ReactNode }) => (
     </li>
 )
 
-const Fold = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="rl-fold">
-        <h3>{title}</h3>
-        <div className="rl-in">{children}</div>
-    </div>
-)
-
 // numbered steps with an arrow between them
-const Flow = ({ steps }: { steps: StepT[] }) => (
-    <div className="rm-board">
+export const Flow = ({ steps }: { steps: StepT[] }) => (
+    <div className="pp-pane">
         <ol className="rl-flow" style={{ ["--cols" as string]: steps.map(() => "minmax(0,1fr)").join(" auto ") } as React.CSSProperties}>
             {steps.map((s, i) => (
                 <React.Fragment key={s.t}>
@@ -149,132 +127,50 @@ const Flow = ({ steps }: { steps: StepT[] }) => (
     </div>
 )
 
-export const Glance = ({ g }: { g: Layer["glance"] }) => (
-    <section className="cs-sec" id="glance" aria-labelledby="glance-h">
-        <h2 className="cs-eye" id="glance-h">
-            Research at a glance
-        </h2>
-        <dl className="rl-glance">
-            {g.map((x) => (
-                <div className={x.key ? "cs-card key" : "cs-card"} key={x.t}>
-                    <dt className="cs-eye">{x.t}</dt>
-                    <dd>{x.d}</dd>
-                </div>
-            ))}
-        </dl>
-    </section>
-)
-
-export const Analysis = ({ a, m }: { a: Layer["analysis"]; m?: Methods }) => (
-    <section className="cs-sec" id="analysis" aria-labelledby="analysis-h">
-        <h2 className="cs-eye" id="analysis-h">
-            How I analysed it
-        </h2>
-        <p className="cs-state">{a.statement}</p>
-        {a.path && m ? <ResearchMethods m={m} part="analysis" /> : null}
-        {a.steps ? <Flow steps={a.steps} /> : null}
-        {a.example ? (
-        <div>
-            <h3 className="rm-h">{a.exampleTitle}</h3>
-            <ol className="rm-chain">
-                {a.example.map((x, i) => (
-                    <React.Fragment key={x.label}>
-                        {i ? (
-                            <Skip>
-                                <Arrow />
-                            </Skip>
-                        ) : null}
-                        <li className={i === a.example!.length - 1 ? "rm-link last" : "rm-link"}>
-                            <p className="rm-lab">{x.label}</p>
-                            <p className="rm-sticky" style={{ background: STICKY[i] }}>
-                                {x.text}
-                            </p>
-                        </li>
-                    </React.Fragment>
-                ))}
-            </ol>
-        </div>
-        ) : null}
-        {a.fold ? (
-        <Fold title={a.fold.title}>
-            <p className="rl-sub">{a.fold.codesLabel}</p>
-            <ul className="chips">
-                {a.fold.codes.map((c) => (
-                    <li key={c}>{c}</li>
-                ))}
-            </ul>
-            <p className="rl-sub">{a.fold.themesLabel}</p>
-            <ul className="chips">
-                {a.fold.themes.map((c) => (
-                    <li key={c}>{c}</li>
-                ))}
-            </ul>
-        </Fold>
-        ) : null}
-    </section>
-)
-
 // a real table; on a phone each row becomes a card, and the explicit roles keep it a table for screen readers
 export const Evidence = ({ e }: { e: Layer["evidence"] }) => (
-    <section className="cs-sec" id="evidence" aria-labelledby="evidence-h">
-        <h2 className="cs-eye" id="evidence-h">
-            What the evidence supports
-        </h2>
-        <p className="cs-state">{e.statement}</p>
-        <table className={e.rows[0].open ? "rl-table open" : "rl-table"} role="table" aria-labelledby="evidence-h">
-            <thead role="rowgroup">
-                <tr role="row">
-                    {e.head.map((h) => (
-                        <th key={h} scope="col" role="columnheader">
-                            {h}
-                        </th>
-                    ))}
-                </tr>
-            </thead>
-            <tbody role="rowgroup">
-                {e.rows.map((r) => (
-                    <tr key={r.decision} role="row">
-                        <th scope="row" role="rowheader">
-                            {r.decision}
-                        </th>
-                        <td role="cell" data-l={e.head[1]}>
-                            {r.evidence}
-                        </td>
-                        <td role="cell" data-l={e.head[2]}>
-                            {r.confidence || r.open}
-                            {r.level ? (
-                                <span className="rl-lv" aria-hidden="true">
-                                    {[1, 2, 3, 4].map((n) => (
-                                        <i key={n} className={n <= r.level! ? "f" : undefined} />
-                                    ))}
-                                </span>
-                            ) : null}
-                        </td>
-                    </tr>
+    <table className={e.rows[0].open ? "rl-table open" : "rl-table"} role="table">
+        <caption className="pp-tcap">Design decisions, the evidence behind them and what is still open</caption>
+        <thead role="rowgroup">
+            <tr role="row">
+                {e.head.map((h) => (
+                    <th key={h} scope="col" role="columnheader">
+                        {h}
+                    </th>
                 ))}
-            </tbody>
-        </table>
-    </section>
+            </tr>
+        </thead>
+        <tbody role="rowgroup">
+            {e.rows.map((r) => (
+                <tr key={r.decision} role="row">
+                    <th scope="row" role="rowheader">
+                        {r.decision}
+                    </th>
+                    <td role="cell" data-l={e.head[1]}>
+                        {r.evidence}
+                    </td>
+                    <td role="cell" data-l={e.head[2]}>
+                        {r.confidence || r.open}
+                        {r.level ? (
+                            <span className="rl-lv" aria-hidden="true">
+                                {[1, 2, 3, 4].map((n) => (
+                                    <i key={n} className={n <= r.level! ? "f" : undefined} />
+                                ))}
+                            </span>
+                        ) : null}
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
 )
 
 export const Limits = ({ l }: { l: Layer["limits"] }) => (
-    <section className="cs-sec" id="limits" aria-labelledby="limits-h">
-        <h2 className="cs-state" id="limits-h">
-            {l.title}
-        </h2>
-        <ul className="cs-card rl-limits">
-            {l.points.map((x) => (
-                <li key={x}>{x}</li>
-            ))}
-        </ul>
-        {l.fold ? (
-            <Fold title={l.fold.title}>
-                {l.fold.points.map((x) => (
-                    <span key={x}>{x}</span>
-                ))}
-            </Fold>
-        ) : null}
-    </section>
+    <ul className="rl-limits">
+        {[...l.points, ...(l.fold?.points || [])].map((x) => (
+            <li key={x}>{x}</li>
+        ))}
+    </ul>
 )
 
 const ICONS = {
@@ -330,18 +226,14 @@ const ICONS = {
 }
 
 export const Planned = ({ p }: { p: NonNullable<Layer["planned"]> }) => (
-    <section className="cs-sec" id="planned" aria-labelledby="planned-h">
-        <div className="rl-top">
-            <h2 className="cs-eye" id="planned-h">
-                The planned study
-            </h2>
-            <span className="rl-tag">{p.tag}</span>
-        </div>
-        <p className="cs-state">{p.statement}</p>
+    <>
+        <p className="pp-lead">
+            {p.statement} <span className="rl-tag">{p.tag}</span>
+        </p>
         <p className="rl-p">{p.intro}</p>
         {p.steps ? <Flow steps={p.steps} /> : null}
         {p.groups ? (
-        <div className="rm-board">
+        <div className="pp-pane">
             {p.groups.map((g, gi) => (
             <ol className="rl-abc" key={gi} style={{ ["--cols" as string]: g.tools.map(() => "minmax(0,1fr)").join(` minmax(130px,${g.tools.length > 2 ? ".62" : ".9"}fr) `) } as React.CSSProperties}>
                 {g.tools.map((t, i) => (
@@ -384,7 +276,7 @@ export const Planned = ({ p }: { p: NonNullable<Layer["planned"]> }) => (
                 {p.close ? <p className="rl-p">{p.close}</p> : null}
             </div>
         ) : null}
-    </section>
+    </>
 )
 
 export const Built = ({ b }: { b: NonNullable<Layer["built"]> }) => (
@@ -394,20 +286,16 @@ export const Built = ({ b }: { b: NonNullable<Layer["built"]> }) => (
 )
 
 export const References = ({ r }: { r: NonNullable<Layer["references"]> }) => (
-    <section id="references">
-        <Fold title="References">
-            <ul className="rl-refs">
-                {r.map((x) => (
-                    <li key={x.text}>
-                        {x.text}{" "}
-                        {x.doi ? (
-                            <a href={x.doi} target="_blank" rel="noreferrer">
-                                {x.doi}
-                            </a>
-                        ) : null}
-                    </li>
-                ))}
-            </ul>
-        </Fold>
-    </section>
+    <ol className="rl-refs">
+        {r.map((x) => (
+            <li key={x.text}>
+                {x.text}{" "}
+                {x.doi ? (
+                    <a href={x.doi} target="_blank" rel="noreferrer">
+                        {x.doi}
+                    </a>
+                ) : null}
+            </li>
+        ))}
+    </ol>
 )

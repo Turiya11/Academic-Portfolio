@@ -3,10 +3,10 @@
 Hand-built portfolio site 
 
 ```
-index.html          the page: opening, timeline, selected work, research, experience, garden
+index.html          the page: opening, timeline, selected work, experience, garden
 about/              the About page: a short introduction (css/home.css) and the glass folders under it
 css/styles.css      shared styles; css/brand.css has the colours and type sizes
-css/home.css        the opening, research, experience, nav
+css/home.css        the opening, experience, nav
 js/intro.js         the opening's portrait and "The story behind my name"
 js/later.js         loads the timeline and garden after the first screen
 js/pixel-me.js      the portrait: me in pixels, drawn square by square, and what I do when someone points at me (parts: assets/images/turiya-parts.webp)
@@ -29,7 +29,8 @@ Run locally: `python3 -m http.server 4175` in this folder, then open http://loca
 
 Case-study pages (`work/lumi`, `work/dentigo`, `work/encora`, `work/pip`) share one layout,
 `tools/work/src/CaseStudy.tsx`, and their words live in `tools/work/briefs.mjs`.
-The research chapters are laid out by `tools/work/src/ResearchChapters.tsx`. The paragraphs that open each one are in
+Each case study reads like a paper: `tools/work/paper.mjs` sorts a project's content into the sections and holds the annotated screens,
+`tools/work/src/CaseStudy.tsx` and `Paper.tsx` lay it out, and `ResearchChapters.tsx` draws the findings. Figures and tables number themselves. The paragraphs that open each one are in
 `tools/work/narratives.mjs`; the findings, limits and next steps are in `research-layers.mjs` and `research-layers-more.mjs`.
 After changing either: `cd tools/work && npm install && npm run build`.
 `work/3tflow` is a static page, parked under NDA. The older page components in `tools/work/src/` are no longer built.
