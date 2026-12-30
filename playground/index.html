@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <base href="../" />
+        <script src="js/analytics.js" defer></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Playground, Turiya Joshi</title>
+        <meta name="description" content="Turiya Joshi's design experiments: a wall of thoughts, a window with its own sky, and cursors with opinions." />
+        <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png?v=4" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" />
+        <link rel="stylesheet" href="css/brand.css?v=3" />
+        <link rel="stylesheet" href="css/styles.css?v=136" />
+        <link rel="stylesheet" href="css/home.css?v=1" />
+        <link rel="stylesheet" href="css/playground.css?v=1" />
+    </head>
+    <body>
+        <a class="pg-back" href="./">Back to the portfolio</a>
+        <main class="pg">
+            <header class="pg__head">
+                <h1 class="pj-heading">Playground</h1>
+                <p>Small experiments from making this site. Flip, drag and poke things. Nothing here is needed to understand my work.</p>
+            </header>
+            <ul class="pg__grid">
+                <li>
+                    <a class="pg-card" href="playground/brainboard/">
+                        <img src="assets/images/playground/brainboard.webp" width="1200" height="750" alt="Coloured stickies around a pixel portrait of Turiya" />
+                        <h2>The brainboard</h2>
+                        <p>The inside of my brain, on stickies. Flip them, drag them, add your own, then blow them all away.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="pg-card" href="playground/window/">
+                        <img src="assets/images/playground/window.webp" width="1200" height="750" alt="Turiya looking out of a wooden window at the sky" />
+                        <h2>The window</h2>
+                        <p>Look out of the window and the sky arrives. It follows your local time, or you can drag the day along.</p>
+                    </a>
+                </li>
+            </ul>
+            <section class="pg-cursors" aria-labelledby="cursors-title">
+                <h2 id="cursors-title">Try another cursor</h2>
+                <p>This one needs a mouse or trackpad. It only changes the cursor on this page.</p>
+                <div class="pg-cursors__row" role="group" aria-label="Cursor">
+                    <button class="btn" type="button" data-cursor="" aria-pressed="true">Normal</button>
+                    <button class="btn" type="button" data-cursor="cursor" aria-pressed="false">X-ray dot</button>
+                    <button class="btn" type="button" data-cursor="eyes" aria-pressed="false">Googly eyes</button>
+                </div>
+                <p class="pg-cursors__try">Point at these words to see through them.</p>
+            </section>
+        </main>
+        <script type="module">
+            // each cursor sets itself up once and has no off switch, so changing it reloads the page with the choice in the address
+            const pick = new URLSearchParams(location.search).get("cursor") || ""
+            const files = { cursor: "./js/cursor.js?v=8", eyes: "./js/eyes.js?v=26" }
+            if (files[pick]) import(new URL(files[pick], document.baseURI))
+            for (const b of document.querySelectorAll("[data-cursor]")) {
+                b.setAttribute("aria-pressed", b.dataset.cursor === pick)
+                b.addEventListener("click", () => location.replace(location.pathname + (b.dataset.cursor ? `?cursor=${b.dataset.cursor}` : "")))
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <!-- every path on this page starts from the site's root folder -->
+        <base href="../../" />
+        <script src="js/analytics.js" defer></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Brainboard, Playground, Turiya Joshi</title>
+        <meta name="description" content="The inside of my brain, on stickies you can flip, drag and write." />
+        <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png?v=4" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;800&family=Caveat:wght@500;600&display=swap" />
+        <link rel="stylesheet" href="css/brand.css?v=3" />
+        <link rel="stylesheet" href="css/styles.css?v=136" />
+        <link rel="stylesheet" href="css/brain.css?v=48" />
+        <link rel="stylesheet" href="css/playground.css?v=1" />
+    </head>
+    <body class="is-experiment">
+        <a class="pg-back" href="playground/">Back to the Playground</a>
+        <main>
+            <section class="brain is-waking" id="brain" data-state="noise" aria-label="The brainboard">
+                <canvas class="brain__sky" aria-hidden="true"></canvas>
+                <!-- after the breath: the name itself is drawn in the sky's pixels (js/watercolour.js) -->
+                <div class="brain__meaning">
+                    <p class="brain__over">what's left when the thoughts blow away</p>
+                    <div class="entry">
+                        <p class="entry__head"><dfn>tu·ri·ya</dfn> <span class="entry__say">/tuˈriːjə/</span> <span class="entry__root">Sanskrit <span lang="sa">तुरीय</span></span></p>
+                        <p class="entry__kind">noun</p>
+                        <ol>
+                            <li>literally, “the fourth.”</li>
+                            <li><span class="entry__field">Indian philosophy</span> a calm, pure awareness beyond being awake, dreaming, or in deep sleep.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="brain__notes"></div>
+                <!-- me, in pixels: the first thing on the board. The sky's pixels build it (js/watercolour.js), then js/pixel-me.js takes over -->
+                <canvas class="brain__me" width="227" height="379" role="img" aria-label="Turiya in pixel art: sunglasses on, a laptop in one hand and a mug of chai in the other"></canvas>
+
+                <div class="slab lg">
+                    <span class="lg__lens" aria-hidden="true"></span><span class="lg__frost" aria-hidden="true"></span><span class="lg__shine" aria-hidden="true"></span>
+                    <div class="slab__copy">
+                        <p class="slab__hello">the brainboard</p>
+                        <h1 class="slab__title">what the inside of my brain looks like</h1>
+                        <button class="slab__name" type="button">Blow the thoughts away to find my name</button>
+                    </div>
+                </div>
+
+                <!-- js/brain.js still measures this card; where I've worked now has its own section on the home page -->
+                <div class="stint" hidden></div>
+
+                <p class="brain__ask">what am I working on?</p>
+                <p class="brain__ways"><span class="hint--hover">flip a sticky,<br />or drag it around</span><span class="hint--tap">tap a sticky<br />to flip it</span></p>
+
+                <!-- your turn: a thought typed here goes up on the board (kept in the visitor's own browser, with a copy to the garden's sheet) -->
+                <div class="pad" data-clarity-mask="true">
+                    <button class="pad__stack" type="button" aria-expanded="false" aria-controls="pad-form"><i></i><i></i><span class="pad__top"><b aria-hidden="true">+</b><span>add a thought</span></span></button>
+                    <p class="pad__hint" aria-hidden="true">your turn <svg viewBox="0 0 60 40"><path d="M56 6C48 28 28 34 6 27M15 17L5 27l12 8" /></svg></p>
+                    <form class="pad__form" id="pad-form" hidden>
+                        <label class="sr-only" for="pad-text">Your thought</label>
+                        <textarea id="pad-text" maxlength="90" placeholder="what's on your mind?" enterkeyhint="done"></textarea>
+                        <div class="pad__row"><span class="pad__left">I read<br />these too</span><button class="pad__pin" type="submit" disabled>pin it up</button></div>
+                    </form>
+                </div>
+                <p class="brain__news sr-only" aria-live="polite"></p>
+
+                <div class="dock lg" role="group" aria-label="Look around my head">
+                    <span class="lg__lens" aria-hidden="true"></span><span class="lg__frost" aria-hidden="true"></span><span class="lg__shine" aria-hidden="true"></span>
+                    <span class="dock__drop" aria-hidden="true"></span>
+                    <button type="button" data-go="noise" aria-pressed="true">brainboard</button>
+                    <button class="dock__blow" type="button" data-go="hush" aria-pressed="false" aria-label="Blow the thoughts away" title="blow them away"><svg viewBox="0 0 24 20" aria-hidden="true"><path pathLength="1" d="M2 7h12.500a3 3 0 1 0-2.800-4" /><path pathLength="1" d="M2 11.500h17a2.900 2.900 0 1 0-2.700-3.900" /><path pathLength="1" d="M5 16h7.500a2.200 2.200 0 1 1-2 3" /></svg></button>
+                </div>
+            </section>
+        </main>
+        <script src="js/brain.js?v=64" type="module"></script>
+    </body>
+</html>

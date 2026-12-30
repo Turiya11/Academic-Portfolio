@@ -75,7 +75,6 @@ for (const p of pages) {
 ${p.pre || ""}
         <div id="root"></div>
         <script type="module" src="../js/${p.slug}.js?v=${stamp}"></script>
-        <script src="../../js/cursor.js?v=8" type="module"></script>
     </body>
 </html>
 `
