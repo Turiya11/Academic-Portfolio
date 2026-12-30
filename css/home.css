@@ -151,17 +151,7 @@ main:focus { outline: none; }
 .part__head { margin-bottom: 36px; }
 .part p, .part dl, .part dd, .part h3 { margin: 0; }
 .part a:not(.btn) { color: var(--accent); text-underline-offset: 0.2em; }
-.rs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
-.rs__pic { display: block; align-self: stretch; min-height: 300px; border-radius: 20px; overflow: hidden; background: #150d40; }
-.rs__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-.rs__kind { color: var(--soft); }
-.rs__kind b { font-weight: 600; color: var(--ink); }
-.rs h3 { margin-top: 8px; font-size: var(--t-h2); font-weight: 600; line-height: 1.2; letter-spacing: var(--ls-h2); text-wrap: balance; }
-.rs dl { margin: 24px 0 28px; }
-.rs dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid rgba(90, 70, 198, 0.18); line-height: 1.55; }
-.rs dt { font-weight: 600; }
-.rs dd { color: var(--soft); }
-.rs-more { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 6vw, 88px); align-items: center; margin-top: 64px; }
+.rs-more { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .rs-more h3 { font-size: var(--t-h3); font-weight: 600; letter-spacing: var(--ls-h3); }
 .rs-more ul { margin: 14px 0 0; padding: 0; list-style: none; }
 .rs-more li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 14px 0; border-top: 1px solid rgba(90, 70, 198, 0.18); line-height: 1.5; }
@@ -208,10 +198,8 @@ main:focus { outline: none; }
     .intro__me { height: 330px; }
     .part { padding-top: 80px; }
     #experience { padding-bottom: 88px; }
-    .rs, .rs-more { grid-template-columns: minmax(0, 1fr); }
-    .rs__pic { min-height: 0; aspect-ratio: 16 / 10; }
+    .rs-more { grid-template-columns: minmax(0, 1fr); }
     .rs-more__note { max-width: 300px; }
-    .rs dl > div { grid-template-columns: minmax(0, 1fr); }
     .xp > li { grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; }
     .xp__when { grid-column: 2; }
     .xp img { grid-column: 1; grid-row: 1 / span 2; }

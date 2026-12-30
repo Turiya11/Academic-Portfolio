@@ -240,6 +240,7 @@ export const kg = {
 }
 
 export const pip = {
+    paper: { label: "Paper in progress: view more", href: "../../assets/Joshi_Turiya_Pip_Working_Paper.pdf" },
     title: "Pip",
     meta: "UX research · Mixed Reality interaction design · 2026 · Academic research",
     headline: pipSource.ovHeadline,

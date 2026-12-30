@@ -28,6 +28,7 @@ type Props = {
     understanding: { quote: string; method: string; stickiesTitle?: string; stickies: StickyGroup[] }
     methods?: Methods // research methods and sensemaking, shown before the findings
     research?: { statement: string; folders: Chapter[] }
+    paper?: { label: string; href: string } // a button under the title
     read?: Record<string, string[]> // what I read in each research chapter (narratives.mjs)
     ecosystem?: { statement: string; hubLabel?: string; personas: Persona[] }
     story?: { did?: string; process?: string; reflection?: string } // the line that carries the reader from one section to the next
@@ -92,7 +93,8 @@ const CSS = `
 .cs-item .cs-state,.bd .cs-state{font-size:var(--t-lead);font-weight:500;letter-spacing:0;line-height:1.45}
 .cs-state b{color:var(--ai);font-weight:600}
 .cs .cs-live{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px 0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 18px 36px -24px rgba(60,70,170,.3);color:var(--ai);font-size:var(--t-small);font-weight:600;text-decoration:none;transition:background .25s ease,gap .25s ease}
-.cs .cs-live:hover,.cs .cs-live:focus-visible{background:rgba(255,255,255,.8);gap:12px}
+.cs .cs-live:hover,.cs .cs .cs-paper{padding:0 20px;color:var(--ai);font-weight:600}
+.cs-live:focus-visible{background:rgba(255,255,255,.8);gap:12px}
 .cs-live:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 .cs-live i{width:7px;height:7px;border-radius:50%;background:#34c75a;box-shadow:0 0 0 3px rgba(52,199,90,.18)}
 .cs-live span{font-size:1.05em}
@@ -391,6 +393,13 @@ export default function CaseStudy(p: Props) {
                         <p className="cs-state">
                             <b>{p.hero.title}</b>
                         </p>
+                    ) : null}
+                    {p.paper ? (
+                        <a className="cs-live cs-paper" href={p.paper.href} target="_blank" rel="noopener">
+                            {p.paper.label}
+                            <span aria-hidden="true">↗</span>
+                            <em className="sr">(PDF, opens in a new tab)</em>
+                        </a>
                     ) : null}
                     {p.hero.phones ? (
                         <div className="cs-stage" style={{ "--ar": p.hero.ratio } as React.CSSProperties}>
