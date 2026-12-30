@@ -168,6 +168,9 @@ if (journey && work) {
     // the timeline ends on yellow; let it fall into the work section in crumbs
     field(canvasIn(seamAfter(journey), "top:-1px"), { color: [250, 236, 163] /* the panel's yellow with its paper grain averaged in */, height: () => (small() ? 76 : 104), density: crumble })
 }
+// faint clouds behind the opening words, drawn once
+const intro = document.getElementById("intro")
+if (intro) field(canvasIn(intro, "left:0;top:0;z-index:0", true), { color: PERIWINKLE, height: () => intro.clientHeight, density: sky(0.5) }).canvas.style.opacity = 0.32
 if (work && about) field(canvasIn(seamAfter(work), "top:-26px"), { color: PERIWINKLE, height: 112, density: band(0.32), speed: 1.4 }).canvas.style.opacity = 0.5
 if (about && garden) {
     field(canvasIn(garden, "left:0;top:0;z-index:0"), { color: WHITE, height: () => garden.clientHeight * 0.72, density: sky(0.62, 0.12), speed: 1.6 }).canvas.style.opacity = 0.6

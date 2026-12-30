@@ -10,6 +10,22 @@ const moveTo = (a) => {
 }
 const current = () => links.find((a) => a.getAttribute("aria-current") === "page") || links[0]
 
+// phones: the links wait behind a Menu button
+const menu = bar.querySelector(".nav__menu")
+const open = (on) => {
+    bar.classList.toggle("is-open", on)
+    menu.setAttribute("aria-expanded", on)
+    menu.textContent = on ? "Close" : "Menu"
+}
+menu.addEventListener("click", () => open(!bar.classList.contains("is-open")))
+bar.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !bar.classList.contains("is-open")) return
+    open(false)
+    menu.focus()
+})
+document.addEventListener("pointerdown", (e) => !bar.contains(e.target) && open(false))
+bar.addEventListener("click", (e) => e.target.closest("a") && open(false))
+
 let hovering = false
 links.forEach((a) => {
     a.addEventListener("pointerenter", (e) => {
@@ -38,6 +54,10 @@ bar.addEventListener("pointerleave", () => {
 const sections = links
     .map((a) => [a, document.querySelector(a.getAttribute("href").startsWith("#") ? a.getAttribute("href") : null)])
     .filter(([, el]) => el)
+// where I've worked and the timeline are about me too
+const about = links.find((a) => a.getAttribute("href") === "#about")
+const experience = document.getElementById("experience")
+if (about && experience) sections.splice(sections.findIndex(([a]) => a === about), 0, [about, experience])
 let active = null
 let arriving = 0
 const arrived = () => {
