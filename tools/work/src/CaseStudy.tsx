@@ -4,7 +4,7 @@
 import * as React from "react"
 import StickyWall, { type StickyGroup } from "./StickyWall"
 import JourneyMap, { type Persona } from "./JourneyMap"
-import ResearchFolders, { type Folder } from "./ResearchFolders"
+import ResearchChapters, { type Chapter } from "./ResearchChapters"
 import Build, { type Step, type Shot } from "./Build"
 import ResearchMethods, { type Methods } from "./ResearchMethods"
 import GapBridge, { type Gaps } from "./GapBridge"
@@ -26,8 +26,9 @@ type Props = {
     hero: ClipData & { phones?: [ClipData, ClipData]; ratio?: number; title?: string; link?: string }
     brief: { team: string; duration: string; context: string; background: string; impact: { n: string; l: string }[]; impactNote?: string }
     understanding: { quote: string; method: string; stickiesTitle?: string; stickies: StickyGroup[] }
-    methods?: Methods // research methods and sensemaking, shown before the research folders
-    research?: { statement: string; folders: Folder[] }
+    methods?: Methods // research methods and sensemaking, shown before the findings
+    research?: { statement: string; folders: Chapter[] }
+    read?: Record<string, string[]> // what I read in each research chapter (narratives.mjs)
     ecosystem?: { statement: string; hubLabel?: string; personas: Persona[] }
     story?: { did?: string; process?: string; reflection?: string } // the line that carries the reader from one section to the next
     didNote?: string
@@ -45,7 +46,7 @@ const SECTIONS = [
     ["brief", "Brief"],
     ["methods", "Methods"], // methods, research and ecosystem: only on pages that have them
     ["analysis", "Analysis"], // analysis, evidence, limits and planned: only with a research layer
-    ["research", "Research"],
+    ["research", "Findings"],
     ["evidence", "Evidence"],
     ["understanding", "Understanding"],
     ["ecosystem", "Ecosystem"],
@@ -163,6 +164,7 @@ const CSS = `
   .cs{--rail:0px}
   .cs-rail nav,.cs-co{display:none}
   .cs-rail{position:static;width:auto;padding:0;display:block}
+  .cs-sec{scroll-margin-top:84px}
   .cs-back{position:fixed;top:24px;left:var(--gut);z-index:5;display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .cs-brief{grid-template-columns:1fr}
   .cs-team{grid-column:auto}
@@ -367,7 +369,7 @@ export default function CaseStudy(p: Props) {
                     </p>
                 ) : null}
                 <nav aria-label="Contents">
-                    {SECTIONS.filter(([id]) => (id !== "ecosystem" || p.ecosystem) && (id !== "methods" || p.methods) && (id !== "research" || p.research) && (id !== "process" || p.process.length) && (!LAYER.includes(id) || p.layer)).map(([id, label]) => (
+                    {SECTIONS.filter(([id]) => (id !== "ecosystem" || p.ecosystem) && (id !== "methods" || p.methods) && (id !== "research" || p.research) && (id !== "process" || p.process.length) && (!LAYER.includes(id) || p.layer) && (id !== "planned" || p.layer?.planned)).map(([id, label]) => (
                         <a key={id} href={`#${id}`} className={on === id ? "on" : ""} aria-current={on === id ? "true" : undefined}>
                             {label}
                         </a>
@@ -467,9 +469,9 @@ export default function CaseStudy(p: Props) {
 
                 {p.research ? (
                     <section className="cs-sec" id="research">
-                        <p className="cs-eye">Research</p>
+                        <p className="cs-eye">Findings</p>
                         <p className="cs-state">{p.research.statement}</p>
-                        <ResearchFolders folders={p.research.folders} />
+                        <ResearchChapters chapters={p.research.folders} read={p.read} />
                     </section>
                 ) : null}
 
@@ -612,7 +614,7 @@ export default function CaseStudy(p: Props) {
                     ) : null}
                 </section>
 
-                {p.layer ? <Planned p={p.layer.planned} /> : null}
+                {p.layer?.planned ? <Planned p={p.layer.planned} /> : null}
                 {p.layer?.references ? <References r={p.layer.references} /> : null}
 
                 <a className="cs-next" href={p.next.link}>

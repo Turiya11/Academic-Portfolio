@@ -19,7 +19,7 @@ export type Layer = {
     }
     evidence: { statement: string; head: [string, string, string]; rows: { decision: string; evidence: string; confidence?: string; level?: number; open?: string }[] } // a confidence with its level (1 low … 4 high), or what is still open
     limits: { title: string; points: string[]; fold?: { title: string; points: string[] } }
-    planned: {
+    planned?: {
         tag: string
         statement: string
         intro: string
@@ -48,10 +48,7 @@ const CSS = `
 .rl-step em{align-self:flex-start;margin-top:auto;padding:4px 11px;border-radius:999px;background:#E6DDFF;color:#3a2a78;font-size:var(--t-label);font-weight:600;font-style:normal}
 .rl-flow .rm-arrow{align-self:center;margin:0 4px}
 .rl-fold{border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.5)}
-.rl-fold summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 20px;box-sizing:border-box;font-size:var(--t-small);font-weight:600;cursor:pointer;list-style:none}
-.rl-fold summary::-webkit-details-marker{display:none}
-.rl-fold summary:before{content:'+';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--ai) 14%,#fff);color:var(--ai);font-size:16px;line-height:1}
-.rl-fold[open] summary:before{content:'−'}
+.rl-fold h3{margin:0;padding:18px 20px 10px;font-size:var(--t-body);font-weight:600}
 .rl-in{display:flex;flex-direction:column;gap:14px;padding:4px 20px 22px;font-size:var(--t-small);line-height:1.5;color:var(--soft)}
 .rl-in ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .rl-in ul.chips{flex-direction:row;flex-wrap:wrap}
@@ -123,10 +120,10 @@ const Skip = ({ children }: { children: React.ReactNode }) => (
 )
 
 const Fold = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <details className="rl-fold">
-        <summary>{title}</summary>
+    <div className="rl-fold">
+        <h3>{title}</h3>
         <div className="rl-in">{children}</div>
-    </details>
+    </div>
 )
 
 // numbered steps with an arrow between them
@@ -332,7 +329,7 @@ const ICONS = {
     ),
 }
 
-export const Planned = ({ p }: { p: Layer["planned"] }) => (
+export const Planned = ({ p }: { p: NonNullable<Layer["planned"]> }) => (
     <section className="cs-sec" id="planned" aria-labelledby="planned-h">
         <div className="rl-top">
             <h2 className="cs-eye" id="planned-h">
