@@ -1,6 +1,6 @@
 // "Selected work" (case-study cards, same style as the Framer project cards) and "Passion projects"
 // (smaller cards that open a detail view). Edit the content here. `scene` is a looping demo from card-scenes.js.
-import { mountScene } from "./card-scenes.js?v=25"
+import { mountScene } from "./card-scenes.js?v=26"
 
 // placeholder clip from the Framer project cards, until each project has its own
 const OCEAN = {
@@ -50,8 +50,8 @@ const SELECTED = [
         text: "Driver alerts tend to nag, and often get switched off. This concept notices fatigue early and speaks through light, touch and a single glance, so help isn't another distraction.",
         tags: ["Automotive", "HMI", "Ergonomics"],
         href: "work/copilot/",
-        video: "assets/video/work/cp-cockpit-card.mp4", // the realistic cockpit mockup, without captions (the card crops the sides)
-        poster: "assets/video/work/cp-cockpit-card.jpg",
+        video: "assets/video/work/cp-cockpit-card-lite.mp4", // the realistic cockpit mockup, without captions (the card crops the sides)
+        poster: "assets/video/work/cp-cockpit-card.webp",
     },
     {
         meta: "2026 - Academic project",
@@ -81,8 +81,8 @@ const SELECTED = [
         tags: ["VR", "Mixed Reality", "Kids"],
         href: "work/doodleverse/",
         wide: true,
-        video: "assets/video/work/dv-hero.mp4",
-        poster: "assets/video/work/dv-hero.jpg",
+        video: "assets/video/work/dv-hero-lite.mp4",
+        poster: "assets/video/work/dv-hero.webp",
     },
 ]
 

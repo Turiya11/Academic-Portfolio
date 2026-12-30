@@ -123,7 +123,7 @@ const hello = () => {
     <div class="ab-hello__frame">
       <span class="ab-hello__sky" aria-hidden="true"></span>
       <i class="ab-hello__line ab-hello__line--t"></i><i class="ab-hello__line ab-hello__line--b"></i><i class="ab-hello__line ab-hello__line--l"></i><i class="ab-hello__line ab-hello__line--r"></i>
-      <span class="ab-hello__me"><img src="${esc(h.photo)}" alt="${esc(h.alt)}" decoding="async" /></span>
+      <span class="ab-hello__me"><img src="${esc(h.photo)}" alt="${esc(h.alt)}" loading="lazy" decoding="async" /></span>
       ${cutout("wireframe", 0, 0.15)}
       ${cutout("pot", 0, 0.75)}
     </div>

@@ -39,7 +39,7 @@ const tools = (el) => {
 
 function tflow(el) {
     el.innerHTML = `
-      <img class="cs-shot" src="assets/images/3tflow-tickets.jpg" alt="" style="left:70px;top:26px;width:580px" />
+      <img class="cs-shot" src="assets/images/3tflow-tickets.webp" alt="" loading="lazy" style="left:70px;top:26px;width:580px" />
       <i class="cs-ring" style="left:396px;top:172px;width:40px;height:22px"></i>
       <div class="cs-panel cs-pop cs-assign" style="left:462px;top:196px;width:226px">
         <b>Assign ticket</b><small>TKT-1001 · Login page throws 500</small>
@@ -75,7 +75,7 @@ function kg(el) {
     const screens = ["a1-query", "a2-results", "b1-map", "b2-compare", "c1-insight", "d4-collab"]
     el.innerHTML = `
       <div class="cs-kgwin" style="left:${SHOT.left}px;top:${SHOT.top}px">
-        ${screens.map((n, i) => `<img class="k${i}" src="assets/images/kg/${n}.jpg" alt="" loading="lazy" />`).join("")}
+        ${screens.map((n, i) => `<img class="k${i}" src="assets/images/kg/${n}.webp" alt="" loading="lazy" />`).join("")}
       </div>
       <i class="cs-ring"></i>
       <div class="cs-toast cs-pop" style="left:216px;top:396px"><i></i>Saved to EGFR-TKI toxicity review</div>
@@ -121,7 +121,7 @@ function kg(el) {
 /* ------------------------------ Lumi: the real screens, from the mother's check-in to the partner's guidance ------------------------------ */
 
 function lumi(el) {
-    const shot = (name, cls = "") => `<img class="${cls}" src="assets/images/lumi/${name}.jpg" alt="" />`
+    const shot = (name, cls = "") => `<img class="${cls}" src="assets/images/lumi/${name}.webp" alt="" loading="lazy" />`
     el.innerHTML = `
       <div class="cs-lphone p1" style="left:64px">${shot("home")}${shot("journal", "next n1")}</div>
       <div class="cs-lphone p2" style="left:268px">${shot("patterns")}</div>
@@ -156,7 +156,7 @@ function lumi(el) {
 function dentigo(el) {
     const stages = ["Ordering", "Production", "Delivery", "Verification", "Payment"]
     el.innerHTML = `
-      <img class="cs-shot bare" src="assets/images/cards/dentigo-active.png" alt="" style="left:26px;top:22px;width:640px" />
+      <img class="cs-shot bare" src="assets/images/cards/dentigo-active.webp" alt="" loading="lazy" style="left:26px;top:22px;width:640px" />
       <i class="cs-ring" style="left:298px;top:310px;width:62px;height:24px"></i>
       <div class="cs-panel cs-pop cs-track" style="left:462px;top:40px;width:232px">
         <b>Zirconia Crowns</b><small>Apex Dental Labs · ETA 1 day</small>
@@ -187,8 +187,8 @@ function dentigo(el) {
 
 function pip(el) {
     el.innerHTML = `
-      <video class="cs-pipvideo" muted playsinline preload="none" poster="assets/images/pip/ar-pip.jpg"><source src="assets/video/pip-focus-grab.mp4" type="video/mp4" /></video>
-      <div class="cs-pipintro"><img src="assets/images/cards/pip-headset.jpg" alt="" /></div>`
+      <video class="cs-pipvideo" muted playsinline preload="none" poster="assets/images/pip/ar-pip.webp"><source src="assets/video/pip-focus-grab.mp4" type="video/mp4" /></video>
+      <div class="cs-pipintro"><img src="assets/images/cards/pip-headset.webp" alt="" loading="lazy" /></div>`
     const video = el.querySelector("video")
     const intro = el.querySelector(".cs-pipintro")
     const CLIP = 16000 // length of pip-focus-grab.mp4

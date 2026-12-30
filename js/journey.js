@@ -61,50 +61,50 @@ const peekFor = (list) => {
 // looked up by a milestone's `shots`, or its title
 const SHOTS = {
     "UX Design Intern": [
-        { src: "kg-query.jpg", kind: "web" },
-        { src: "kg-map.jpg", kind: "web" },
+        { src: "kg-query.webp", kind: "web" },
+        { src: "kg-map.webp", kind: "web" },
     ],
-    Dentigo: [{ src: "dentigo-orders.png", kind: "device" }],
+    Dentigo: [{ src: "dentigo-orders.webp", kind: "device" }],
     "HCI, critical thinking & SEL": [
-        { src: "hci-campus.jpg", kind: "snap" },
-        { src: "hci-workshop.jpg", kind: "snap" },
-        { src: "hci-badge.jpg", kind: "snap" },
-        { src: "hci-idc.jpg", kind: "snap" },
+        { src: "hci-campus.webp", kind: "snap" },
+        { src: "hci-workshop.webp", kind: "snap" },
+        { src: "hci-badge.webp", kind: "snap" },
+        { src: "hci-idc.webp", kind: "snap" },
     ],
     "National Academic Immersion Program": [
-        { src: "naip-ideation.png", kind: "cutout" },
-        { src: "naip-lab.jpg", kind: "photo" },
-        { src: "naip-charminar.jpg", kind: "photo-tall" },
-        { src: "naip-print.jpg", kind: "photo-tall" },
-        { src: "naip-stage.jpg", kind: "photo-lead" },
-        { src: "naip-cyanotype.jpg", kind: "photo" },
+        { src: "naip-ideation.webp", kind: "cutout" },
+        { src: "naip-lab.webp", kind: "photo" },
+        { src: "naip-charminar.webp", kind: "photo-tall" },
+        { src: "naip-print.webp", kind: "photo-tall" },
+        { src: "naip-stage.webp", kind: "photo-lead" },
+        { src: "naip-cyanotype.webp", kind: "photo" },
     ],
     Lumi: [
-        { src: "lumi-home.jpg", kind: "phone" },
-        { src: "lumi-journal.jpg", kind: "phone" },
+        { src: "lumi-home.webp", kind: "phone" },
+        { src: "lumi-journal.webp", kind: "phone" },
     ],
     "Visual Design Intern": [
-        { src: "texol-cutlery.jpg", kind: "poster" },
-        { src: "texol-ekdum.jpg", kind: "poster" },
-        { src: "texol-tea.jpg", kind: "poster" },
-        { src: "texol-soup.jpg", kind: "poster" },
+        { src: "texol-cutlery.webp", kind: "poster" },
+        { src: "texol-ekdum.webp", kind: "poster" },
+        { src: "texol-tea.webp", kind: "poster" },
+        { src: "texol-soup.webp", kind: "poster" },
     ],
     "AI Co-Pilot": [
-        { src: "copilot-cabin.jpg", kind: "snap" },
-        { src: "copilot-cluster.jpg", kind: "snap" },
-        { src: "copilot-sketch.jpg", kind: "snap" },
-        { src: "copilot-stress.jpg", kind: "snap" },
+        { src: "copilot-cabin.webp", kind: "snap" },
+        { src: "copilot-cluster.webp", kind: "snap" },
+        { src: "copilot-sketch.webp", kind: "snap" },
+        { src: "copilot-stress.webp", kind: "snap" },
     ],
     "3TFlow": [
-        { src: "tflow-landing.jpg", kind: "web" },
-        { src: "tflow-tickets.jpg", kind: "web" },
+        { src: "tflow-landing.webp", kind: "web" },
+        { src: "tflow-tickets.webp", kind: "web" },
     ],
 }
 
 const TRACK_END = 0.86 // the last 14% of the scroll is the sunset finale
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-const logo = ([file, name]) => `<img class="jt-logo jt-logo--${file}" src="assets/images/logos/${file}.png" alt="${name}" title="${name}" />`
+const logo = ([file, name]) => `<img class="jt-logo jt-logo--${file}" src="assets/images/logos/${file}.png" alt="${name}" title="${name}" loading="lazy" />`
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 
 const root = document.getElementById("journey")
