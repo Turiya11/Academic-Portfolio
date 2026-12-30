@@ -5,3 +5,5 @@ tools/work/video/.frames/
 tools/work/video/.encode
 tools/work/video/.clip
 assets/video/work/*.sb-*
+.vercel
+.env*
