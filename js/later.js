@@ -15,7 +15,7 @@ let all = null
 let built = false
 const load = () =>
     (all ??= (async () => {
-        await Promise.all([loadTimeline(), import("./garden.js?v=36")])
+        await Promise.all([loadTimeline(), import("./garden.js?v=37")])
         await import("./rest.js?v=3")
         built = true
     })())

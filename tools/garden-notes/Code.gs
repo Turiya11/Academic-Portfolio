@@ -1,4 +1,5 @@
-// Receives notes from the garden form and adds each one as a row in this Google Sheet.
+// Receives notes from the garden forms of both portfolios and adds each one as a row in this Google Sheet.
+// The academic portfolio's notes go to the "Academic" tab; everything else goes to "Work".
 // Paste this into the sheet's Extensions > Apps Script. Setup steps are in the site's README.
 // Anyone can send a note, but only people you share the sheet with can read them.
 
@@ -18,13 +19,29 @@ function doPost(e) {
     if (sent >= MAX_PER_HOUR) return reply(false)
     cache.put("sent", String(sent + 1), 3600)
 
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+    tab(p.site === "academic" ? "Academic" : "Work").appendRow([new Date(), plainText(note), plainText(clean(p.name, MAX_NAME))])
+    return reply(true)
+}
+
+// Run this once from the editor to make both tabs now. The notes already in the sheet stay where they are, in "Work".
+function setUpTabs() {
+    tab("Work")
+    tab("Academic")
+}
+
+function tab(name) {
+    const book = SpreadsheetApp.getActiveSpreadsheet()
+    let sheet = book.getSheetByName(name)
+    if (!sheet) {
+        // the first time, the tab that has held every note so far becomes "Work"
+        const first = book.getSheets().find((s) => s.getName() !== "Academic")
+        sheet = name === "Work" && first ? first.setName("Work") : book.insertSheet(name, book.getSheets().length)
+    }
     if (sheet.getLastRow() === 0) {
         sheet.appendRow(["Date", "Note", "Name or company"])
         sheet.setFrozenRows(1)
     }
-    sheet.appendRow([new Date(), plainText(note), plainText(clean(p.name, MAX_NAME))])
-    return reply(true)
+    return sheet
 }
 
 const clean = (value, max) => String(value || "").trim().slice(0, max)

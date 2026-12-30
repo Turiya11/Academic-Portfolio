@@ -4,7 +4,7 @@
 // sprouts into a flower. The flower stays in the visitor's own browser, and the note goes to a private
 // Google Sheet once the form's data-notes-url is set (see the README).
 import { mountButterflies } from "./butterflies.js?v=4"
-import { notesUrl, sendNote } from "./notes.js?v=1"
+import { notesUrl, sendNote } from "./notes.js?v=2"
 
 const root = document.getElementById("garden")
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches

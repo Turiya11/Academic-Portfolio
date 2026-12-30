@@ -19,7 +19,7 @@ js/journey.js       "My design journey" horizontal timeline
 js/about.js         the About section: the archive card and the "Hello world!" folder. Parked folders: thoughts (js/thoughts.js), what I can do for you, the wall, calendar, record player, things I like
 js/team.js          the jigsaw in the "team" folder; it flips over to me behind my MacBook, with glass cards coming out of it (content at the top)
 js/garden.js        the garden footer (port of the Framer GardenFooter)
-js/notes.js         sends visitors' notes (garden form, brainboard stickies) to the private Google Sheet
+js/notes.js         sends visitors' notes (garden form, brainboard stickies) to the private Google Sheet: "Academic" tab for this site, "Work" for the other portfolio (script: tools/garden-notes/Code.gs)
 work/<project>/     case-study pages (built, see below)
 assets/images/      illustration, cloud and star images
 tools/              dev-only helpers (asset builder, screenshot script)
