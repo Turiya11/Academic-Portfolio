@@ -5,7 +5,7 @@ export const read = {
     pip: {
         data: [
             "I wanted two views of the same problem: how common it is, and what it feels like from the inside. A survey of 46 students gave me the first. Eighteen interviews gave me the second, though only the two I recorded and coded count as evidence here. A small recall pilot then showed what people write down after looking at a busy screen.",
-            "The cue question changed the direction of the project. Seeing something related was named by 38 of 46 and a person mentioning it by 33, while only 8 named an alarm. The tool built for the job was close to the bottom of the list.",
+            "The cue question changed the direction of the project. Seeing something related was named by 38 of 46 and a person mentioning it by 33, while only 8 named an alarm. That comparison needs care, because only 17 of the 46 used reminders or alarms at all, and an alarm can't bring anything back for someone who doesn't set one.",
             "The published studies point the same way, with a caution. Gilbert (2015) found that setting external reminders did improve performance on delayed intentions. So reminders aren't useless. What I took from the two together is that the kind of cue, and its timing, matter more than having one at all.",
         ],
         alternatives: [

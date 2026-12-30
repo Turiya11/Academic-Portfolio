@@ -191,7 +191,7 @@ const ANNOTATED = {
                 { t: "What you were doing, and what's next", what: "The context and the smallest next step sit under the title.", why: "Both interviews pointed to keeping the stopping point." },
                 { t: "Two choices", what: "Focus on it, or mark it done.", why: "“A long list gives me anxiety. Reduce it.”" },
                 { t: "One orb per thought", what: "A thought is something in view, not a line in a list.", why: "38 of 46 say seeing something related brings it back." },
-                { t: "Pip, close by", what: "A character checks in where an alarm would ring.", why: "33 of 46 named a person as the cue, and 8 an alarm." },
+                { t: "Pip, close by", what: "A character checks in where an alarm would ring.", why: "33 of 46 named a person as the cue, and 8 an alarm, though only 17 use alarms or reminders." },
             ],
         },
     ],

@@ -476,7 +476,7 @@ export const pipResearch = [
                         ["WhatsApp to self", "Used by 23 of 46, and very fast", "Saved isn't remembered · buried in chat", "Parking takes one line, and the thought stays visible"],
                         ["Notes apps", "Used by 19 of 46, and always to hand", "Looking at notes or a list ==cues only 35%==", "A visual orb with a short title, not a list"],
                         ["Lists and notebooks", "Everything in one known place", "Someone has to look · “A long list gives me anxiety. Reduce it.”", "One thought at a time"],
-                        ["Alarms and reminders", "Fires at a set time", "Swiped away mid-task · only 8 of 46 named one as a cue", "A check-in, with “Not now” always allowed"],
+                        ["Alarms and reminders", "Used by 17 of 46, and fires at a set time", "Swiped away mid-task · only 8 of 46 named one as a cue", "A check-in, with “Not now” always allowed"],
                         ["Family and friends", "A person mentioning it cues 72%", "Depends on someone being there", "A companion that asks “Done or Not now?”"],
                     ],
                 },

@@ -19,13 +19,14 @@
 
     /* type scale */
     --t-numeral: clamp(72px, 10.5vw, 160px); /* the timeline's big 2026, nothing else */
-    --t-display: clamp(40px, 4.6vw, 80px); /* page and section titles */
+    --t-display: clamp(40px, min(4.6vw, 8.5vh), 80px); /* page and section titles; a shorter screen makes them all smaller together */
+    --t-title: clamp(40px, min(4vw, 8vh), 60px); /* titles inside a folder */
     --t-h2: clamp(26px, 2.6vw, 36px); /* project titles, sub-section heads, stats */
     --t-h3: 22px; /* card titles */
-    --t-lead: clamp(17px, 1.4vw, 20px); /* intro sentences */
+    --t-lead: 18px; /* paragraphs you read, the same as the case studies */
     --t-body: 16px; /* body text, buttons */
     --t-small: 14px; /* captions, secondary text, nav */
-    --t-label: 13px; /* tags and uppercase labels */
+    --t-label: 14px; /* tags and uppercase labels */
 
     --t-hand-xl: clamp(32px, 2.6vw, 40px); /* the hero greeting */
     --t-hand-lg: 28px; /* eyebrows */
@@ -48,5 +49,6 @@
 @media (max-width: 800px) {
     :root {
         --t-display: clamp(32px, 9vw, 46px);
+        --t-title: var(--t-display);
     }
 }

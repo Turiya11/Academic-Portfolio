@@ -37,9 +37,9 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" media="print" onload="this.media='all'" />
         <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" /></noscript>
         <link rel="preload" as="image" href="assets/images/turiya-parts.webp?v=2" type="image/webp" />
-        <link rel="stylesheet" href="css/brand.css?v=3" />
-        <link rel="stylesheet" href="css/styles.css?v=142" />
-        <link rel="stylesheet" href="css/home.css?v=13" />
+        <link rel="stylesheet" href="css/brand.css?v=4" />
+        <link rel="stylesheet" href="css/styles.css?v=143" />
+        <link rel="stylesheet" href="css/home.css?v=17" />
     </head>
     <body>
         <a class="skip" href="#work">Skip to selected work</a>
@@ -126,44 +126,70 @@
             <section class="part" id="experience" aria-labelledby="experience-title">
                 <header class="part__head">
                     <h2 class="pj-heading" id="experience-title">Experience</h2>
+                    <p class="xp__intro">I started with posters, moved into research and information design, and now work on complex software. Next, I want to study how people work with AI agents.</p>
                 </header>
                 <ol class="xp">
-                    <li class="is-now">
+                    <li>
                         <p class="xp__when">March 2026 – Present</p>
                         <img src="assets/images/logos/ssk.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>Product Design Intern</h3>
-                            <p class="xp__org">SSK Technologies</p>
-                            <p>UX research, interaction design, information architecture, UX writing and usability testing for enterprise product experiences.</p>
-                            <a href="work/3tflow/">See the 3TFlow case study</a>
+                        <div class="xp__body">
+                            <h3>SSK Technologies <span>UX Design Intern</span></h3>
+                            <p class="xp__win">Designing how IT support tickets are raised, routed and resolved on a live enterprise platform.</p>
+                            <p>3TFlow puts tickets, tasks, timesheets and support contracts in one place, for five roles that each see and do different things. As one of two designers, I work out each role's path through the product, structure the screens, write the interface text, and revise it all in reviews with product managers, developers and QA. The platform went live for clients in August 2026.</p>
+                            <div class="xp__cols">
+                                <section>
+                                    <h4>Work on the product</h4>
+                                    <ul>
+                                        <li>Assigning a ticket went from six steps to three.</li>
+                                        <li>Reports on ticket aging, SLA compliance, logged time and workload, with actions to edit or duplicate a report and filters that don't depend on the module.</li>
+                                        <li>A design system that keeps tickets, tasks and timesheets consistent for every role.</li>
+                                    </ul>
+                                </section>
+                                <section>
+                                    <h4>AI concepts I'm exploring</h4>
+                                    <ul>
+                                        <li>Quick fixes suggested before someone raises a ticket: when to show them, how they should look, and how to leave the choice with the person.</li>
+                                        <li>A node-based map for tracing the root cause behind a problem ticket.</li>
+                                        <li>Ways for support agents to draw on a database of known errors.</li>
+                                    </ul>
+                                </section>
+                            </div>
+                            <p class="xp__skills"><b>Skills</b> Information architecture, interaction design, UX writing, human‑AI interaction</p>
+                            <a class="btn btn--main" href="work/3tflow/">Read the 3TFlow case study</a>
                         </div>
                     </li>
                     <li>
                         <p class="xp__when">June – October 2025</p>
                         <img src="assets/images/logos/iacs.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>Freelance Designer</h3>
-                            <p class="xp__org">IACS Youth Leadership Program</p>
-                            <p>Graphic design for the Youth Leadership Program, done remotely.</p>
+                        <div class="xp__body">
+                            <h3>IACS Youth Leadership Program <span>Freelance Designer, remote</span></h3>
+                            <p class="xp__win">Flyers for community events, each with a different crowd to reach.</p>
+                            <p>I designed for a Diwali bazaar, a seniors' annual day and a lunch-hour Zumba fundraiser, among others. Each needed its own mood, with type and hierarchy that made the event, date and place easy to find.</p>
                         </div>
                     </li>
                     <li>
                         <p class="xp__when">February – May 2025</p>
                         <img src="assets/images/logos/encora.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>UX Design Intern</h3>
-                            <p class="xp__org">Encora Inc., Pune</p>
-                            <p>5 biomedical data concepts across 4 data types. With 6 users, interpretation was ~30% faster, with ~20% fewer misreads.</p>
-                            <a href="work/encora/">See the KG Hub case study</a>
+                        <div class="xp__body">
+                            <h3>Encora Inc. <span>UX Design Intern, Pune</span></h3>
+                            <p class="xp__win">Helping researchers see how patient, genetic and clinical trial data connect.</p>
+                            <p>Researchers had the data, but it sat in separate tools. With one other designer, I compared ten existing platforms, mapped the work of two research roles, and designed five interactive concepts across four data types for KG Hub, a knowledge graph tool. We tested the prototypes with six participants and presented the results to more than ten stakeholders.</p>
+                            <dl class="xp__stats">
+                                <div><dt>faster interpretation</dt><dd>~30%</dd></div>
+                                <div><dt>fewer misreads</dt><dd>~20%</dd></div>
+                            </dl>
+                            <p class="xp__note">From a test with six participants, so an early direction.</p>
+                            <p class="xp__skills"><b>Skills</b> Information design, journey mapping, usability testing</p>
+                            <a class="btn" href="work/encora/">Read the KG Hub case study</a>
                         </div>
                     </li>
                     <li>
                         <p class="xp__when">June 2023</p>
                         <img src="assets/images/logos/texol.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>Visual Design Intern</h3>
-                            <p class="xp__org">Texol Engineering, Pune</p>
-                            <p>A series of playful posters for the factory canteen.</p>
+                        <div class="xp__body">
+                            <h3>Texol Engineering <span>Visual Design Intern, Pune</span></h3>
+                            <p class="xp__win">Playful posters for a factory canteen, still up today.</p>
+                            <p>The brief was to show the company's philosophy and engineering work with enough humor to help people relax. It was my first design for a real audience, the employees and visitors who use the space. The director later wrote that clients and visitors had appreciated the posters.</p>
                         </div>
                     </li>
                 </ol>
@@ -237,9 +263,9 @@
 
         <script src="js/intro.js?v=2" type="module"></script>
         <script src="js/work.js?v=39" type="module"></script>
-        <script src="js/about.js?v=68" type="module"></script>
+        <script src="js/about.js?v=69" type="module"></script>
         <script src="js/nav.js?v=31" type="module"></script>
         <!-- everything further down the page arrives after the first screen: js/later.js -->
-        <script src="js/later.js?v=6" type="module"></script>
+        <script src="js/later.js?v=11" type="module"></script>
     </body>
 </html>

@@ -74,7 +74,7 @@ export const doodleverseLayer = {
 export const threetflowLayer = {
     glance: [
         { t: "Question", d: "What does a support ticket need so that nobody has to chase it?" },
-        { t: "Approach", d: "ITIL desk research, an audit of six tools, stakeholder sessions, an audit of the old form, and 8 usability sessions over 6 sprints." },
+        { t: "Approach", d: "ITIL desk research, an audit of six tools, stakeholder sessions, an audit of the old form, and design reviews with PMs, developers and QA across 20 sprints." },
         { t: "Main finding", d: "Scattered context and reactive prioritisation overload the agent before the real work starts.", key: true },
         { t: "Status", d: "Live at 3tflow.com. The internal flows are under an NDA." },
     ],
@@ -92,7 +92,7 @@ export const threetflowLayer = {
     limits: {
         title: "What this research can't show",
         points: [
-            "The 8 usability sessions were with PMs, developers and QA, so they say more about clarity than about a busy support desk.",
+            "The design reviews were with PMs, developers and QA, not support agents, so they say more about clarity than about a busy support desk.",
             "The competitor ratings are my reading of public product information in 2026.",
             "Several market figures come from vendor surveys, so I use them as background.",
             "Personas are syntheses of roles. Priya's and Rohan's feelings are read from their frustrations, not recorded.",

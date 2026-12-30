@@ -94,7 +94,7 @@ export const gaps = {
             },
             {
                 gap: "Reminders turn into noise.",
-                seen: "“A long list gives me anxiety. Reduce it.” Only 8 of 46 named an alarm as what brings a thought back.",
+                seen: "“A long list gives me anxiety. Reduce it.” Only 8 of 46 named an alarm as what brings a thought back, though only 17 used reminders or alarms at all.",
                 fix: "Park a thought in seconds, then drop one orb into the ring while everything else dims.",
                 how: "Only one thought asks for attention at a time, as a check-in rather than an alarm.",
             },

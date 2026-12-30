@@ -37,7 +37,7 @@ export const pipLayer = {
         head: ["Design decision", "Evidence", "Confidence"],
         rows: [
             { decision: "Treat the return of a thought as its own step", evidence: "43 of 46 say things slip at least sometimes; both interviews", confidence: "Moderate", level: 3 },
-            { decision: "Prefer a check-in to an alarm", evidence: "33 of 46 chose a person, 8 an alarm; both interviews", confidence: "Moderate", level: 3 },
+            { decision: "Prefer a check-in to an alarm", evidence: "33 of 46 chose a person, 8 an alarm, but only 17 use reminders or alarms; both interviews", confidence: "Low to moderate", level: 2 },
             { decision: "Show the gist first, details on request", evidence: "Experiment notes; Reyna & Brainerd (1995)", confidence: "Low to moderate", level: 2 },
             { decision: "Bring one thought forward, push the rest back", evidence: "Experiment notes; survey comments about long lists; mixed results in published studies", confidence: "Low to moderate", level: 2 },
             { decision: "Make choosing visible and keep the stopping point", evidence: "Both interviews; Altmann & Trafton (2004); Masicampo & Baumeister (2011)", confidence: "Low", level: 1 },

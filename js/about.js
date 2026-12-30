@@ -18,7 +18,7 @@ const CONTENT = {
         ["Fuelled by", "chai"],
         ["Condition", "slightly sentimental"],
     ],
-    // {words} get a highlighter stroke; {words|sunset} also make that sticker jump when you point at them
+    // {words} get a highlighter stroke; {words|pot} also make that sticker jump when you point at them, and {words|sunset} only take its colour
     hello: {
         title: "Hello world!",
         photo: "assets/images/about/cutouts/me.webp",
@@ -104,9 +104,9 @@ const tape = (i, rot = -4) => `<span class="ab-tape" style="--tape:${TAPE[i % TA
 
 // the cut-outs stuck around the photo in Hello world!, as [width, height]. They're pictures with their white edge and shadow
 // already in them, drawn in tools/cutouts.mjs: as live filters they made Safari stutter when the folder scrolled in
-const CUTOUT = { wireframe: [126, 145], sunset: [108, 135], stars: [115, 115], pot: [116, 125], palette: [154, 123] }
+const CUTOUT = { wireframe: [126, 145], pot: [116, 125], palette: [154, 123] }
 const cutout = (k, r, d) => `<span class="ab-cut ab-cut--${k}" data-cut="${k}" style="--r:${r}deg;--d:${d}s;--w:${CUTOUT[k][0]};--h:${CUTOUT[k][1]}" aria-hidden="true"><img src="${file(`assets/images/about/cutouts/${k}.webp`)}" alt="" loading="lazy" decoding="async" /></span>`
-const said = (s) => esc(s).replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (_, words, k) => `<span class="ab-said${k ? ` ab-said--${k}` : ""}"${k ? ` data-for="${k}"` : ""}>${words}</span>`)
+const said = (s) => esc(s).replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (_, words, k) => `<span class="ab-said${k ? ` ab-said--${k}` : ""}"${CUTOUT[k] ? ` data-for="${k}"` : ""}>${words}</span>`)
 
 /* ------------------------------ the folders ------------------------------ */
 
@@ -134,8 +134,6 @@ const hello = () => {
     <div class="ab-hello__cell ab-hello__cell--work"><span class="ab-hello__no" aria-hidden="true">(02)</span><p>${said(h.work)}</p></div>
     <div class="ab-hello__cell ab-hello__cell--beyond"><span class="ab-hello__no" aria-hidden="true">(03)</span><p>${said(h.beyond)}</p></div>
     <div class="ab-hello__loves">
-      ${cutout("sunset", 0, 0.3)}
-      ${cutout("stars", 0, 0.45)}
       ${cutout("palette", 0, 0.6)}
     </div>
     <div class="ab-hello__cell ab-hello__cell--belief"><span class="ab-hello__no" aria-hidden="true">(04)</span><p>${said(h.belief)}</p></div>
