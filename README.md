@@ -31,7 +31,7 @@ Case-study pages (`work/lumi`, `work/dentigo`, `work/encora`, `work/pip`) share 
 `tools/work/src/CaseStudy.tsx`, and their words live in `tools/work/briefs.mjs`.
 Each case study reads like a paper: `tools/work/paper.mjs` sorts a project's content into the sections and holds the annotated screens,
 `tools/work/src/CaseStudy.tsx` and `Paper.tsx` lay it out, and `ResearchChapters.tsx` draws the findings. Figures and tables number themselves. The paragraphs that open each one are in
-`tools/work/narratives.mjs`; the findings, limits and next steps are in `research-layers.mjs` and `research-layers-more.mjs`.
+`tools/work/narratives.mjs`; "My role" and the team sizes are in `roles.mjs` (no teammate names); the findings, limits and next steps are in `research-layers.mjs` and `research-layers-more.mjs`.
 After changing either: `cd tools/work && npm install && npm run build`.
 `work/3tflow` is a static page, parked under NDA. The older page components in `tools/work/src/` are no longer built.
 

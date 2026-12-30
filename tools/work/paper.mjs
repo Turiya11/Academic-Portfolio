@@ -1,6 +1,7 @@
 // Turns a project's content into the shape of a paper: abstract, introduction, related work, method, findings, ideation, interface design,
 // discussion, future work. The words come from briefs.mjs, the research files and the research layers; this file only says what goes where,
 // and adds the figure captions and the notes on the annotated screens. Every note repeats something already recorded in those files.
+import { roles } from "./roles.mjs"
 const site = (p) => `../../assets/images/${p}`
 const still = (p) => `../../assets/video/work/${p}.jpg`
 
@@ -257,6 +258,7 @@ export function paper(slug, props) {
     const did = slug === "3tflow" ? props.did.slice(2) : props.did // its first two screens are the annotated ones
     return {
         ...props,
+        role: roles[slug],
         did,
         related: by("Competitive analysis"),
         findings: chapters.filter((c) => !["Competitive analysis", "Car and wheel ergonomics"].includes(c.title)),

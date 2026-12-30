@@ -23,7 +23,6 @@ export const lumi = {
     },
     hero: { ...clip("lm-role", "Choosing a role in Lumi, then the mother's home screen"), title: "A mobile app", ratio: 16 / 9, phones: [clip("lm-partner", "The partner's view: What can I do?"), clip("lm-family", "The family's view: sending an affirmation")] },
     brief: {
-        team: "Individual project",
         duration: "4 weeks",
         context: "A 4-week academic project in postpartum mental health: one app for a new mother, her partner and her family.",
         background: "Postpartum depression is treatable, but stigma and low mental-health literacy delay care. Mothers stay quiet and families miss the signs.",
@@ -82,7 +81,6 @@ export const dentigo = {
     ratio: 1524 / 986,
     hero: { src: "../../assets/video/work/dentigo-explainer.mp4", poster: "../../assets/video/work/dentigo-explainer.jpg", label: "Dentigo explainer", sound: true, ratio: 16 / 9 },
     brief: {
-        team: "Turiya Joshi, Sriza Majumdar, M Akshith",
         duration: "8 weeks",
         context: "An 8-week academic project in B2B healthcare, for dental clinics and the specialised labs they work with in India.",
         background: "Restorations and supplies run on calls, paper slips, WhatsApp and email. Instructions arrive incomplete and nobody can see where a case is.",
@@ -154,7 +152,6 @@ export const kg = {
     ratio: 1.5,
     hero: clip("kg-journey", "One investigation in KG Hub, from a research question to a shared project"),
     brief: {
-        team: "Turiya Joshi, Prajakta Vispute",
         duration: "3 months",
         context: "My internship at Encora, designing interactive visualisations for clinical researchers. 5 concepts across 4 data types.",
         background: "Patient, genetic and trial data live in separate tools. The value only appears when it is connected, and current tools don't connect it.",
@@ -248,7 +245,6 @@ export const pip = {
     ratio: 16 / 9,
     hero: { ...clip("pip-mr", "Pip Focus Mode on Meta Quest: grabbing an orb, dropping it into the ring and opening the thinking board"), title: "An MR experience" },
     brief: {
-        team: "Individual project",
         duration: "14 weeks, August to November 2026",
         context: "Academic research on prospective memory: remembering to act at the right moment, with college students in India aged 18 to 25.",
         background: "Students hold several intentions at once, and things still slip. More reminders can add to the overload.",

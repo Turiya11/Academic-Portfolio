@@ -7,7 +7,7 @@ import JourneyMap, { type Persona } from "./JourneyMap"
 import ResearchChapter, { Blocks, ChapterStyle, OpenFigure, type Block, type Chapter } from "./ResearchChapters"
 import Build, { BuildStyle, Shots, type Step, type Shot } from "./Build"
 import { LayerStyle, Evidence, Limits, Planned, Flow, Built, References, type Layer } from "./ResearchLayer"
-import { PaperStyle, Section, Abstract, MethodsTable, PathTable, Chain, Notes, GapTable, AnnotatedScreens, type Annotated, type Gaps, type Methods, type NoteGroup } from "./Paper"
+import { PaperStyle, Section, Abstract, MyRole, MethodsTable, PathTable, Chain, Notes, GapTable, AnnotatedScreens, type Annotated, type Gaps, type Methods, type NoteGroup, type Role } from "./Paper"
 
 type ClipData = { src: string; poster?: string; label?: string; sound?: boolean; ratio?: number }
 type Did = { lead: string; text: string; clips: ClipData[]; phones?: boolean }
@@ -23,7 +23,8 @@ type Props = {
     link?: { href: string; label: string }
     ratio?: number // width ÷ height of the wide videos
     hero: ClipData & { phones?: [ClipData, ClipData]; ratio?: number; title?: string; link?: string }
-    brief: { team: string; duration: string; context: string; background: string; impact: { n: string; l: string }[]; impactNote?: string }
+    role: Role // roles.mjs
+    brief: { duration: string; context: string; background: string; impact: { n: string; l: string }[]; impactNote?: string }
     understanding: { quote: string; method: string; stickiesTitle?: string; stickies: NoteGroup[] } // the grouped notes
     methods: Methods
     research: { statement: string }
@@ -254,6 +255,7 @@ function VideoClip({ clip, cls, ratio }: { clip: ClipData; cls: string; ratio?: 
 export default function CaseStudy(p: Props) {
     const [on, setOn] = React.useState("")
     const sections = [
+        ["role", "My role"],
         ["introduction", "Introduction"],
         ["related", "Related work"],
         ["method", "Method"],
@@ -379,10 +381,14 @@ export default function CaseStudy(p: Props) {
                         <p className="cs-head">{p.headline}</p>
                         <p className="pp-by">
                             <span>
-                                <b>{p.brief.team === "Individual project" ? "Turiya Joshi" : p.brief.team}</b>
-                                {p.brief.team === "Individual project" ? ", individual project" : null}
+                                <b>My role</b> {p.role.title}
                             </span>
-                            <span>{p.brief.duration}</span>
+                            <span>
+                                {p.role.team === "Individual" ? <b>Individual project</b> : <><b>Team members</b> {p.role.team.replace(" members", "")}</>}
+                            </span>
+                            <span>
+                                <b>Duration</b> {p.brief.duration}
+                            </span>
                         </p>
                     </div>
                     {p.hero.link ? (
@@ -414,6 +420,10 @@ export default function CaseStudy(p: Props) {
                         <figcaption>{p.hero.label}</figcaption>
                     </figure>
                 </header>
+
+                <Section id="role" n={num("role")} title="My role">
+                    <MyRole r={p.role} />
+                </Section>
 
                 <Section id="introduction" n={num("introduction")} title="Introduction">
                     <div className="pp-prose">

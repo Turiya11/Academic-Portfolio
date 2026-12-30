@@ -139,7 +139,7 @@ export const encora = {
     timeline: "Feb – May 2025",
     projectType: "Desktop · life sciences",
     domain: "Biomedical data · knowledge graphs",
-    team: "Guided by Amit Marathe, Principal Product Designer, with fellow interns, a PM and a domain expert",
+    team: "Guided by a Principal Product Designer, with fellow interns, a PM and a domain expert",
     tools: "",
     scope: "Secondary research, competitive analysis, personas, user journey maps, pain-point synthesis, feature voting, information architecture, wireframes, mood board and brand guidelines, prototype",
     status: "Designed and prototyped during the internship, and tested with 6 users.",

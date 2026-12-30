@@ -16,6 +16,7 @@ export type Methods = {
 }
 export type NoteGroup = { label: string; notes: string[] }
 export type Gaps = { statement: string; rows: { gap: string; seen: string; fix: string; how: string }[]; note?: string; howLabel?: string } // howLabel: for a design that hasn't been tested, where "closes the gap" would claim too much
+export type Role = { title: string; team: string; statement: string; did: { t: string; d: string }[]; decisions: { d: string; why: string }[] }
 export type Annotated = {
     title: string
     text: string
@@ -54,7 +55,16 @@ const CSS = `
 .pp-abs dt:after{content:". "}
 .pp-abs dd{display:inline;margin:0}
 .pp-by{display:flex;flex-wrap:wrap;gap:6px 32px;margin:18px 0 0;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
-.pp-by b{font-weight:600;color:var(--ink)}
+.pp-by b{margin-right:.35em;font-weight:600;color:var(--ink)}
+/* my role: what I did on glass, then the decisions in the project's colour */
+.pp-did{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px clamp(24px,4vw,56px);margin:0}
+.pp-did dt{margin:0 0 4px;font-size:var(--t-h4);font-weight:600;line-height:1.3;color:var(--ai)}
+.pp-did dd{margin:0;font-size:var(--t-body);line-height:1.55}
+.pp-calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.pp-calls li{display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;border-radius:22px;background:var(--rk,var(--ai));color:#fff}
+.pp-calls b{font-size:var(--t-sec);font-weight:600;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.pp-calls span{font-size:var(--t-body);line-height:1.5}
+@media (min-width:1041px){.pp-did.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* tables: a rule above, a rule below, hairlines between */
 .pp-tw{overflow-x:auto}
 .pp-table{width:100%;min-width:720px;border-collapse:collapse;text-align:left;font-size:var(--t-body);line-height:1.5}
@@ -97,7 +107,7 @@ const CSS = `
 .pp-keys p span{font-weight:600;color:var(--ai)}
 @media (max-width:1040px){.pp-sec{scroll-margin-top:84px}}
 @media (max-width:900px){
-  .pp-abs{grid-template-columns:minmax(0,1fr)}
+  .pp-abs,.pp-calls{grid-template-columns:minmax(0,1fr)}
   .pp-chain{grid-template-columns:minmax(0,1fr);gap:8px}
   .pp-chain > li.gap{justify-self:center;transform:rotate(90deg);margin:6px 0}
 }
@@ -140,6 +150,35 @@ export const Abstract = ({ rows }: { rows: { t: string; d: string }[] }) => (
             ))}
         </dl>
     </section>
+)
+
+// on a team project the decisions were shared, and the heading says so
+export const MyRole = ({ r }: { r: Role }) => (
+    <>
+        <p className="pp-lead">{r.statement}</p>
+        <div className="pp-block">
+            <h3 className="pp-h3">What I did</h3>
+            <dl className={`pp-pane pp-did n${r.did.length}`}>
+                {r.did.map((x) => (
+                    <div key={x.t}>
+                        <dt>{x.t}</dt>
+                        <dd>{x.d}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+        <div className="pp-block">
+            <h3 className="pp-h3">{r.team === "Individual" ? "Decisions I made" : "Decisions I helped make"}</h3>
+            <ul className="pp-calls">
+                {r.decisions.map((x) => (
+                    <li key={x.d}>
+                        <b>{x.d}</b>
+                        <span>{x.why}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </>
 )
 
 const Scroll = ({ label, children }: { label: string; children: React.ReactNode }) => (
