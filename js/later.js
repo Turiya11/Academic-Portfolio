@@ -1,5 +1,5 @@
-// The parts under the first screens: the timeline and the garden.
-// They're fetched once the opening has been painted, or at once when someone heads for them.
+// The timeline, right under the opening, and the garden at the end of the page.
+// The timeline is fetched as soon as the opening has been painted; the garden waits for a quiet moment, or for someone to head there.
 const target = () => {
     try {
         return location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))
@@ -8,11 +8,14 @@ const target = () => {
     }
 }
 
+let timeline = null
+const loadTimeline = () => (timeline ??= import("./journey.js?v=60"))
+
 let all = null
 let built = false
 const load = () =>
     (all ??= (async () => {
-        await Promise.all([import("./journey.js?v=60"), import("./garden.js?v=36")])
+        await Promise.all([loadTimeline(), import("./garden.js?v=36")])
         await import("./rest.js?v=3")
         built = true
     })())
@@ -27,6 +30,7 @@ document.addEventListener("click", (e) => {
 })
 if (target()) goTo(target())
 else {
+    requestAnimationFrame(() => setTimeout(loadTimeline))
     const soon = () => load()
     for (const type of ["scroll", "pointerdown", "keydown"]) addEventListener(type, soon, { once: true, passive: true })
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300))

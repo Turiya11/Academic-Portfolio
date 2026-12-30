@@ -230,6 +230,9 @@ main:focus { outline: none; }
 }
 .nav__bar a:focus-visible, .nav__menu:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
+/* the timeline holds one screen until js/journey.js has built it, so the work below doesn't show up first */
+.journey:empty { min-height: 100vh; }
+
 /* ------------------------------ about ------------------------------ */
 
 .me { max-width: 1120px; margin: 0 auto; padding: 128px clamp(16px, 4vw, 40px) 96px; }

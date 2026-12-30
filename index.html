@@ -17,7 +17,7 @@
         <link rel="preload" as="image" href="assets/images/turiya-parts.webp?v=2" type="image/webp" />
         <link rel="stylesheet" href="css/brand.css?v=3" />
         <link rel="stylesheet" href="css/styles.css?v=136" />
-        <link rel="stylesheet" href="css/home.css?v=2" />
+        <link rel="stylesheet" href="css/home.css?v=3" />
     </head>
     <body>
         <a class="skip" href="#work">Skip to selected work</a>
@@ -75,6 +75,9 @@
                 </ol>
                 <p class="story__hand">what's left when the thoughts blow away</p>
             </dialog>
+
+            <!-- My design journey (js/journey.js builds it) -->
+            <section class="journey" id="journey" aria-label="My design journey"></section>
 
             <!-- selected work + passion projects (work.js) -->
             <section class="projects" id="work" aria-labelledby="work-title">
@@ -178,12 +181,6 @@
                     </li>
                 </ol>
             </section>
-
-            <!-- My design journey (js/journey.js builds it) -->
-            <section class="journey" id="journey" aria-label="My design journey"></section>
-
-
-            <!-- about: the archive, a drawer of glass folders (js/about.js builds it) -->
         </main>
 
         <!-- the garden: footer (garden.js). Port of the Framer GardenFooter -->
@@ -252,6 +249,6 @@
         <script src="js/work.js?v=39" type="module"></script>
         <script src="js/nav.js?v=31" type="module"></script>
         <!-- everything further down the page arrives after the first screen: js/later.js -->
-        <script src="js/later.js?v=2" type="module"></script>
+        <script src="js/later.js?v=3" type="module"></script>
     </body>
 </html>

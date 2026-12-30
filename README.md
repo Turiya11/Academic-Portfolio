@@ -3,7 +3,7 @@
 Hand-built portfolio site 
 
 ```
-index.html          the page: opening, selected work, research, experience, timeline, garden
+index.html          the page: opening, timeline, selected work, research, experience, garden
 about/              the About page (styles at the end of css/home.css)
 css/styles.css      shared styles; css/brand.css has the colours and type sizes
 css/home.css        the opening, research, experience, nav
