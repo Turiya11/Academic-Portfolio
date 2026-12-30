@@ -16,8 +16,8 @@
         <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" /></noscript>
         <link rel="preload" as="image" href="assets/images/turiya-parts.webp?v=2" type="image/webp" />
         <link rel="stylesheet" href="css/brand.css?v=3" />
-        <link rel="stylesheet" href="css/styles.css?v=140" />
-        <link rel="stylesheet" href="css/home.css?v=10" />
+        <link rel="stylesheet" href="css/styles.css?v=142" />
+        <link rel="stylesheet" href="css/home.css?v=12" />
     </head>
     <body>
         <a class="skip" href="#work">Skip to selected work</a>
@@ -41,7 +41,7 @@
         </header>
 
         <main id="top" tabindex="-1">
-            <!-- the opening: who I am, readable straight away. js/intro.js only adds the pixel portrait and the name story. -->
+            <!-- the opening: who I am, readable straight away. js/intro.js only adds the pixel portrait and flips the sticky. -->
             <section class="intro" id="intro" aria-label="Introduction">
                 <div class="intro__inner">
                     <div class="intro__copy">
@@ -57,23 +57,24 @@
                     </div>
                     <div class="intro__me">
                         <canvas class="intro__portrait" width="227" height="379" role="img" aria-label="Turiya in pixel art: sunglasses on, a laptop in one hand and a mug of chai in the other"></canvas>
-                        <button class="note note--pink intro__story" type="button" aria-haspopup="dialog" aria-controls="name-story">
-                            <span class="note__kick">Turiya?</span>
-                            <span class="note__words">The story behind my name</span>
+                        <!-- a sticky: click to flip it over (js/intro.js) -->
+                        <button class="intro__story" type="button" aria-expanded="false">
+                            <span class="intro__flip">
+                                <span class="note note--front">
+                                    <span class="note__kick">Turiya?</span>
+                                    <span class="note__words">The story behind my name</span>
+                                </span>
+                                <span class="note note--back" aria-hidden="true">
+                                    <span class="story__word"><dfn>tu·ri·ya</dfn> <span>/tuˈriːjə/</span> <span>Sanskrit <span lang="sa">तुरीय</span></span></span>
+                                    <span class="story__line"><b>1.</b> literally, “the fourth.”</span>
+                                    <span class="story__line"><b>2.</b> in Indian philosophy, a calm, pure awareness beyond being awake, dreaming, or in deep sleep.</span>
+                                    <span class="note__kick">what's left when the thoughts blow away</span>
+                                </span>
+                            </span>
                         </button>
                     </div>
                 </div>
             </section>
-            <dialog class="story" id="name-story" aria-labelledby="story-title">
-                <button class="story__close" type="button" aria-label="Close">×</button>
-                <h2 id="story-title">The story behind my name</h2>
-                <p class="story__word"><dfn>tu·ri·ya</dfn> <span>/tuˈriːjə/</span> <span>Sanskrit <span lang="sa">तुरीय</span></span></p>
-                <ol>
-                    <li>literally, “the fourth.”</li>
-                    <li>in Indian philosophy, a calm, pure awareness beyond being awake, dreaming, or in deep sleep.</li>
-                </ol>
-                <p class="story__hand">what's left when the thoughts blow away</p>
-            </dialog>
 
             <!-- My design journey (js/journey.js builds it) -->
             <section class="journey" id="journey" aria-label="My design journey"></section>
@@ -105,43 +106,68 @@
                     <h2 class="pj-heading" id="experience-title">Experience</h2>
                 </header>
                 <ol class="xp">
-                    <li class="is-now">
-                        <p class="xp__when">March 2026 – Present</p>
-                        <img src="assets/images/logos/ssk.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>Product Design Intern</h3>
-                            <p class="xp__org">SSK Technologies</p>
+                    <li class="xp__role xp__role--now">
+                        <div class="xp__body">
+                            <header class="xp__head">
+                                <img src="assets/images/logos/ssk.png" alt="" loading="lazy" />
+                                <div>
+                                    <h3>Product Design Intern</h3>
+                                    <p class="xp__org">SSK Technologies</p>
+                                </div>
+                                <p class="xp__when is-now">March 2026 – Present</p>
+                            </header>
                             <p>UX research, interaction design, information architecture, UX writing and usability testing for enterprise product experiences.</p>
+                            <dl class="xp__facts"><div><dt>ITSM screens</dt><dd>2000+</dd></div><div><dt>component design system</dt><dd>4000+</dd></div><div><dt>steps to assign a ticket</dt><dd>6 → 3</dd></div></dl>
+                            <ul class="xp__tags" aria-label="Skills"><li>ITSM</li><li>Design systems</li><li>Enterprise</li></ul>
                             <a href="work/3tflow/">See the 3TFlow case study</a>
                         </div>
+                        <figure class="xp__shot"><img src="assets/images/3tflow/tickets.jpg" alt="The 3TFlow dashboard: ticket breakdowns, unassigned tickets and recent tickets" width="1321" height="812" loading="lazy" decoding="async" /></figure>
                     </li>
-                    <li>
-                        <p class="xp__when">June – October 2025</p>
-                        <img src="assets/images/logos/iacs.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>Freelance Designer</h3>
-                            <p class="xp__org">IACS Youth Leadership Program</p>
+                    <li class="xp__role xp__role--iacs">
+                        <div class="xp__body">
+                            <header class="xp__head">
+                                <img src="assets/images/logos/iacs.png" alt="" loading="lazy" />
+                                <div>
+                                    <h3>Freelance Designer</h3>
+                                    <p class="xp__org">IACS Youth Leadership Program</p>
+                                </div>
+                                <p class="xp__when">June – October 2025</p>
+                            </header>
                             <p>Graphic design for the Youth Leadership Program, done remotely.</p>
+                            <ul class="xp__tags" aria-label="Skills"><li>Graphic design</li><li>Freelance</li><li>Remote</li></ul>
                         </div>
                     </li>
-                    <li>
-                        <p class="xp__when">February – May 2025</p>
-                        <img src="assets/images/logos/encora.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>UX Design Intern</h3>
-                            <p class="xp__org">Encora Inc., Pune</p>
-                            <p>5 biomedical data concepts across 4 data types. With 6 users, interpretation was ~30% faster, with ~20% fewer misreads.</p>
+                    <li class="xp__role xp__role--encora">
+                        <div class="xp__body">
+                            <header class="xp__head">
+                                <img src="assets/images/logos/encora.png" alt="" loading="lazy" />
+                                <div>
+                                    <h3>UX Design Intern</h3>
+                                    <p class="xp__org">Encora Inc., Pune</p>
+                                </div>
+                                <p class="xp__when">February – May 2025</p>
+                            </header>
+                            <p>5 biomedical data concepts across 4 data types, tested with 6 users.</p>
+                            <dl class="xp__facts"><div><dt>faster interpretation</dt><dd>~30%</dd></div><div><dt>fewer misreads</dt><dd>~20%</dd></div></dl>
+                            <ul class="xp__tags" aria-label="Skills"><li>Data viz</li><li>Healthcare</li><li>Usability testing</li></ul>
                             <a href="work/encora/">See the KG Hub case study</a>
                         </div>
+                        <figure class="xp__shot"><img src="assets/images/kg/d3-insights.jpg" alt="KG Hub: saved insights from a knowledge graph, each with its evidence and status" width="1440" height="960" loading="lazy" decoding="async" /></figure>
                     </li>
-                    <li>
-                        <p class="xp__when">June 2023</p>
-                        <img src="assets/images/logos/texol.png" alt="" width="44" height="44" loading="lazy" />
-                        <div>
-                            <h3>Visual Design Intern</h3>
-                            <p class="xp__org">Texol Engineering, Pune</p>
+                    <li class="xp__role xp__role--texol">
+                        <div class="xp__body">
+                            <header class="xp__head">
+                                <img src="assets/images/logos/texol.png" alt="" loading="lazy" />
+                                <div>
+                                    <h3>Visual Design Intern</h3>
+                                    <p class="xp__org">Texol Engineering, Pune</p>
+                                </div>
+                                <p class="xp__when">June 2023</p>
+                            </header>
                             <p>A series of playful posters for the factory canteen.</p>
+                            <ul class="xp__tags" aria-label="Skills"><li>Visual design</li><li>Illustration</li></ul>
                         </div>
+                        <figure class="xp__posters"><img src="assets/images/timeline/texol-cutlery.webp" alt="Canteen poster: forks, knives and spoons on folded napkins" width="537" height="760" loading="lazy" decoding="async" /><img src="assets/images/timeline/texol-ekdum.webp" alt="Canteen poster: Ekdum Kadak, a glass of hot chai" width="537" height="760" loading="lazy" decoding="async" /><img src="assets/images/timeline/texol-soup.webp" alt="Canteen poster: a bowl of carrot soup" width="537" height="760" loading="lazy" decoding="async" /><img src="assets/images/timeline/texol-tea.webp" alt="Canteen poster: the word tea poured from a kettle into a cup" width="537" height="760" loading="lazy" decoding="async" /></figure>
                     </li>
                 </ol>
             </section>
@@ -212,11 +238,11 @@
             </div>
         </footer>
 
-        <script src="js/intro.js?v=1" type="module"></script>
+        <script src="js/intro.js?v=2" type="module"></script>
         <script src="js/work.js?v=39" type="module"></script>
         <script src="js/about.js?v=68" type="module"></script>
         <script src="js/nav.js?v=31" type="module"></script>
         <!-- everything further down the page arrives after the first screen: js/later.js -->
-        <script src="js/later.js?v=4" type="module"></script>
+        <script src="js/later.js?v=5" type="module"></script>
     </body>
 </html>

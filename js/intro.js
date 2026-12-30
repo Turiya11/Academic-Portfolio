@@ -1,6 +1,6 @@
 // The opening screen. The words are plain HTML and don't wait for this file. It adds:
 //   the portrait     me in pixels (js/pixel-me.js). It only draws while someone is pointing at it
-//   the name story   a small dialog, opened by the pink sticky
+//   the name story   on the back of the pink sticky: click to flip it, click again (or anywhere, or Escape) to flip it back
 import { pixelMe, TALL } from "./pixel-me.js?v=3"
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -44,6 +44,12 @@ box.addEventListener("click", (e) => {
     wake()
 })
 
-const story = document.getElementById("name-story")
-document.querySelector(".intro__story").addEventListener("click", () => story.showModal())
-story.addEventListener("click", (e) => (e.target === story || e.target.closest(".story__close")) && story.close())
+const story = document.querySelector(".intro__story")
+const flip = (on) => {
+    story.classList.toggle("is-open", on)
+    story.setAttribute("aria-expanded", String(on))
+    story.querySelectorAll(".note").forEach((face, i) => face.setAttribute("aria-hidden", String(on ? i === 0 : i === 1)))
+}
+const open = () => story.classList.contains("is-open")
+document.addEventListener("click", (e) => (story.contains(e.target) ? flip(!open()) : open() && flip(false)))
+addEventListener("keydown", (e) => e.key === "Escape" && open() && flip(false))

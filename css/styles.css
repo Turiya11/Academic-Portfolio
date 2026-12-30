@@ -1333,7 +1333,7 @@ button {
 .jt-flock {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 0; /* behind the cards, so they never cover the words */
     pointer-events: none;
 }
 .jt-flock > span {
@@ -1472,7 +1472,7 @@ button {
 }
 .jt-card {
     position: absolute;
-    padding: 18px 20px 20px;
+    padding: 22px 24px 20px;
     border-radius: 24px;
     opacity: 0;
     transform: translateY(var(--from)) scale(calc(var(--fit, 1) * 0.97));
@@ -1481,7 +1481,7 @@ button {
         transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) 0.15s;
 }
 .jt-card.is-compact {
-    padding: 14px 18px 16px;
+    padding: 18px 20px 16px;
 }
 .jt-mark.on .jt-card {
     opacity: 1;
@@ -1495,8 +1495,8 @@ button {
 @media (hover: hover) and (pointer: fine) {
     .jt-peek {
         position: absolute;
-        top: -15px;
-        right: 22px;
+        top: -21px; /* mostly above the card, so it never sits on the date */
+        right: 20px;
         z-index: 2;
         display: inline-flex;
         align-items: center;
@@ -1761,7 +1761,7 @@ button {
 
 .jt-card__top {
     display: flex;
-    align-items: flex-start; /* the dates keep the corner, however long the line beside them */
+    align-items: baseline; /* the dates keep the corner, on the same line as the words beside them */
     justify-content: space-between;
     gap: 4px 10px;
 }
@@ -1772,13 +1772,9 @@ button {
     color: var(--accent);
 }
 .jt-period {
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.55);
     font-size: var(--t-small);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
     color: var(--soft);
 }
@@ -1786,8 +1782,8 @@ button {
 .jt-card__head {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-top: 8px;
+    gap: 14px;
+    margin-top: 6px;
 }
 .jt-card__head > div {
     min-width: 0;
@@ -1830,8 +1826,6 @@ button {
     letter-spacing: var(--ls-h3);
     line-height: 1.25;
 }
-.jt-card.is-compact h3 {
-}
 .jt-org {
     margin: 4px 0 0;
     font-size: var(--t-small);
@@ -1839,42 +1833,35 @@ button {
     color: var(--soft);
 }
 .jt-text {
-    margin: 8px 0 0;
+    margin: 12px 0 0;
     font-size: var(--t-body);
     font-weight: 400;
     line-height: 1.5;
     color: var(--soft);
 }
 .jt-card.is-compact .jt-text {
-    margin-top: 8px;
+    margin-top: 10px;
 }
-/* tags and the case-study link share one row */
+/* tags get the full width; the case-study link has its own row under them, always in the same place */
 .jt-card__foot {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px 14px;
-    margin-top: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px;
 }
 .jt-card.is-compact .jt-card__foot {
-    margin-top: 8px;
-}
-@media (max-width: 1100px) {
-    /* narrow cards: the tags keep their row, and the link goes under them if it has to, in the same corner */
-    .jt-card__foot {
-        flex-wrap: wrap;
-    }
-    .jt-card__foot .jt-link {
-        margin-left: auto;
-    }
+    gap: 10px;
+    margin-top: 12px;
 }
 @media (max-width: 699px) {
-    /* no room for both: the dates go under the line, still on the right */
+    /* no room for both: the dates go under the line, on the same left edge as everything else */
     .jt-card__top {
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 0;
     }
-    .jt-period {
-        margin-left: auto;
+    .jt-card.is-compact {
+        padding: 18px 18px 16px;
     }
 }
 .jt-tags {

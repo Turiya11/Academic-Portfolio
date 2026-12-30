@@ -2,6 +2,7 @@
 // a line draws itself, glass cards rise as the pen passes, and a sunset wipes in for 2026.
 // Port of the Framer JourneyTimeline. Edit the content below.
 
+import { pixelButterfly } from "./pixel-butterfly.js?v=2"
 import { pixelCloud } from "./pixel-cloud.js?v=3"
 
 const CONTENT = {
@@ -26,6 +27,8 @@ const CONTENT = {
 }
 
 const NODE_COLORS = ["#B9A8FF", "#FF9EB5", "#7CC2F6", "#F5C518", "#C4E727", "#FFB27A", "#8F7BEA"]
+// three butterflies flutter along the line: a blue one ahead of the pen, pink and yellow behind it
+const FLOCK = ["#1E90FF", "#FF9EB5", "#F5C518"]
 // the clouds behind it all, left to right: which shape, how far down (%), how wide, mirrored or not
 const CLOUDS = [[0, 8, 420, false], [1, 24, 300, false], [2, 66, 480, false], [1, 42, 260, true], [0, 78, 380, true]]
 // the tools on the 2026 screen, as small brand-coloured marks (Miro, Framer and Claude paths from Simple Icons, CC0)
@@ -120,7 +123,7 @@ function layout() {
     const compact = vh < 820 || mobile
     const kk = clamp(Math.min(vw / 1440, vh / 860), 0.62, 1.1)
     const n = CONTENT.milestones.length
-    const cardW = mobile ? Math.min(vw * 0.86, 380) : clamp(vw * 0.34, 380, 520)
+    const cardW = mobile ? Math.min(vw * 0.86, 380) : clamp(vw * (vh < 780 ? 0.4 : 0.34), 380, 520) // short screens: wider, so the text takes fewer lines
     const step = mobile ? vw * 0.92 : cardW * 0.78
     const tipFrac = mobile ? 0.5 : 0.58
     const lead = mobile ? vw * 0.42 : 6 // phones reveal a card as its node approaches
@@ -141,7 +144,7 @@ function layout() {
         return t * t * (3 - 2 * t)
     }
     const midY = mobile ? (x) => baseY + (topY - baseY) * rise(x) : () => baseY
-    const amp = mobile ? 16 * kk : short ? 4 : tight ? 8 : 30 * kk
+    const amp = mobile ? 16 * kk : short ? 4 : tight ? 8 : 20 * kk // low enough that the line never runs behind a card
     const yFn = (x) => midY(x) + amp * Math.sin((x / (step * 0.9)) * Math.PI * 2 + 0.6) + amp * 0.35 * Math.sin(x / 173)
     let d = ""
     for (let x = x0; x <= T; x += 18) d += `${d ? " L" : "M"}${x.toFixed(1)} ${(yFn(x) + Math.sin(x * 1.7) * 0.8).toFixed(1)}`
@@ -210,6 +213,12 @@ function render() {
           <svg class="jt-line" width="${T}" height="${vh}" aria-hidden="true"><path class="jt-guide" d="${d}"/></svg>
           <div class="jt-drawn"><svg width="${T}" height="${vh}" aria-hidden="true"><path class="jt-glow" d="${d}"/><path class="jt-ink" d="${d}"/></svg></div>
           <div class="jt-tip" aria-hidden="true"><i></i><b></b></div>
+          <div class="jt-flock" aria-hidden="true">
+            ${FLOCK.map((c, j) => {
+                const w = (40 - j * 4) * kk
+                return `<span style="width:${w}px;height:${w * 0.75}px">${pixelButterfly(w * 1.15, { color: c, flap: 0.8 + j * 0.13 })}</span>`
+            }).join("")}
+          </div>
           <header class="jt-intro" style="left:${x0}px;top:${vh * 0.11}px;width:${introW}px">
             <p class="jt-eyebrow">${esc(CONTENT.eyebrow)}</p>
             <h2>${esc(CONTENT.heading)}</h2>
@@ -242,6 +251,8 @@ function render() {
         track: root.querySelector(".jt-track"),
         drawn: root.querySelector(".jt-drawn"),
         tip: root.querySelector(".jt-tip"),
+        flock: root.querySelector(".jt-flock"),
+        birds: [...root.querySelectorAll(".jt-flock > span")].map((el) => ({ el, art: el.firstElementChild })),
         finale: root.querySelector(".jt-finale"),
         glass: root.querySelector(".jt-glass"),
         orbit: root.querySelector(".jt-orbit"),
@@ -250,6 +261,8 @@ function render() {
         dots: [...root.querySelectorAll(".jt-progress i")],
         year: root.querySelector(".jt-progress__year"),
     }
+    flock.st = []
+    flock.last = 0
     wirePeek()
     fitCards()
 }
@@ -277,7 +290,7 @@ function wirePeek() {
 const NAV_CLEAR = 76
 function fitCards() {
     const { vh, xs, yFn, gap, mobile } = geo
-    const bottomClear = mobile ? 56 : 12 // phones keep the progress bar clear
+    const bottomClear = mobile ? 56 : 24 // phones keep the progress bar clear
     const cards = els.marks.map((mark) => mark.querySelector(".jt-card"))
     const roomFor = (i) => {
         const y = yFn(xs[i])
@@ -308,6 +321,41 @@ function fitCards() {
     })
 }
 
+// the flock: each butterfly chases a point near the pen tip, bobbing above / below the line
+// and leaning into its motion (cards pass in front of them)
+const flock = { st: [], last: 0, raf: 0, tipX: 0 }
+function flutter(now) {
+    const dt = Math.min(0.05, (now - flock.last) / 1000)
+    const snap = !flock.last || reduced
+    flock.last = now
+    const t = now / 1000
+    const { yFn, kk } = geo
+    els.birds.forEach((b, j) => {
+        const w = (40 - j * 4) * kk
+        const lag = (j === 0 ? -30 : 60 + (j - 1) * 105) * kk
+        const ph = j * 2.1
+        const side = j % 2 === 0 ? -1 : 1
+        const tx = flock.tipX - lag + Math.sin(t * 0.8 + ph) * 24 * kk
+        const s = (flock.st[j] ||= { x: tx, y: yFn(tx) + side * 44 * kk, v: 0, lean: 0 })
+        const px = s.x
+        s.x += (tx - s.x) * (snap ? 1 : Math.min(1, dt * 2.4))
+        const ty = yFn(s.x) + side * (44 + 22 * Math.sin(t * 1.1 + ph * 1.7)) * kk + 14 * Math.sin(t * 2.3 + ph) * kk
+        s.y += (ty - s.y) * (snap ? 1 : Math.min(1, dt * 3))
+        // it leans the way it's flying, and stays on whole pixels of the screen
+        s.v += snap ? -s.v : ((s.x - px) / Math.max(dt, 0.004) - s.v) * Math.min(1, dt * 5)
+        const lean = Math.abs(s.v) > (s.lean ? 14 : 26) * kk ? Math.sign(s.v) : 0
+        if (lean !== s.lean) b.art.style.setProperty("--lean", (s.lean = lean))
+        const on = (v) => Math.round(v * devicePixelRatio) / devicePixelRatio
+        b.el.style.transform = `translate3d(${on(s.x - w / 2)}px,${on(s.y - w * 0.375)}px,0)`
+    })
+    flock.raf = reduced ? 0 : requestAnimationFrame(flutter)
+}
+new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(flock.raf)
+    flock.raf = 0
+    if (e.isIntersecting) (flock.last = 0), (flock.raf = requestAnimationFrame(flutter))
+}).observe(root)
+
 function apply(p) {
     const { vw, T, travel, xs, exX, yFn, tipFrac, lead } = geo
     const wp = clamp((p - TRACK_END) / (1 - TRACK_END), 0, 1)
@@ -317,7 +365,9 @@ function apply(p) {
     els.clouds.style.transform = `translate3d(${Math.round(-cam * 0.18 * devicePixelRatio) / devicePixelRatio}px,0,0)`
     els.drawn.style.clipPath = `inset(-40px ${Math.max(0, T - tipX)}px -40px 0)`
     els.tip.style.transform = `translate3d(${tipX}px,${yFn(tipX)}px,0)`
-    els.tip.style.opacity = 1 - clamp(wp * 3, 0, 1)
+    els.tip.style.opacity = els.flock.style.opacity = 1 - clamp(wp * 3, 0, 1)
+    flock.tipX = tipX
+    if (reduced) flutter(performance.now())
     let passed = -1
     xs.forEach((x, i) => {
         if (tipX >= x - 6) passed = i

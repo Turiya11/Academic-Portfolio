@@ -7,13 +7,13 @@ index.html          the page: opening, timeline, selected work, experience, abou
 about/              sends old links to the About section on the home page
 css/styles.css      shared styles; css/brand.css has the colours and type sizes
 css/home.css        the opening, experience, nav
-js/intro.js         the opening's portrait and "The story behind my name"
+js/intro.js         the opening's portrait, and the sticky that flips to the story behind my name
 js/later.js         loads the timeline and garden after the first screen
 js/pixel-me.js      the portrait: me in pixels, drawn square by square, and what I do when someone points at me (parts: assets/images/turiya-parts.webp)
 js/liquid.js        liquid glass that bends what's behind it (Chromium; frosted glass elsewhere)
 js/rest.js          rests sections that are off screen (loops pause; far ones are not drawn)
 js/butterflies.js   the glowing dots with a card, and the hoverable butterflies they stand in for (port of the Framer ButterflyHero)
-js/pixel-butterfly.js  parked with the archive
+js/pixel-butterfly.js  the three pixel butterflies that fly along the timeline
 js/pixel-cloud.js   the pixel clouds behind the timeline
 js/journey.js       "My design journey" horizontal timeline
 js/about.js         the About section: the archive card and the "Hello world!" folder. Parked folders: thoughts (js/thoughts.js), what I can do for you, the wall, calendar, record player, things I like
