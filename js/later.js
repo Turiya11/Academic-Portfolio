@@ -1,4 +1,4 @@
-// The parts under the first screens: the timeline, the archive, the garden and the pixels between them.
+// The parts under the first screens: the timeline and the garden.
 // They're fetched once the opening has been painted, or at once when someone heads for them.
 const target = () => {
     try {
@@ -12,10 +12,8 @@ let all = null
 let built = false
 const load = () =>
     (all ??= (async () => {
-        await Promise.all([import("./journey.js?v=59"), import("./about.js?v=65"), import("./garden.js?v=36")])
-        await import("./team.js?v=28") // sits inside the archive
-        // they decorate what the others build
-        await Promise.all([import("./pixels.js?v=4"), import("./rest.js?v=2")])
+        await Promise.all([import("./journey.js?v=60"), import("./garden.js?v=36")])
+        await import("./rest.js?v=3")
         built = true
     })())
 

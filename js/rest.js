@@ -4,7 +4,7 @@
 // 2. Well off screen (.is-far): they aren't drawn at all. Safari re-plans every layer on the page at each scroll step, so
 //    the hero and the garden were slowing down the archive. Keyboard, links and find-in-page still reach them.
 // The styles are in css/styles.css. Everything is back well before it scrolls in.
-const parts = [...document.querySelectorAll("#brain, #journey, #work, #about, #garden")]
+const parts = [...document.querySelectorAll("#journey, #work, #garden")]
 
 const near = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)), { rootMargin: "240px 0px" })
 parts.forEach((el) => near.observe(el))

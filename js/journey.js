@@ -1,8 +1,6 @@
 // "My design journey": one screen, pinned while you scroll; the track slides sideways,
 // a line draws itself, glass cards rise as the pen passes, and a sunset wipes in for 2026.
 // Port of the Framer JourneyTimeline. Edit the content below.
-import { pixelButterfly } from "./pixel-butterfly.js?v=2"
-import { pixelCloud } from "./pixel-cloud.js?v=3"
 
 const CONTENT = {
     eyebrow: "2023 → 2026",
@@ -26,10 +24,6 @@ const CONTENT = {
 }
 
 const NODE_COLORS = ["#B9A8FF", "#FF9EB5", "#7CC2F6", "#F5C518", "#C4E727", "#FFB27A", "#8F7BEA"]
-// the clouds behind it all, left to right: which shape, how far down (%), how wide, mirrored or not
-const CLOUDS = [[0, 8, 420, false], [1, 24, 300, false], [2, 66, 480, false], [1, 42, 260, true], [0, 78, 380, true]]
-// three butterflies flutter along the line: blue scouts ahead of the pen, pink + yellow trail (Framer DesignerTimeline)
-const FLOCK = ["#1E90FF", "#FF9EB5", "#F5C518"]
 // the tools on the 2026 screen, as small brand-coloured marks (Miro, Framer and Claude paths from Simple Icons, CC0)
 const TOOLS = [
     ["Figma", `<svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>`],
@@ -207,17 +201,10 @@ function render() {
     root.style.height = `${vh + geo.travel / TRACK_END}px`
     root.innerHTML = `
       <div class="jt-stage">
-        <div class="jt-clouds" aria-hidden="true">${CLOUDS.map(([shape, top, width, flip], i) => pixelCloud({ shape, flip, width, left: vw * (0.11 + i * 0.364), top: (vh * top) / 100, cell: mobile ? 5 : 6, delay: i * -3.4 })).join("")}</div>
         <div class="jt-track" style="width:${T}px">
           <svg class="jt-line" width="${T}" height="${vh}" aria-hidden="true"><path class="jt-guide" d="${d}"/></svg>
           <div class="jt-drawn"><svg width="${T}" height="${vh}" aria-hidden="true"><path class="jt-glow" d="${d}"/><path class="jt-ink" d="${d}"/></svg></div>
           <div class="jt-tip" aria-hidden="true"><i></i><b></b></div>
-          <div class="jt-flock" aria-hidden="true">
-            ${FLOCK.map((c, j) => {
-                const w = (40 - j * 4) * kk
-                return `<span style="width:${w}px;height:${w * 0.75}px">${pixelButterfly(w * 1.15, { color: c, flap: 0.8 + j * 0.13 })}</span>`
-            }).join("")}
-          </div>
           <header class="jt-intro" style="left:${x0}px;top:${vh * 0.11}px;width:${introW}px">
             <p class="jt-eyebrow">${esc(CONTENT.eyebrow)}</p>
             <h2>${esc(CONTENT.heading)}</h2>
@@ -249,7 +236,6 @@ function render() {
         track: root.querySelector(".jt-track"),
         drawn: root.querySelector(".jt-drawn"),
         tip: root.querySelector(".jt-tip"),
-        clouds: root.querySelector(".jt-clouds"),
         finale: root.querySelector(".jt-finale"),
         glass: root.querySelector(".jt-glass"),
         orbit: root.querySelector(".jt-orbit"),
@@ -257,11 +243,7 @@ function render() {
         doodles: [...root.querySelectorAll(".jt-doodle")],
         dots: [...root.querySelectorAll(".jt-progress i")],
         year: root.querySelector(".jt-progress__year"),
-        flock: root.querySelector(".jt-flock"),
-        birds: [...root.querySelectorAll(".jt-flock > span")].map((el) => ({ el, art: el.firstElementChild })),
     }
-    flock.st = []
-    flock.last = 0
     wirePeek()
     fitCards()
 }
@@ -320,53 +302,15 @@ function fitCards() {
     })
 }
 
-// the flock: each butterfly chases a point near the pen tip, bobbing above / below the line
-// and leaning into its motion (same maths as the Framer DesignerTimeline)
-const flock = { st: [], last: 0, raf: 0, tipX: 0 }
-function flutter(now) {
-    const dt = Math.min(0.05, (now - flock.last) / 1000)
-    const snap = !flock.last || reduced
-    flock.last = now
-    const t = now / 1000
-    const { yFn, kk } = geo
-    els.birds.forEach((b, j) => {
-        const w = (40 - j * 4) * kk
-        const lag = (j === 0 ? -30 : 60 + (j - 1) * 105) * kk
-        const ph = j * 2.1
-        const side = j % 2 === 0 ? -1 : 1
-        const tx = flock.tipX - lag + Math.sin(t * 0.8 + ph) * 24 * kk
-        const s = (flock.st[j] ||= { x: tx, y: yFn(tx) + side * 44 * kk, v: 0, lean: 0 })
-        const px = s.x
-        s.x += (tx - s.x) * (snap ? 1 : Math.min(1, dt * 2.4))
-        const ty = yFn(s.x) + side * (44 + 22 * Math.sin(t * 1.1 + ph * 1.7)) * kk + 14 * Math.sin(t * 2.3 + ph) * kk
-        s.y += (ty - s.y) * (snap ? 1 : Math.min(1, dt * 3))
-        // it leans the way it's flying, and stays on whole pixels of the screen
-        s.v += snap ? -s.v : ((s.x - px) / Math.max(dt, 0.004) - s.v) * Math.min(1, dt * 5)
-        const lean = Math.abs(s.v) > (s.lean ? 14 : 26) * kk ? Math.sign(s.v) : 0
-        if (lean !== s.lean) b.art.style.setProperty("--lean", (s.lean = lean))
-        const on = (v) => Math.round(v * devicePixelRatio) / devicePixelRatio
-        b.el.style.transform = `translate3d(${on(s.x - w / 2)}px,${on(s.y - w * 0.375)}px,0)`
-    })
-    flock.raf = reduced ? 0 : requestAnimationFrame(flutter)
-}
-new IntersectionObserver(([e]) => {
-    cancelAnimationFrame(flock.raf)
-    flock.raf = 0
-    if (e.isIntersecting) (flock.last = 0), (flock.raf = requestAnimationFrame(flutter))
-}).observe(root)
-
 function apply(p) {
     const { vw, T, travel, xs, exX, yFn, tipFrac, lead } = geo
     const wp = clamp((p - TRACK_END) / (1 - TRACK_END), 0, 1)
     const cam = clamp(p / TRACK_END, 0, 1) * travel
     const tipX = cam + tipFrac * vw
     els.track.style.transform = `translate3d(${-cam}px,0,0)`
-    els.clouds.style.transform = `translate3d(${Math.round(-cam * 0.18 * devicePixelRatio) / devicePixelRatio}px,0,0)`
     els.drawn.style.clipPath = `inset(-40px ${Math.max(0, T - tipX)}px -40px 0)`
     els.tip.style.transform = `translate3d(${tipX}px,${yFn(tipX)}px,0)`
-    els.tip.style.opacity = els.flock.style.opacity = 1 - clamp(wp * 3, 0, 1)
-    flock.tipX = tipX
-    if (reduced) flutter(performance.now())
+    els.tip.style.opacity = 1 - clamp(wp * 3, 0, 1)
     let passed = -1
     xs.forEach((x, i) => {
         if (tipX >= x - 6) passed = i

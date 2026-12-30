@@ -54,10 +54,6 @@ bar.addEventListener("pointerleave", () => {
 const sections = links
     .map((a) => [a, document.querySelector(a.getAttribute("href").startsWith("#") ? a.getAttribute("href") : null)])
     .filter(([, el]) => el)
-// where I've worked and the timeline are about me too
-const about = links.find((a) => a.getAttribute("href") === "#about")
-const experience = document.getElementById("experience")
-if (about && experience) sections.splice(sections.findIndex(([a]) => a === about), 0, [about, experience])
 let active = null
 let arriving = 0
 const arrived = () => {
