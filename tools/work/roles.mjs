@@ -99,20 +99,25 @@ export const roles = {
         ],
         shared: "With the other designer, I also helped decide to fix the ticket form first, because a wrong category causes trouble for everyone after it, and to put the context and the SLA clock on every ticket.",
     },
+    // what Turiya led and decided here is from their own answers (31 December 2026)
     encora: {
         title: "UX Design Intern",
         team: "2 members",
-        statement: "As one of two designers, I learned a research field from scratch and helped turn it into five tested concepts.",
+        own: true,
+        didTitle: "What I led",
+        statement: "In a team of two designers, I led the research, the journey maps and the visualisation concepts.",
         did: [
-            { t: "Research", d: "Reviewed ten platforms, and mapped the journeys of two research roles to find where their data stops connecting." },
-            { t: "Prioritizing", d: "Ranked the features by dot voting with a product manager, a UX designer and a domain expert." },
-            { t: "Design", d: "Worked with one other designer on five knowledge-graph concepts across four data types." },
-            { t: "Testing and presenting", d: "Tested the prototypes with 6 users as a team, and presented the results to more than ten stakeholders." },
+            { t: "Research", d: "Learned how the field works from papers and online sources, then compared ten platforms." },
+            { t: "Journey maps", d: "Mapped how two research roles work, and where their data stops connecting." },
+            { t: "Visualisation concepts", d: "Designed five knowledge-graph concepts across four data types." },
+            { t: "Test sessions", d: "Ran sessions in the team's usability test with 6 users." },
+            { t: "Presenting", d: "Presented the results to more than ten stakeholders." },
+            { t: "Guidance", d: "Guided a teammate's work during the internship." },
         ],
         decisions: [
             { d: "Show the source on every relation", why: "Regulators ask for documented provenance, and researchers need to know why to believe a link." },
-            { d: "Leave out confidence scores", why: "The interface never shows a number we couldn't back up." },
-            { d: "Build three features first", why: "Query, comparing graphs and collaborating came first in the vote, so the rest waited." },
+            { d: "Compare two graphs side by side", why: "Teams need to see how sources differ. The team then voted it one of the three features to build first." },
         ],
+        shared: "With the team, I also helped choose the first three features by dot voting, and helped decide to leave out confidence scores, so the interface never shows a number we couldn't back up.",
     },
 }
