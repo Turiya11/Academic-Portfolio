@@ -15,8 +15,8 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" media="print" onload="this.media='all'" />
         <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Caveat:wght@500;600&display=swap" /></noscript>
         <link rel="stylesheet" href="../css/brand.css?v=3" />
-        <link rel="stylesheet" href="../css/styles.css?v=136" />
-        <link rel="stylesheet" href="../css/home.css?v=5" />
+        <link rel="stylesheet" href="../css/styles.css?v=138" />
+        <link rel="stylesheet" href="../css/home.css?v=6" />
     </head>
     <body>
         <a class="skip" href="#me">Skip to content</a>
@@ -40,42 +40,25 @@
             </nav>
         </header>
 
-        <main class="me" id="me">
-            <div class="me__top">
-                <div class="me__copy">
-                    <h1>About me</h1>
-                    <!-- the words are from the archive this page replaces (js/about.js) -->
-                    <p class="me__lead">I got into design to make beautiful things. Somewhere along the way, I became far more interested in why people do the things they do.</p>
-                    <p>That curiosity has taken me from enterprise workflows and biomedical data to studying memory and building experiences in mixed reality.</p>
-                    <p>Lately I wonder what happens when technology decides for us. When should it step in? When should it step back? And how much control are we happy to give away?</p>
+        <main id="me">
+            <div class="me">
+                <div class="me__top">
+                    <div class="me__copy">
+                        <h1>About me</h1>
+                        <!-- the folders under this are built by js/about.js -->
+                        <p class="me__lead">I got into design to make beautiful things. Somewhere along the way, I became far more interested in why people do the things they do.</p>
+                        <p>That curiosity has taken me from enterprise workflows and biomedical data to studying memory and building experiences in mixed reality.</p>
+                        <p>Lately I wonder what happens when technology decides for us. When should it step in? When should it step back? And how much control are we happy to give away?</p>
+                    </div>
+                    <div class="me__photo"><img src="../assets/images/about/cutouts/me.webp" width="966" height="937" alt="Turiya, smiling, in a pink sleeveless top" /></div>
                 </div>
-                <div class="me__photo"><img src="../assets/images/about/cutouts/me.webp" width="966" height="937" alt="Turiya, smiling, in a pink sleeveless top" /></div>
             </div>
-
-            <section class="me__part" aria-labelledby="study-title">
-                <h2 id="study-title">Background</h2>
-                <dl class="me__facts">
-                    <div><dt>Studying</dt><dd>B.Des, User Experience Design, MIT World Peace University, Pune, 2023 – 2027</dd></div>
-                    <div><dt>Working</dt><dd>Product Design Intern, SSK Technologies, since March 2026</dd></div>
-                    <div><dt>Interested in</dt><dd>Human–AI Interaction, HCI and Agent Experience Design</dd></div>
-                    <div><dt>Methods</dt><dd>UX research, interaction design, design systems, prototyping, usability testing</dd></div>
-                    <div><dt>Also learned</dt><dd>Human Computer Interaction (IDC School of Design, HCIPAI), Critical Thinking and Problem Solving (Rochester Institute of Technology), Social Emotional Learning (University of California, Riverside)</dd></div>
-                    <div><dt>Get in touch</dt><dd><a href="mailto:itsturiyajoshi11@gmail.com">itsturiyajoshi11@gmail.com</a></dd></div>
-                </dl>
-            </section>
-
-            <section class="me__part" aria-labelledby="art-title">
-                <h2 id="art-title">Away from the screen</h2>
-                <p>I paint, get messy with pottery, chase sunsets and starry skies, keep blurry photos and take tiramisu very seriously.</p>
-                <ul class="me__art">
-                    <li><img src="../assets/images/about/paintings/reading.webp" alt="A girl seen from behind in a blue shirt and jeans, with a red bag, reading a yellow book" loading="lazy" decoding="async" /></li>
-                    <li><img src="../assets/images/about/paintings/temple-dusk.webp" alt="A temple tower and its reflection in still water under a stormy orange sunset" loading="lazy" decoding="async" /></li>
-                    <li><img src="../assets/images/about/paintings/looking-away.webp" alt="A charcoal sketch of a woman with long dark hair, turned away, hands clasped behind her" loading="lazy" decoding="async" /></li>
-                    <li><img src="../assets/images/about/paintings/live-wires.webp" alt="An ink drawing of an electric pole and its tangled wires against yellow watercolour clouds" loading="lazy" decoding="async" /></li>
-                    <li><img src="../assets/images/about/paintings/ankle-deep.webp" alt="A watercolour of a little girl in a white dress standing in the waves" loading="lazy" decoding="async" /></li>
-                </ul>
-            </section>
+            <section class="about" id="about" aria-label="The rest of me, in folders"></section>
         </main>
         <script src="../js/nav.js?v=31" type="module"></script>
+        <script type="module">
+            import "../js/about.js?v=66"
+            import "../js/team.js?v=29" // the puzzle sits inside one of the folders
+        </script>
     </body>
 </html>

@@ -4295,7 +4295,12 @@ button {
     right: 5px;
     margin: 0;
 }
-/* the same stickies as the hero (.bn in brain.css), in its colour for thoughts: they flip where they are, then open to reading size */
+@property --ratio {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+/* stickies in the colour for thoughts: they flip where they are, then open to reading size */
 .ab-th {
     --paper-c: #ffe98a;
     --closed: calc(var(--note) * 0.99);
@@ -4316,7 +4321,7 @@ button {
 }
 .ab-th__card {
     --cw: var(--closed);
-    --ratio: 1; /* registered in brain.css, so it glides */
+    --ratio: 1; /* registered above, so it glides */
     position: absolute;
     left: calc((100% - var(--cw)) / 2);
     top: calc((100% - var(--cw) * var(--ratio)) / 2);
@@ -5840,8 +5845,9 @@ button.ab-day {
         max-width: 340px;
     }
     .ab-tab {
-        left: calc(var(--i) * 100% / var(--n));
-        width: calc(100% / var(--n) - 1%);
+        /* 44px stays free on the right, for the last tab's curve and the folder's corner */
+        left: calc(var(--i) * (100% - 44px) / var(--n));
+        width: calc((100% - 44px) / var(--n) - 4px);
         gap: 4px;
         font-family: var(--hand);
         font-size: calc(var(--t-hand-sm) - (var(--n) - 4) * 3px);

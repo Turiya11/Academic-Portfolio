@@ -1,21 +1,13 @@
-// "About": the archive. A filing drawer you scroll through: each glass folder slides up over the last,
+// The folders on the About page. A filing drawer you scroll through: each glass folder slides up over the last,
 // and the older tabs stay in a row at the top so you can flip back.
 // Edit the content below. `photo`, `image` and `cover` are image paths or links.
-import { pixelButterfly } from "./pixel-butterfly.js?v=2"
 import { outline, wobble } from "./pencil.js?v=1"
 import { THINK } from "./thoughts.js?v=4" // the notes in "What do I think?" are written there
 
+// pictures are found from this file, so the folders work on any page
+const file = (path) => (/^https?:/.test(path) ? path : new URL(`../${path}`, import.meta.url).href)
+
 const CONTENT = {
-    eyebrow: "about me",
-    heading: "The archive",
-    intro: "The case studies are up there. This is the rest of me: how I got here, what I think about, what I can do for you, and the paintings I've made.",
-    hint: "scroll to flip through",
-    card: [
-        ["Collection", "Turiya Joshi"],
-        ["Kept in", "Pune, India"],
-        ["Fuelled by", "chai"],
-        ["Condition", "slightly sentimental"],
-    ],
     // {words} get a highlighter stroke; {words|sunset} also make that sticker jump when you point at them
     hello: {
         title: "Hello world!",
@@ -71,11 +63,12 @@ const CONTENT = {
 // "the song on repeat, the things I can't explain why I like and the paintings I've made"):
 // { id: "ab-repeat", tab: "on repeat", no: "TJ·003", title: "On repeat", hint: "drop the needle", tint: "#8f7bea" },
 // { id: "ab-things", tab: "no reason", no: "TJ·004", title: "Things I can't explain why I like", hint: "go on, poke them", tint: "#7cc2f6" },
+// parked as well: its words and photo are the "About me" at the top of about/index.html
+// { id: "ab-hello", tab: "hello", no: "TJ·001", title: CONTENT.hello.title, hint: "nice to meet you", tint: "#ffb9c9", titleInBody: true },
 const FOLDERS = [
-    { id: "ab-hello", tab: "hello", no: "TJ·001", title: CONTENT.hello.title, hint: "nice to meet you", tint: "#ffb9c9", titleInBody: true },
-    { id: "ab-think", tab: "thoughts", no: "TJ·002", title: "What do I think?", hint: "flip any sticky over", tint: "#bcd4ff", titleInBody: true },
-    { id: "ab-team", tab: "team", no: "TJ·003", title: "What can I do for you", hint: "drag each piece to the shape it fits", tint: "#b9a8ff" },
-    { id: "ab-wall", tab: "the wall", no: "TJ·004", title: "On my wall", hint: "step closer to any of them", tint: "#ffd2a8" },
+    { id: "ab-think", tab: "thoughts", no: "TJ·001", title: "What do I think?", hint: "flip any sticky over", tint: "#bcd4ff", titleInBody: true },
+    { id: "ab-team", tab: "team", no: "TJ·002", title: "What can I do for you", hint: "drag each piece to the shape it fits", tint: "#b9a8ff" },
+    { id: "ab-wall", tab: "the wall", no: "TJ·003", title: "On my wall", hint: "step closer to any of them", tint: "#ffd2a8" },
 ]
 
 const TAPE = ["#f5c518", "#ff9eb5", "#7cc2f6", "#c4e727", "#b9a8ff"]
@@ -102,7 +95,7 @@ const tape = (i, rot = -4) => `<span class="ab-tape" style="--tape:${TAPE[i % TA
 // the cut-outs stuck around the photo in Hello world!, as [width, height]. They're pictures with their white edge and shadow
 // already in them, drawn in tools/cutouts.mjs: as live filters they made Safari stutter when the folder scrolled in
 const CUTOUT = { wireframe: [126, 145], sunset: [108, 135], stars: [115, 115], pot: [116, 125], palette: [154, 123] }
-const cutout = (k, r, d) => `<span class="ab-cut ab-cut--${k}" data-cut="${k}" style="--r:${r}deg;--d:${d}s;--w:${CUTOUT[k][0]};--h:${CUTOUT[k][1]}" aria-hidden="true"><img src="assets/images/about/cutouts/${k}.webp" alt="" decoding="async" /></span>`
+const cutout = (k, r, d) => `<span class="ab-cut ab-cut--${k}" data-cut="${k}" style="--r:${r}deg;--d:${d}s;--w:${CUTOUT[k][0]};--h:${CUTOUT[k][1]}" aria-hidden="true"><img src="${file(`assets/images/about/cutouts/${k}.webp`)}" alt="" decoding="async" /></span>`
 const said = (s) => esc(s).replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (_, words, k) => `<span class="ab-said${k ? ` ab-said--${k}` : ""}"${k ? ` data-for="${k}"` : ""}>${words}</span>`)
 
 /* ------------------------------ the folders ------------------------------ */
@@ -123,7 +116,7 @@ const hello = () => {
     <div class="ab-hello__frame">
       <span class="ab-hello__sky" aria-hidden="true"></span>
       <i class="ab-hello__line ab-hello__line--t"></i><i class="ab-hello__line ab-hello__line--b"></i><i class="ab-hello__line ab-hello__line--l"></i><i class="ab-hello__line ab-hello__line--r"></i>
-      <span class="ab-hello__me"><img src="${esc(h.photo)}" alt="${esc(h.alt)}" loading="lazy" decoding="async" /></span>
+      <span class="ab-hello__me"><img src="${esc(file(h.photo))}" alt="${esc(h.alt)}" loading="lazy" decoding="async" /></span>
       ${cutout("wireframe", 0, 0.15)}
       ${cutout("pot", 0, 0.75)}
     </div>
@@ -148,7 +141,7 @@ const think = () => `
         (t, i) => `<div class="ab-think__cell"><span class="ab-hello__no" aria-hidden="true">(0${i + 1})</span>
       <button class="ab-th${t.photo ? " ab-th--print" : ""}" type="button" aria-expanded="false">
         <span class="ab-th__card">
-          <span class="ab-th__face">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.alt)}" loading="lazy" />` : ""}${t.kick ? `<span class="ab-th__kick">${esc(t.kick)}</span>` : ""}<span class="ab-th__words">${esc(t.front)}</span></span>
+          <span class="ab-th__face">${t.photo ? `<img src="${esc(file(t.photo))}" alt="${esc(t.alt)}" loading="lazy" />` : ""}${t.kick ? `<span class="ab-th__kick">${esc(t.kick)}</span>` : ""}<span class="ab-th__words">${esc(t.front)}</span></span>
           <span class="ab-th__face ab-th__face--back" aria-hidden="true">${t.kick ? `<span class="ab-th__kick">${esc(t.kick)}</span>` : ""}<span class="ab-th__more">${t.back}</span></span>
         </span>
         <i class="ab-th__pin"></i>
@@ -227,14 +220,14 @@ const repeat = () => {
 const THING = {
     // the flap of skin is the orange's own left side, mirrored over the opening; it wipes down while the strip of peel uncurls
     orange: (t) => `<span class="ab-orange">
-        <img class="ab-orange__body" src="${esc(t.image)}" alt="${esc(t.alt)}" />
+        <img class="ab-orange__body" src="${esc(file(t.image))}" alt="${esc(t.alt)}" />
         <span class="ab-orange__flap ab-orange__flap--pith" aria-hidden="true"></span>
-        <span class="ab-orange__flap" aria-hidden="true"><img src="${esc(t.image)}" alt="" /></span>
-        <span class="ab-orange__curl" aria-hidden="true"><img src="${esc(t.image)}" alt="" /></span>
+        <span class="ab-orange__flap" aria-hidden="true"><img src="${esc(file(t.image))}" alt="" /></span>
+        <span class="ab-orange__curl" aria-hidden="true"><img src="${esc(file(t.image))}" alt="" /></span>
       </span>`,
-    can: (t) => `<canvas class="ab-can" role="img" aria-label="${esc(t.alt)}" data-src="${esc(t.image)}"></canvas>`,
+    can: (t) => `<canvas class="ab-can" role="img" aria-label="${esc(t.alt)}" data-src="${esc(file(t.image))}"></canvas>`,
     box: (t) => `<span class="ab-box">
-        <img src="${esc(t.image)}" alt="${esc(t.alt)}" />
+        <img src="${esc(file(t.image))}" alt="${esc(t.alt)}" />
         <span class="ab-box__sheen" aria-hidden="true"></span>
         <span class="ab-box__wrap" aria-hidden="true">
           <i class="ab-box__flap ab-box__flap--l"></i><i class="ab-box__flap ab-box__flap--r"><b>just a box</b></i>
@@ -244,15 +237,15 @@ const THING = {
     blur: (t) => `<span class="ab-blur">
         ${tape(3, -5)}
         <span class="ab-blur__pic">
-          <img src="${esc(t.image)}" alt="${esc(t.alt)}" />
-          <img class="ab-blur__ghost" src="${esc(t.image)}" alt="" /><img class="ab-blur__ghost ab-blur__ghost--2" src="${esc(t.image)}" alt="" />
+          <img src="${esc(file(t.image))}" alt="${esc(t.alt)}" />
+          <img class="ab-blur__ghost" src="${esc(file(t.image))}" alt="" /><img class="ab-blur__ghost ab-blur__ghost--2" src="${esc(file(t.image))}" alt="" />
           <i class="ab-blur__af" aria-hidden="true"></i>
           <em aria-hidden="true">focus? no.</em>
         </span>
       </span>`,
-    lily: (t) => `<span class="ab-snap">${tape(1, 6)}<span class="ab-snap__pic"><img src="${esc(t.image)}" alt="${esc(t.alt)}" /></span></span>`,
+    lily: (t) => `<span class="ab-snap">${tape(1, 6)}<span class="ab-snap__pic"><img src="${esc(file(t.image))}" alt="${esc(t.alt)}" /></span></span>`,
     tiramisu: (t) => `<span class="ab-snap ab-snap--tiramisu">
-        <span class="ab-snap__pic"><img src="${esc(t.image)}" alt="${esc(t.alt)}" /><i class="ab-snap__cocoa" aria-hidden="true"></i></span>
+        <span class="ab-snap__pic"><img src="${esc(file(t.image))}" alt="${esc(t.alt)}" /><i class="ab-snap__cocoa" aria-hidden="true"></i></span>
         <svg class="ab-sieve" viewBox="0 0 90 44" aria-hidden="true"><path d="M6 8h54c0 16-12 28-27 28S6 24 6 8Z"/><path d="M60 11c10-1 18-3 26-7"/><path d="M14 16h38M18 24h30M25 31h16M20 9v18M33 9v27M46 9v18"/></svg>
       </span>`,
 }
@@ -277,7 +270,7 @@ const wall = () => `
             <span class="ab-piece__beam" aria-hidden="true"></span>
             <span class="ab-piece__wire" aria-hidden="true"></span>
             <button class="ab-piece__frame" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="View this painting closer: ${esc(p.alt)}">
-              <span class="ab-piece__art" style="aspect-ratio:${p.w} / ${p.h}"><img src="${esc(p.image)}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" /></span>
+              <span class="ab-piece__art" style="aspect-ratio:${p.w} / ${p.h}"><img src="${esc(file(p.image))}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" /></span>
               <span class="ab-piece__glare" aria-hidden="true"></span>
             </button>
           </figure>`
@@ -300,24 +293,8 @@ function render() {
       </svg>
       <div class="ab-sky" aria-hidden="true">
         <i></i><i></i><i></i>
-        ${[1, 3, 5].map((k, i) => `<span style="--img:url(../assets/images/cloud-${k}.webp);left:${[4, 58, 26][i]}%;top:${[8, 34, 68][i]}%;width:${[420, 360, 480][i]}px"></span>`).join("")}
+        ${[1, 3, 5].map((k, i) => `<span style="--img:url(${file(`assets/images/cloud-${k}.webp`)});left:${[4, 58, 26][i]}%;top:${[8, 34, 68][i]}%;width:${[420, 360, 480][i]}px"></span>`).join("")}
       </div>
-      <header class="ab-head">
-        <div class="ab-head__copy">
-          <p class="ab-eyebrow">${esc(CONTENT.eyebrow)}</p>
-          <h2 id="about-title">${esc(CONTENT.heading)}</h2>
-          <p class="ab-intro">${esc(CONTENT.intro)}</p>
-          <p class="ab-scrawl ab-scrawl--down">
-            ${esc(CONTENT.hint)}
-            <svg viewBox="0 0 60 70" width="44" height="52" aria-hidden="true"><path pathLength="1" d="M34 3C10 16 6 36 28 40c14 2 16-12 4-14-12-1-16 16-6 40M16 56c3 4 6 8 10 11 3-3 7-7 10-12"/></svg>
-          </p>
-        </div>
-        <dl class="ab-card">
-          ${tape(1, 5)}
-          <p class="ab-card__no">Accession card · TJ·000</p>
-          ${CONTENT.card.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
-        </dl>
-      </header>
       <div class="ab-drawer">
         ${FOLDERS.map((f, i) => {
             const key = f.id.slice(3)
@@ -341,8 +318,6 @@ function render() {
         <button class="pj-dialog__close" type="button" aria-label="Close">×</button>
         <div class="ab-lightbox__body"></div>
       </dialog>`
-    // a butterfly has settled on the middle frame
-    root.querySelector(".ab-piece:nth-of-type(3) .ab-piece__wire").insertAdjacentHTML("afterend", `<span class="ab-perch" aria-hidden="true">${pixelButterfly(38, { flap: 2.4, lean: 1 })}</span>`)
 }
 
 render()
@@ -435,8 +410,8 @@ const jump = (e, on) => {
     const k = e.target.closest?.("[data-for]")?.dataset.for
     if (k) helloEl.querySelector(`[data-cut="${k}"]`).classList.toggle("is-said", on)
 }
-helloEl.addEventListener("pointerover", (e) => jump(e, true))
-helloEl.addEventListener("pointerout", (e) => jump(e, false))
+helloEl?.addEventListener("pointerover", (e) => jump(e, true))
+helloEl?.addEventListener("pointerout", (e) => jump(e, false))
 
 /* ------------------------------ what I think: a note flips, then opens, one at a time (like the hero's) ------------------------------ */
 
@@ -929,7 +904,7 @@ wallEl.addEventListener("click", (e) => {
     const p = CONTENT.paintings[+frame.dataset.i]
     opener = frame
     lightboxBody.innerHTML = `
-      <div class="ab-lightbox__art"><img src="${esc(p.image)}" alt="${esc(p.alt)}" /></div>
+      <div class="ab-lightbox__art"><img src="${esc(file(p.image))}" alt="${esc(p.alt)}" /></div>
       <div class="ab-lightbox__label">
         ${insta("ab-link")}
       </div>`
@@ -963,10 +938,3 @@ addEventListener("resize", () => {
 })
 layoutDrawer()
 document.fonts?.ready.then(layoutDrawer)
-
-new IntersectionObserver(
-    (entries) => {
-        for (const e of entries) if (e.isIntersecting) e.target.classList.add("is-in")
-    },
-    { threshold: 0.3 }
-).observe(root.querySelector(".ab-head"))

@@ -1,4 +1,4 @@
-// The hand-drawn folder: its outline and the pencil line around it. Used by the archive (js/about.js) and the hero (js/brain.js)
+// The hand-drawn folder: its outline and the pencil line around it. Used by the folders on the About page (js/about.js)
 
 // folder outline: rounded body, with the tab rising out of the top edge at x..x+w
 export function outline(W, H, x, w, t = 42, r = 26) {

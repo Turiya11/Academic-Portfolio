@@ -27,6 +27,7 @@ const CONTENT = {
 }
 
 const root = document.getElementById("team")
+const file = (path) => new URL(`../${path}`, import.meta.url).href // found from this file, so it works on any page
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
@@ -129,10 +130,10 @@ function render() {
         <p class="tm-ribbon" aria-live="polite"><span>${esc(CONTENT.reveal)}</span></p>
         ${CONTENT.pieces.map(piece).join("")}
         <div class="tm-sheet">
-          <img class="tm-me" src="${CONTENT.me.photo}" alt="${esc(CONTENT.me.alt)}" width="930" height="1066" loading="lazy" decoding="async">
+          <img class="tm-me" src="${file(CONTENT.me.photo)}" alt="${esc(CONTENT.me.alt)}" width="930" height="1066" loading="lazy" decoding="async">
           ${CONTENT.pieces.map(card).join("")}
           ${CONTENT.tags.map(tag).join("")}
-          <img class="tm-me tm-me--lid" src="${CONTENT.me.lid}" alt="" width="930" height="1066" loading="lazy" decoding="async">
+          <img class="tm-me tm-me--lid" src="${file(CONTENT.me.lid)}" alt="" width="930" height="1066" loading="lazy" decoding="async">
         </div>
       </div>
       <p class="tm-foot">
