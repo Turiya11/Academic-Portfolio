@@ -2,6 +2,8 @@
 // a line draws itself, glass cards rise as the pen passes, and a sunset wipes in for 2026.
 // Port of the Framer JourneyTimeline. Edit the content below.
 
+import { pixelCloud } from "./pixel-cloud.js?v=3"
+
 const CONTENT = {
     eyebrow: "2023 → 2026",
     heading: "My design journey",
@@ -24,6 +26,8 @@ const CONTENT = {
 }
 
 const NODE_COLORS = ["#B9A8FF", "#FF9EB5", "#7CC2F6", "#F5C518", "#C4E727", "#FFB27A", "#8F7BEA"]
+// the clouds behind it all, left to right: which shape, how far down (%), how wide, mirrored or not
+const CLOUDS = [[0, 8, 420, false], [1, 24, 300, false], [2, 66, 480, false], [1, 42, 260, true], [0, 78, 380, true]]
 // the tools on the 2026 screen, as small brand-coloured marks (Miro, Framer and Claude paths from Simple Icons, CC0)
 const TOOLS = [
     ["Figma", `<svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>`],
@@ -201,6 +205,7 @@ function render() {
     root.style.height = `${vh + geo.travel / TRACK_END}px`
     root.innerHTML = `
       <div class="jt-stage">
+        <div class="jt-clouds" aria-hidden="true">${CLOUDS.map(([shape, top, width, flip], i) => pixelCloud({ shape, flip, width, left: vw * (0.11 + i * 0.364), top: (vh * top) / 100, cell: mobile ? 5 : 6, delay: i * -3.4 })).join("")}</div>
         <div class="jt-track" style="width:${T}px">
           <svg class="jt-line" width="${T}" height="${vh}" aria-hidden="true"><path class="jt-guide" d="${d}"/></svg>
           <div class="jt-drawn"><svg width="${T}" height="${vh}" aria-hidden="true"><path class="jt-glow" d="${d}"/><path class="jt-ink" d="${d}"/></svg></div>
@@ -233,6 +238,7 @@ function render() {
       </div>`
 
     els = {
+        clouds: root.querySelector(".jt-clouds"),
         track: root.querySelector(".jt-track"),
         drawn: root.querySelector(".jt-drawn"),
         tip: root.querySelector(".jt-tip"),
@@ -308,6 +314,7 @@ function apply(p) {
     const cam = clamp(p / TRACK_END, 0, 1) * travel
     const tipX = cam + tipFrac * vw
     els.track.style.transform = `translate3d(${-cam}px,0,0)`
+    els.clouds.style.transform = `translate3d(${Math.round(-cam * 0.18 * devicePixelRatio) / devicePixelRatio}px,0,0)`
     els.drawn.style.clipPath = `inset(-40px ${Math.max(0, T - tipX)}px -40px 0)`
     els.tip.style.transform = `translate3d(${tipX}px,${yFn(tipX)}px,0)`
     els.tip.style.opacity = 1 - clamp(wp * 3, 0, 1)

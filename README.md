@@ -14,6 +14,7 @@ js/liquid.js        liquid glass that bends what's behind it (Chromium; frosted 
 js/rest.js          rests sections that are off screen (loops pause; far ones are not drawn)
 js/butterflies.js   the glowing dots with a card, and the hoverable butterflies they stand in for (port of the Framer ButterflyHero)
 js/pixel-butterfly.js  parked with the archive
+js/pixel-cloud.js   the pixel clouds behind the timeline
 js/journey.js       "My design journey" horizontal timeline
 js/about.js         parked, not loaded: "The archive" with its folders, notes (js/thoughts.js), calendar, gallery wall and record player
 js/team.js          parked with the archive: the jigsaw in its "team" folder
