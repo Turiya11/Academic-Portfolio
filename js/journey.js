@@ -1,5 +1,5 @@
 // "My design journey": one screen, pinned while you scroll; the track slides sideways,
-// a line draws itself, glass cards rise as the pen passes, and a sunset wipes in for 2026.
+// a line draws itself, glass cards rise as the pen passes, and a sunset wipes in for today's year.
 // Port of the Framer JourneyTimeline. Edit the content below.
 
 import { pixelButterfly } from "./pixel-butterfly.js?v=2"
@@ -23,7 +23,8 @@ const CONTENT = {
         { year: "2026", period: "Design XPO · 2026", kicker: "exploring human factors & ergonomics", title: "AI Co-Pilot", org: "MIT-WPU Design XPO '26 · Automobile Pavilion", text: "An in-car co-pilot concept that senses fatigue through an IR camera, made for Design XPO '26. I kept going afterwards, wondering what happens when help arrives at the wrong moment.", tags: ["Human factors", "Ergonomics", "Automotive HMI"], link: ["Read the case study", "work/copilot/"] },
         { year: "2026", period: "March 2026 – now", kicker: "going end-to-end", title: "Product Design Intern", shots: "3TFlow", org: "SSK Technologies · 3TFlow", logos: [["ssk", "SSK Technologies"]], text: "2000+ ITSM screens, 5 roles, Reports, SLA tracking and a 4000+ component design system. Assigning a ticket went from 6 steps to 3. I learned to ask whose day changes when a screen does.", tags: ["ITSM", "Design systems", "Enterprise"], link: ["Under NDA · ask me about it", "work/3tflow/"] },
     ],
-    finale: { label: "Today", year: "2026", connector: "and now I'm an", title: "End-to-end product & interaction designer", text: "My Pip research looked at prospective memory and intention offloading in mixed reality. Now I'm curious how much we should let AI remember, and decide, for us.", cta: ["See my work", "#work"] },
+    finale: { label: "Today", year: "2026", // 2027 from midnight on New Year's Eve: see NEW_YEAR below
+        connector: "and now I'm an", title: "End-to-end product & interaction designer", text: "My Pip research looked at prospective memory and intention offloading in mixed reality. Now I'm curious how much we should let AI remember, and decide, for us.", cta: ["See my work", "#work"] },
 }
 
 const NODE_COLORS = ["#B9A8FF", "#FF9EB5", "#7CC2F6", "#F5C518", "#C4E727", "#FFB27A", "#8F7BEA"]
@@ -102,6 +103,9 @@ const SHOTS = {
     ],
 }
 
+const NEW_YEAR = Date.parse("2027-01-01T00:00:00+05:30") // midnight in Pune, the same moment for everyone
+const newYear = () => (CONTENT.finale.year = "2027")
+if (Date.now() >= NEW_YEAR) newYear()
 const TRACK_END = 0.86 // the last 14% of the scroll is the sunset finale
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -413,6 +417,9 @@ const onScroll = () => {
 
 render()
 apply((cur = goal = progress()))
+// a page that's open at midnight turns over too
+const left = NEW_YEAR - Date.now()
+if (left > 0 && left < 864e5) setTimeout(() => (newYear(), render(), apply(cur)), left)
 addEventListener("scroll", onScroll, { passive: true })
 let lastW = innerWidth
 let lastH = innerHeight

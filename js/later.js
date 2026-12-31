@@ -9,7 +9,7 @@ const target = () => {
 }
 
 let timeline = null
-const loadTimeline = () => (timeline ??= import("./journey.js?v=69"))
+const loadTimeline = () => (timeline ??= import("./journey.js?v=70"))
 
 let all = null
 let built = false
