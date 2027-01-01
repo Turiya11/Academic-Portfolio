@@ -32,6 +32,11 @@ const CAPTIONS = {
         "Style guide": "Driver states, surfaces and type.",
         "UI elements": "One grammar for six alert types.",
     },
+    "3tflow": {
+        Sketches: "Three notebook pages from the project.",
+        "Lo-fi": "Wireframe sketches of the six flows, redrawn for this page.",
+        Iteration: "Five layouts for the same tickets, with what each is best for.",
+    },
     dentigo: { Sketches: "Storyboards of a complex crown and of a clinic's first order.", "Style guide": "Brand colours and neutrals." },
     doodleverse: {
         Iteration: "The how-to-play panel, before and after.",

@@ -11,7 +11,7 @@ import { pipLayer } from "./pip-layer.mjs"
 import { copilotLayer, lumiLayer, dentigoLayer } from "./research-layers.mjs"
 import { kgLayer, doodleverseLayer, threetflowLayer } from "./research-layers-more.mjs"
 import { read } from "./narratives.mjs"
-import { kgBuild, copilotBuild, lumiBuild, dentigoBuild, doodleverseBuild, pipBuild } from "./build-steps.mjs"
+import { kgBuild, copilotBuild, lumiBuild, dentigoBuild, doodleverseBuild, pipBuild, threetflowBuild } from "./build-steps.mjs"
 
 import { paper } from "./paper.mjs"
 
@@ -24,7 +24,7 @@ export const pages = [
     { slug: "copilot", file: FILE, title: "Adaptive Emotional AI Co-Pilot — case study · Turiya Joshi", bg, props: paper("copilot", { ...home, methods: methods["copilot"], read: read["copilot"], gaps: gaps["copilot"], ...copilot, build: copilotBuild, layer: copilotLayer, next: { title: "Lumi", link: "../lumi/" } }) },
     { slug: "dentigo", file: FILE, title: "Dentigo — case study · Turiya Joshi", bg, props: paper("dentigo", { ...home, methods: methods["dentigo"], read: read["dentigo"], gaps: gaps["dentigo"], ...dentigo, build: dentigoBuild, layer: dentigoLayer, next: { title: "Doodleverse", link: "../doodleverse/" } }) },
     { slug: "doodleverse", file: FILE, title: "Doodleverse — case study · Turiya Joshi", bg, props: paper("doodleverse", { ...home, methods: methods["doodleverse"], read: read["doodleverse"], gaps: gaps["doodleverse"], ...doodleverse, build: doodleverseBuild, layer: doodleverseLayer, next: { title: "3TFlow", link: "../3tflow/" } }) },
-    { slug: "3tflow", file: FILE, title: "3TFlow — case study · Turiya Joshi", bg, props: paper("3tflow", { ...home, methods: methods["3tflow"], read: read["3tflow"], gaps: gaps["3tflow"], ...threetflow, layer: threetflowLayer, next: { title: "KG Hub", link: "../encora/" } }) },
+    { slug: "3tflow", file: FILE, title: "3TFlow — case study · Turiya Joshi", bg, props: paper("3tflow", { ...home, methods: methods["3tflow"], read: read["3tflow"], gaps: gaps["3tflow"], ...threetflow, build: threetflowBuild, layer: threetflowLayer, next: { title: "KG Hub", link: "../encora/" } }) },
     { slug: "encora", file: FILE, title: "KG Hub (Encora) — case study · Turiya Joshi", bg, props: paper("encora", { ...home, methods: methods["encora"], read: read["encora"], gaps: gaps["encora"], ...kg, build: kgBuild, layer: kgLayer, next: { title: "Pip", link: "../pip/" } }) },
     { slug: "pip", file: FILE, title: "Pip — case study · Turiya Joshi", bg, props: paper("pip", { ...home, methods: methods["pip"], read: read["pip"], gaps: gaps["pip"], ...pip, build: pipBuild, layer: pipLayer, next: { title: "Adaptive Emotional AI Co-Pilot", link: "../copilot/" } }) },
 ]

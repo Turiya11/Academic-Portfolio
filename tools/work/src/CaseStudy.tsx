@@ -624,7 +624,7 @@ export default function CaseStudy(p: Props) {
                     <Section id="flows" n={num("flows")} title="Key flows">
                         <p className="pp-lead">{p.flows.lead}</p>
                         {p.flows.items.map((a) => (
-                            <AnnotatedScreens a={a} key={a.title} onOpen={open} />
+                            <AnnotatedScreens a={a} key={a.title} onOpen={open} media={a.clip ? <Clip clip={a.clip} cls="wide" ratio={a.clip.ratio} /> : undefined} />
                         ))}
                     </Section>
                 ) : null}

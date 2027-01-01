@@ -16,6 +16,8 @@ export type Step = {
     caption?: string // the figure caption (paper.mjs)
     strip?: Shot[] // a set of sketches or screens
     phones?: boolean // the set is phone screens: narrower, cut out from their background
+    three?: boolean // three across (notebook pages)
+    stack?: boolean // one per row on a phone, for detailed sketches
     captioned?: boolean // the images carry their own title and note, so no label underneath
     grid?: Shot[] // two or three across, for UI elements
     wide?: Shot & { crop?: boolean } // one board, full width; crop keeps a very tall board to one screen
@@ -78,6 +80,7 @@ const CSS = `
 @media (max-width:760px){
   .bd-grid,.bd-set,.bd-set.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bd-set.phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bd-set.stack{grid-template-columns:minmax(0,1fr)}
   }
 @media (prefers-reduced-motion:reduce){
   .bd-frame,.bd-sw b{transition:none}
@@ -172,7 +175,7 @@ export default function Build({ steps, onOpen }: { steps: Step[]; onOpen: (l: Sh
                         </p>
                         <figure className="pp-fig">
                             {set ? (
-                                <div className={s.phones ? "bd-set phones" : set.length > 8 ? "bd-set three" : "bd-set"}>
+                                <div className={s.phones ? "bd-set phones" : s.three || set.length > 8 ? "bd-set three" : s.stack ? "bd-set stack" : "bd-set"}>
                                     <Shots shots={set} onOpen={onOpen} bare={s.captioned} cls={s.captioned ? "own" : ""} />
                                 </div>
                             ) : null}

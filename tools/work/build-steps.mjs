@@ -1,6 +1,6 @@
 // "What I did" starts with the work that led to the final screens: sketches, lo-fi screens, the style guide and the UI elements.
 // Sources: the projects' Figma files (KG Hub, Lumi, Co-Pilot), the KG Hub sketchbook, Pip's research figures and the Dentigo Behance board.
-// 3TFlow has none: its screens are in flows.mjs.
+// 3TFlow: the notebook photos and the canvas board are from its Figma file; the wireframe sketches were drawn for this page from the designed flows.
 const site = (p) => `../../assets/images/${p}`
 const fr = (id) => `https://framerusercontent.com/images/${id}.png`
 const shot = (src, label) => ({ src, label })
@@ -342,5 +342,40 @@ export const pipBuild = [
         lead: "And you choose your Pip:",
         text: "the classic astronaut by default, with four other characters to try.",
         wide: { ...shot(pp("avatars.png"), "Avatar picker: Pip Classic is the default, with four others to preview"), clear: true },
+    },
+]
+
+const tf = (n, label) => shot(site(`3tflow/build/${n}.webp`), label)
+export const threetflowBuild = [
+    {
+        tag: "Sketches",
+        lead: "Pen and paper first:",
+        text: "these notebook pages hold the rules, the open questions and the next things to do.",
+        strip: [
+            tf("notes-1", "The life of a ticket, and what happens when it is resolved"),
+            tf("notes-2", "Playground: connect tickets that belong together"),
+            tf("notes-3", "SLA contracts: escalation, custom hours, breaches"),
+        ],
+        three: true,
+    },
+    {
+        tag: "Lo-fi",
+        lead: "Each flow as a wireframe:",
+        text: "three steps per flow, with the reason for each choice written beside it.",
+        strip: [
+            tf("wire-1", "Creating a ticket"),
+            tf("wire-2", "SLA contract"),
+            tf("wire-3", "Queue and allocation"),
+            tf("wire-4", "Playground"),
+            tf("wire-5", "Flo, the AI chat"),
+            tf("wire-6", "Report builder"),
+        ],
+        stack: true,
+    },
+    {
+        tag: "Iteration",
+        lead: "Five ways to lay out Playground:",
+        text: "the same tickets in five layouts, compared by what each one shows and hides. The prototype uses the free canvas, where an agent can link any ticket to any other.",
+        wide: tf("canvas", "Five canvas layouts: free canvas, category lanes, timeline, hub and spoke, and attribute matrix"),
     },
 ]

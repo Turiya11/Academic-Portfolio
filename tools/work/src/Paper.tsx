@@ -2,7 +2,7 @@
 // a finding followed through to a design, grouped notes on glass, the gap table and the annotated screens.
 // Sections take their number from CaseStudy.tsx. Subsections, figures and tables count themselves in CSS, so nothing is numbered by hand.
 import * as React from "react"
-import { Shots, type Shot } from "./Build"
+import type { Shot } from "./Build"
 
 export type Method = { name: string; src: "Primary" | "Secondary"; kind: "Qualitative" | "Quantitative" | "Mixed"; n?: string; asked: string }
 type Step = { step: string; did: string; out: string }
@@ -22,9 +22,9 @@ export type Annotated = {
     text: string
     caption: string
     status?: string // how far the design got (flows.mjs)
-    more?: { caption: string; shots: Shot[] } // the screens around the annotated one (flows.mjs)
+    clip?: { src: string; poster?: string; label?: string; ratio?: number } // a walkthrough instead of annotated screens (flows.mjs)
     phones?: boolean // several phone screens side by side
-    screens: { src: string; alt: string; ratio?: number; marks: { x: number; y: number }[] }[] // where each number sits, as percentages
+    screens?: { src: string; alt: string; ratio?: number; marks: { x: number; y: number }[] }[] // where each number sits, as percentages
     notes: { t: string; what: string; why: string }[] // one per mark, in order
 }
 
@@ -105,6 +105,7 @@ const CSS = `
 @media (min-width:1041px){.pp-keys.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-keys.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.pp-keys.n5>*{grid-column:span 2}.pp-keys.n5>:nth-child(n+4){grid-column:span 3}}
 .pp-keys li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 14px;align-content:start;padding:20px 22px 20px 18px;border-radius:20px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-shadow)}
 .pp-keys .pp-mark{position:static;margin:0;box-shadow:none}
+.pp-keys.plain li{grid-template-columns:minmax(0,1fr);padding:20px 22px}.pp-keys.plain p{grid-column:1}
 .pp-keys b{align-self:center;font-size:var(--t-h4);font-weight:600;line-height:1.35}
 .pp-keys p{grid-column:2;margin:0;font-size:var(--t-body);line-height:1.5}
 .pp-keys p + p{margin-top:4px;color:var(--soft)}
@@ -326,9 +327,10 @@ export const GapTable = ({ g }: { g: Gaps }) => (
     </Scroll>
 )
 
-export function AnnotatedScreens({ a, onOpen }: { a: Annotated; onOpen: (l: Shot[], i: number) => void }) {
+export function AnnotatedScreens({ a, onOpen, media }: { a: Annotated; onOpen: (l: Shot[], i: number) => void; media?: React.ReactNode }) {
     let n = 0
-    const shots = a.screens.map((s) => ({ src: s.src, label: s.alt }))
+    const screens = a.screens || []
+    const shots = screens.map((s) => ({ src: s.src, label: s.alt }))
     return (
         <div className="pp-block">
             <h3 className="pp-h3">{a.title}</h3>
@@ -339,8 +341,8 @@ export function AnnotatedScreens({ a, onOpen }: { a: Annotated; onOpen: (l: Shot
                 </p>
             ) : null}
             <figure className="pp-fig">
-                <div className={a.phones ? "pp-screens phones" : "pp-screens"}>
-                    {a.screens.map((s, i) => (
+                {media || <div className={a.phones ? "pp-screens phones" : "pp-screens"}>
+                    {screens.map((s, i) => (
                         <button type="button" key={s.src} className={a.phones ? "pp-screen phone" : "pp-screen"} aria-haspopup="dialog" style={{ "--ar": s.ratio } as React.CSSProperties} onClick={() => onOpen(shots, i)}>
                             <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
                             {s.marks.map((k) => (
@@ -350,15 +352,17 @@ export function AnnotatedScreens({ a, onOpen }: { a: Annotated; onOpen: (l: Shot
                             ))}
                         </button>
                     ))}
-                </div>
+                </div>}
                 <figcaption>{a.caption}</figcaption>
             </figure>
-            <ol className={`pp-keys n${a.notes.length}`}>
+            <ol className={`pp-keys n${a.notes.length}${media ? " plain" : ""}`}>
                 {a.notes.map((k, i) => (
                     <li key={k.t}>
-                        <span className="pp-mark" aria-hidden="true">
-                            {i + 1}
-                        </span>
+                        {media ? null : (
+                            <span className="pp-mark" aria-hidden="true">
+                                {i + 1}
+                            </span>
+                        )}
                         <b>{k.t}</b>
                         <p>{k.what}</p>
                         <p>
@@ -367,14 +371,6 @@ export function AnnotatedScreens({ a, onOpen }: { a: Annotated; onOpen: (l: Shot
                     </li>
                 ))}
             </ol>
-            {a.more ? (
-                <figure className="pp-fig">
-                    <div className="bd-set">
-                        <Shots shots={a.more.shots} onOpen={onOpen} />
-                    </div>
-                    <figcaption>{a.more.caption}</figcaption>
-                </figure>
-            ) : null}
         </div>
     )
 }
