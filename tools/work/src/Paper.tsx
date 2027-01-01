@@ -33,7 +33,7 @@ const CSS = `
 .pp-sec{counter-reset:sub;display:flex;flex-direction:column;gap:clamp(22px,2.4vw,30px);scroll-margin-top:32px}
 .pp-sec > * + .pp-block,.pp-sec > * + .bd-step,.pp-sec > * + .rf:not(.bare){margin-top:clamp(20px,3vw,40px)}
 .pp-h2{display:flex;gap:.55em;margin:0;font-size:clamp(32px,3.4vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
-.pp-h2 span,.pp-h3:before{color:var(--ai);font-variant-numeric:tabular-nums}
+.pp-h2 span,.pp-h3:before{color:var(--ai)}
 .pp-h3{margin:0;font-size:var(--t-sec);font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .pp-h3:before{counter-increment:sub;content:var(--n) "." counter(sub);margin-right:.55em}
 .pp-lead{margin:0;max-width:44ch;font-size:var(--t-lead2);font-weight:500;letter-spacing:-.012em;line-height:1.4}

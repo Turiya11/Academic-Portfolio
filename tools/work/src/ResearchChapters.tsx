@@ -45,7 +45,7 @@ mark.rf-hl{background:none;font-weight:600;color:var(--ink)}
 /* figures share one pane of glass, split by hairlines */
 .rf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--glass-shadow)}
 .rf-stat{padding:20px 22px;box-shadow:-1px -1px 0 rgba(30,35,60,.09)}
-.rf-stat b{display:block;font-size:var(--t-h2);font-weight:600;letter-spacing:var(--ls-h2);line-height:1.05;color:var(--ai);font-variant-numeric:tabular-nums}
+.rf-stat b{display:block;font-size:var(--t-h2);font-weight:600;letter-spacing:var(--ls-h2);line-height:1.05;color:var(--ai)}
 .rf-stat span{display:block;margin-top:8px;font-size:var(--t-body);line-height:1.5;color:var(--soft)}
 .rf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 /* no card left alone on the last row */
@@ -74,7 +74,7 @@ mark.rf-hl{background:none;font-weight:600;color:var(--ink)}
 .rf-meter span{flex:1;height:8px;border-radius:99px;background:rgba(30,35,60,.08);overflow:hidden}
 .rf-meter span i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--ai) 55%,#fff),var(--ai));transition:width 1s cubic-bezier(.2,.9,.25,1) .2s}
 .rf-meter.on span i{width:var(--v)}
-.rf-meter b{flex:none;min-width:3ch;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rf-meter b{flex:none;min-width:3ch;font-weight:600;color:var(--ink)}
 .rf-img{margin:0;display:flex;flex-direction:column;gap:8px}
 .rf-img button{display:block;width:100%;padding:0;border:0;cursor:zoom-in;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(30,35,60,.08)}
 .fig-svg{display:block}.fig-svg svg{display:block;width:100%;height:auto}

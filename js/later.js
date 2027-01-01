@@ -9,13 +9,13 @@ const target = () => {
 }
 
 let timeline = null
-const loadTimeline = () => (timeline ??= import("./journey.js?v=71"))
+const loadTimeline = () => (timeline ??= import("./journey.js?v=72"))
 
 let all = null
 let built = false
 const load = () =>
     (all ??= (async () => {
-        await Promise.all([loadTimeline(), import("./garden.js?v=37")])
+        await Promise.all([loadTimeline(), import("./garden.js?v=38")])
         await import("./rest.js?v=3")
         built = true
     })())
