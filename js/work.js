@@ -18,8 +18,6 @@ const SELECTED = [
         text: "A support ticket can stall with any of five roles. I turned business requirements into simpler flows across 2000+ screens. It's live, and assigning a ticket takes 3 steps, down from 6.",
         tags: ["ITSM", "Design systems", "Enterprise"],
         href: "work/3tflow/",
-        nda: true,
-        lock: true, // parked under NDA: the card closes into a glass lock before the NDA page
         scene: "tflow",
     },
     {

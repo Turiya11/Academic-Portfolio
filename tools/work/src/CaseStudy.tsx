@@ -33,6 +33,7 @@ type Props = {
     ideas: Block[] // what came out of the insights: questions, principles, decisions
     constraints?: Chapter // rules the medium sets (Co-Pilot)
     annotated: Annotated[]
+    flows?: { lead: string; items: Annotated[] } // the key flows, screen by screen (flows.mjs)
     plates: { title: string; text: string; caption: string; shots: Shot[] }[]
     paper?: { label: string; href: string } // a button under the title
     read?: Record<string, string[]> // what I read in each research chapter (narratives.mjs)
@@ -262,6 +263,7 @@ export default function CaseStudy(p: Props) {
         ["findings", "Findings"],
         ["ideation", "Ideation"],
         ["interface", "Interface design"],
+        ...(p.flows ? [["flows", "Key flows"]] : []),
         ["discussion", "Discussion"],
         ...(p.layer.planned ? [["future", "Future work"]] : []),
     ]
@@ -617,6 +619,15 @@ export default function CaseStudy(p: Props) {
                         </div>
                     </div>
                 </Section>
+
+                {p.flows ? (
+                    <Section id="flows" n={num("flows")} title="Key flows">
+                        <p className="pp-lead">{p.flows.lead}</p>
+                        {p.flows.items.map((a) => (
+                            <AnnotatedScreens a={a} key={a.title} onOpen={open} />
+                        ))}
+                    </Section>
+                ) : null}
 
                 <Section id="discussion" n={num("discussion")} title="Discussion">
                     <p className="pp-lead">{p.gaps.statement}</p>

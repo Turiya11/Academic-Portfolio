@@ -76,7 +76,7 @@ export const threetflowLayer = {
         { t: "Question", d: "What does a support ticket need so that nobody has to chase it?" },
         { t: "Approach", d: "ITIL desk research, an audit of six tools, stakeholder sessions, an audit of the old form, and design reviews with PMs, developers and QA across 20 sprints." },
         { t: "Main finding", d: "Scattered context and reactive prioritisation overload the agent before the real work starts.", key: true },
-        { t: "Status", d: "Live at 3tflow.com. The internal flows are under an NDA." },
+        { t: "Status", d: "Live at 3tflow.com. The new Playground flow is a prototype, and the AI chat is a concept." },
     ],
     analysis: { statement: "From a new vocabulary to rules a product could run on.", path: true },
     evidence: {
@@ -96,7 +96,8 @@ export const threetflowLayer = {
             "The competitor ratings are my reading of public product information in 2026.",
             "Several market figures come from vendor surveys, so I use them as background.",
             "Personas are syntheses of roles. Priya's and Rohan's feelings are read from their frustrations, not recorded.",
-            "Client data and internal screens are under an NDA, so not everything behind a decision can be shown here.",
+            "Client data is left out, so not everything behind a decision can be shown here.",
+            "The new Playground flow and the AI chat are designs, so this page makes no claim about how well they work in use.",
         ],
     },
 }

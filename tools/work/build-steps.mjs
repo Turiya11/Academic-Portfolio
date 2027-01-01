@@ -1,6 +1,6 @@
 // "What I did" starts with the work that led to the final screens: sketches, lo-fi screens, the style guide and the UI elements.
 // Sources: the projects' Figma files (KG Hub, Lumi, Co-Pilot), the KG Hub sketchbook, Pip's research figures and the Dentigo Behance board.
-// 3TFlow has none: it is under an NDA, so its page shows only the public product screens.
+// 3TFlow has none: its screens are in flows.mjs.
 const site = (p) => `../../assets/images/${p}`
 const fr = (id) => `https://framerusercontent.com/images/${id}.png`
 const shot = (src, label) => ({ src, label })

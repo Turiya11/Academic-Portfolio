@@ -1,6 +1,7 @@
 // Turns a project's content into the shape of a paper: abstract, introduction, related work, method, findings, ideation, interface design,
 // discussion, future work. The words come from briefs.mjs, the research files and the research layers; this file only says what goes where,
 // and adds the figure captions and the notes on the annotated screens. Every note repeats something already recorded in those files.
+import { flows } from "./flows.mjs"
 import { roles } from "./roles.mjs"
 const site = (p) => `../../assets/images/${p}`
 const still = (p) => `../../assets/video/work/${p}.jpg`
@@ -268,6 +269,7 @@ export function paper(slug, props) {
         process: (BOARDS[slug] || props.process).filter((s) => !shown.has(file(s.image))), // a board appears once per page
         build: (props.build || []).map((s) => ({ ...s, caption: CAPTIONS[slug]?.[s.tag] })),
         annotated: ANNOTATED[slug],
+        flows: flows[slug],
         plates: PLATES[slug] || [],
     }
 }

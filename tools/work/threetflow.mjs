@@ -1,18 +1,11 @@
-// 3TFlow: under an NDA with SSK Technologies. The screens are the ones public on https://3tflow.com
-// (the landing page and the three product screens it shows), with the headline numbers from the earlier NDA page.
-// The research is Turiya's own synthesis from the internship deck (research-threetflow.mjs): no internal screens, client names or data.
+// 3TFlow: the landing page and three product screens are the ones public on https://3tflow.com. The key flows (flows.mjs) are internal screens
+// with sample data, added for academic review on Turiya's request (1 January 2027).
+// The research is Turiya's own synthesis from the internship deck (research-threetflow.mjs): no client names or data.
 // The screens are stills, so they sit in the same frames as the other pages' videos.
 import { threetflowResearch, threetflowEcosystem } from "./research-threetflow.mjs"
 const img = (n) => `../../assets/images/3tflow/${n}`
 const still = (n, label, ratio) => ({ src: img(n), label, ratio })
 
-const LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>`
-
-// arriving from the home card's glass lock: the same glass dissolves into the page
-export const ndaVeil = {
-    css: ".veil{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(234,243,255,.55);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);pointer-events:none;animation:veil-out .6s .1s cubic-bezier(.2,.8,.25,1) forwards}.veil svg{width:56px;height:56px;color:rgb(58,61,170);animation:lock-out .5s cubic-bezier(.2,.8,.25,1) forwards}@keyframes veil-out{to{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}@keyframes lock-out{to{opacity:0;transform:scale(.7)}}@media (prefers-reduced-motion:reduce){.veil{display:none}}",
-    pre: `        <script>try{if(sessionStorage.getItem("nda-lock")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.removeItem("nda-lock");document.write('<div class="veil" aria-hidden="true">${LOCK}</div>')}}catch(e){}</script>`,
-}
 
 export const threetflow = {
     title: "3TFlow",
@@ -20,8 +13,7 @@ export const threetflow = {
     company: { name: "SSK Technologies", logo: "../../assets/images/logos/ssk.png" },
     headline: "One place for a support team's tickets, tasks and hours, run against every client's SLA.",
     accent: "rgb(79, 82, 214)",
-    nda: true,
-    note: "This project is under an NDA with SSK Technologies. The screens on this page are the ones already public on 3tflow.com, and the research is shown as my synthesis, without client data. Happy to walk through the work at itsturiyajoshi11@gmail.com.",
+    note: "Shared for academic review. Every screen uses sample data, and the research is my synthesis, without client names or data. Happy to walk through the work at itsturiyajoshi11@gmail.com.",
     ratio: 1321 / 728,
     hero: { ...still("landing.jpg", "The 3TFlow landing page: “Three touchpoints. Infinite flow.”, with tickets in open, in progress and review states", 1440 / 740), title: "Live at 3tflow.com", link: "https://3tflow.com" },
     brief: {
@@ -49,7 +41,7 @@ export const threetflow = {
     },
     story: {
         did: "So the platform keeps the whole job in one place, from the client's request to the invoice.",
-        reflection: "What I can share.",
+        reflection: "What I take from it.",
     },
     why: {
         title: "Who it's for",
@@ -60,7 +52,7 @@ export const threetflow = {
             { label: "The client", text: "Raises requests through a portal, with priority and SLA set from the start." },
         ],
     },
-    didNote: "These are the product screens shown on the public website. The flows behind them stay under the NDA.",
+    didNote: "These are the product screens shown on the public website. The flows behind them are in the next section.",
     did: [
         { lead: "Every ticket in one queue:", text: "what's unresolved, what's unassigned, and how close each one is to its SLA.", clips: [still("tickets.jpg", "3TFlow dashboard: unresolved and unassigned tickets, a status breakdown, open tickets per project and recent tickets with SLA progress", 1321 / 812)] },
         { lead: "One ticket, many tasks:", text: "the work splits across teams on a board, and every card shows its owner and the SLA time left.", clips: [still("tasks.jpg", "3TFlow task board with To Do, In Progress, Review and Done columns")] },
@@ -71,6 +63,5 @@ export const threetflow = {
         { label: "Designing at scale", text: "Across 2000+ screens, the design system had to carry most of the decisions. It grew to 4000+ components." },
         { label: "Fewer steps", text: "Assigning a ticket went from 6 steps to 3." },
         { label: "Learn the domain first", text: "ITIL turned vague asks into rules. Every screen after that was a business decision." },
-        { label: "Under NDA", text: "The internal flows and screens are private. I'm happy to walk through them on a call." },
     ],
 }

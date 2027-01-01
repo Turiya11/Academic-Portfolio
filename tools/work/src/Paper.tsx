@@ -2,7 +2,7 @@
 // a finding followed through to a design, grouped notes on glass, the gap table and the annotated screens.
 // Sections take their number from CaseStudy.tsx. Subsections, figures and tables count themselves in CSS, so nothing is numbered by hand.
 import * as React from "react"
-import type { Shot } from "./Build"
+import { Shots, type Shot } from "./Build"
 
 export type Method = { name: string; src: "Primary" | "Secondary"; kind: "Qualitative" | "Quantitative" | "Mixed"; n?: string; asked: string }
 type Step = { step: string; did: string; out: string }
@@ -21,6 +21,8 @@ export type Annotated = {
     title: string
     text: string
     caption: string
+    status?: string // how far the design got (flows.mjs)
+    more?: { caption: string; shots: Shot[] } // the screens around the annotated one (flows.mjs)
     phones?: boolean // several phone screens side by side
     screens: { src: string; alt: string; ratio?: number; marks: { x: number; y: number }[] }[] // where each number sits, as percentages
     notes: { t: string; what: string; why: string }[] // one per mark, in order
@@ -92,6 +94,7 @@ const CSS = `
 .pp-notes li{padding:11px 0;font-size:var(--t-body);line-height:1.5}
 .pp-notes li + li{border-top:1px solid rgba(30,35,60,.1)}
 /* screens with numbers on them, and what each number means underneath */
+.pp-status{margin:0;font-size:var(--t-small);line-height:1.45;color:var(--soft)}
 .pp-screens{display:grid;gap:clamp(16px,3vw,44px)}
 .pp-screens.phones{grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(20px,3.4vw,52px);border-radius:26px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-shadow)}
 .pp-screen{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -330,6 +333,11 @@ export function AnnotatedScreens({ a, onOpen }: { a: Annotated; onOpen: (l: Shot
         <div className="pp-block">
             <h3 className="pp-h3">{a.title}</h3>
             <p className="pp-p">{a.text}</p>
+            {a.status ? (
+                <p className="pp-status">
+                    <b>Status:</b> {a.status}
+                </p>
+            ) : null}
             <figure className="pp-fig">
                 <div className={a.phones ? "pp-screens phones" : "pp-screens"}>
                     {a.screens.map((s, i) => (
@@ -359,6 +367,14 @@ export function AnnotatedScreens({ a, onOpen }: { a: Annotated; onOpen: (l: Shot
                     </li>
                 ))}
             </ol>
+            {a.more ? (
+                <figure className="pp-fig">
+                    <div className="bd-set">
+                        <Shots shots={a.more.shots} onOpen={onOpen} />
+                    </div>
+                    <figcaption>{a.more.caption}</figcaption>
+                </figure>
+            ) : null}
         </div>
     )
 }

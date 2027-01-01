@@ -82,7 +82,7 @@ export const threetflowResearch = [
                 },
             },
             { p: "It matched what the swimlane showed: ==20–40 s per ticket just gathering context==, before any real work." },
-            { note: "My deck holds the full board. This page shows the synthesis only: no client data, internal screens or names." },
+            { note: "My deck holds the full board. This section shows the synthesis only, without client names or data." },
         ],
     },
     {
