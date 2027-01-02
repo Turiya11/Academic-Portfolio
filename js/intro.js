@@ -1,9 +1,9 @@
 // The opening screen. The words are plain HTML. It adds:
 //   the portrait     me in pixels (js/pixel-me.js). It only draws while someone is pointing at it
-//   the stickies     three around me, the pink one tells the story of my name: click to flip one, click again (or anywhere, or Escape) to flip it back
+//   the stickies     four around me, the pink one tells the story of my name: click to flip one, click again (or anywhere, or Escape) to flip it back
 //   the pixels       the page opens as pixels that gather into the hero, and a few stay behind it (js/intro-pixels.js)
 import { pixelMe, TALL } from "./pixel-me.js?v=3"
-import { sky, arrive } from "./intro-pixels.js?v=2"
+import { sky, arrive } from "./intro-pixels.js?v=3"
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
 const box = document.querySelector(".intro__me")
@@ -41,12 +41,12 @@ let touch = false
 box.addEventListener("pointerdown", (e) => (touch = e.pointerType !== "mouse"))
 box.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return
-    me.point(...at(e), !e.target.closest("button"))
+    me.point(...at(e), !e.target.closest("button, a"))
     wake()
 })
 box.addEventListener("pointerleave", () => me.leave())
 box.addEventListener("click", (e) => {
-    if (e.target.closest("button") || !me.hit(...at(e))) return
+    if (e.target.closest("button, a") || !me.hit(...at(e))) return
     me.poke(touch)
     wake()
 })
@@ -59,7 +59,7 @@ const flip = (story, on) => {
     story.querySelectorAll(".note").forEach((face, i) => face.setAttribute("aria-hidden", String(on ? i === 0 : i === 1)))
 }
 const open = (story) => story.classList.contains("is-open")
-document.addEventListener("click", (e) => stories.forEach((s) => (s.contains(e.target) ? flip(s, !open(s)) : open(s) && flip(s, false))))
+document.addEventListener("click", (e) => !e.target.closest(".intro__handle") && stories.forEach((s) => (s.contains(e.target) ? flip(s, !open(s)) : open(s) && flip(s, false))))
 addEventListener("keydown", (e) => e.key === "Escape" && stories.forEach((s) => open(s) && flip(s, false)))
 
 // the opening: loose pixels gather into all of the above

@@ -145,6 +145,8 @@ function paint(hero, me) {
     for (const el of hero.querySelectorAll(".note--front")) {
         pen.fillStyle = getComputedStyle(el).getPropertyValue("--paper-c")
         pen.fillRect(...rect(el))
+        const photo = el.querySelector("img")
+        if (photo?.complete && photo.naturalWidth) pen.drawImage(photo, ...rect(photo))
     }
     const range = document.createRange()
     const words = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT)
